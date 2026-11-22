@@ -422,20 +422,49 @@ footer{padding:48px 8px 12px}
 .eyebrow:after{content:"";display:inline-block;vertical-align:middle;margin-left:12px;height:1px;width:0;
   background:linear-gradient(90deg,var(--azure),transparent);transition:width 1.1s var(--ease) .2s}
 .rv.in .eyebrow:after{width:84px}
+
+/* ---------------- waitlist ---------------- */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .veil{position:absolute;inset:0;background:rgba(5,9,17,.78);backdrop-filter:blur(6px);animation:fade .3s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:relative;width:100%;max-width:470px;border-radius:24px;border:1px solid var(--hairline-strong);
+  background:var(--graphite);padding:30px;box-shadow:0 50px 110px -30px #000;animation:pop .42s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.sheet h3{font-size:26px;font-weight:500;letter-spacing:-.035em;margin-top:14px}
+.sheet .lead{margin-top:10px;font-size:14.5px;color:var(--mist);font-weight:300}
+.sheet .x{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--hairline);color:var(--mist);display:grid;place-items:center;font-size:16px}
+.sheet .x:hover{color:var(--snow);background:oklch(100% 0 0/.06)}
+.fld{margin-top:16px}
+.fld label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist-dim);margin-bottom:7px}
+.fld input,.fld select{width:100%;min-height:46px;padding:0 14px;border-radius:12px;background:var(--obsidian);
+  border:1px solid var(--hairline-strong);color:var(--snow);font:inherit;font-size:15px;outline:none;transition:border-color .2s}
+.fld input:focus,.fld select:focus{border-color:var(--azure)}
+.fld input::placeholder{color:var(--mist-dim)}
+.consent{margin-top:18px;display:flex;gap:11px;align-items:flex-start;font-size:13px;color:var(--mist);font-weight:300;cursor:pointer}
+.consent input{flex:none;width:17px;height:17px;margin-top:2px;accent-color:#FFE14D}
+.sheet .btn{width:100%;margin-top:20px}
+.err{margin-top:12px;font-size:13px;color:oklch(58.71% .1472 32.9);min-height:1px}
+.fineprint{margin-top:14px;font-size:11.5px;color:var(--mist-dim);line-height:1.5}
+.done{text-align:center;padding:14px 0}
+.done .tick{width:56px;height:56px;margin:0 auto;border-radius:50%;background:rgba(255,225,77,.12);
+  display:grid;place-items:center;color:var(--azure);font-size:26px}
+.done h3{margin-top:18px}
 </style>
 </head>
 <body>
+<span id="top"></span>
 
 <header>
   <div class="bar">
-    <a href="#" class="logo"><svg class="lockup" role="img" aria-label="EVZO" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424.46 88.06"><g transform="scale(0.8806)"><rect x="13.0" y="11.5" width="74" height="17" rx="3.5" fill="#FFE14D"/><rect x="24.0" y="41.5" width="52" height="17" rx="3.5" fill="#FFE14D"/><rect x="35.0" y="71.5" width="30" height="17" rx="3.5" fill="#FFE14D"/></g><g transform="translate(116.96,78.43)" fill="#FFFFFF"><g transform="scale(0.100000,-0.100000)"><path d="M74 688H669V523H295V428H615V270H295V165H676V0H74Z" transform="translate(0.00,0)"/><path d="M261 0 17 688H253L391 228H395L534 688H760L517 0Z" transform="translate(732.00,0)"/></g></g><g transform="translate(267.96,78.43)" fill="#FFE14D"><g transform="scale(0.100000,-0.100000)"><path d="M364 165H691V0H24V71L343 523H48V688H683V617Z" transform="translate(0.00,0)"/><path d="M788 344Q788 170 691.0 79.0Q594 -12 416 -12Q238 -12 141.5 78.5Q45 169 45 344Q45 519 141.5 609.5Q238 700 416 700Q594 700 691.0 609.0Q788 518 788 344ZM271 376V312Q271 239 308.0 196.0Q345 153 416 153Q487 153 524.5 196.0Q562 239 562 312V376Q562 449 524.5 492.0Q487 535 416 535Q345 535 308.0 492.0Q271 449 271 376Z" transform="translate(732.00,0)"/></g></g></svg></a>
+    <a href="#top" class="logo"><svg class="lockup" role="img" aria-label="EVZO" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424.46 88.06"><g transform="scale(0.8806)"><rect x="13.0" y="11.5" width="74" height="17" rx="3.5" fill="#FFE14D"/><rect x="24.0" y="41.5" width="52" height="17" rx="3.5" fill="#FFE14D"/><rect x="35.0" y="71.5" width="30" height="17" rx="3.5" fill="#FFE14D"/></g><g transform="translate(116.96,78.43)" fill="#FFFFFF"><g transform="scale(0.100000,-0.100000)"><path d="M74 688H669V523H295V428H615V270H295V165H676V0H74Z" transform="translate(0.00,0)"/><path d="M261 0 17 688H253L391 228H395L534 688H760L517 0Z" transform="translate(732.00,0)"/></g></g><g transform="translate(267.96,78.43)" fill="#FFE14D"><g transform="scale(0.100000,-0.100000)"><path d="M364 165H691V0H24V71L343 523H48V688H683V617Z" transform="translate(0.00,0)"/><path d="M788 344Q788 170 691.0 79.0Q594 -12 416 -12Q238 -12 141.5 78.5Q45 169 45 344Q45 519 141.5 609.5Q238 700 416 700Q594 700 691.0 609.0Q788 518 788 344ZM271 376V312Q271 239 308.0 196.0Q345 153 416 153Q487 153 524.5 196.0Q562 239 562 312V376Q562 449 524.5 492.0Q487 535 416 535Q345 535 308.0 492.0Q271 449 271 376Z" transform="translate(732.00,0)"/></g></g></svg></a>
     <nav class="links">
-      <a href="#" class="on">Home</a><a href="#features">Features</a><a href="#">Guides</a>
-      <a href="#">Trails</a><a href="#pricing">Pricing</a><a href="#">About</a>
+      <a href="#top" class="on">Home</a><a href="#features">Features</a><a href="#guides">Guides</a>
+      <a href="#trails">Trails</a><a href="#pricing">Pricing</a><a href="#about">About</a>
     </nav>
     <div class="right">
-      <a href="#" class="sin">Sign in</a>
-      <a href="#" class="su">Sign up <em>↗</em></a>
+      <a href="#join" class="su" data-signup>Join the waitlist <em>↗</em></a>
     </div>
   </div>
 </header>
@@ -460,7 +489,7 @@ footer{padding:48px 8px 12px}
         <h1 class="rv in">Everything you need to hike <span class="ac">Cyprus.</span></h1>
         <p class="sub">Plan the trail, train for it, and find the people who walk it — from one catalogue of every marked route in Cyprus.</p>
         <div class="cta">
-          <a href="#" class="btn btn-w">Create an account <em>↗</em></a>
+          <a href="#join" class="btn btn-w" data-signup data-src="hero">Create an account <em>↗</em></a>
           <a href="#features" class="btn btn-g">See what it does</a>
         </div>
         <div class="proof">
@@ -609,7 +638,7 @@ footer{padding:48px 8px 12px}
 </section>
 
 <!-- WHO IT'S FOR -->
-<section class="sec" style="background:var(--graphite)">
+<section class="sec" id="guides" style="background:var(--graphite)">
   <div class="wrap">
     <div class="rv">
       <div class="eyebrow">Who it's for</div>
@@ -655,7 +684,7 @@ footer{padding:48px 8px 12px}
 </section>
 
 <!-- ROUTES -->
-<section class="sec" style="padding-left:8px;padding-right:8px">
+<section class="sec" id="trails" style="padding-left:8px;padding-right:8px">
   <div class="route-panel rv">
     <div class="eyebrow">Routes</div>
     <h2 class="h2">Every trail, traced from the map itself.</h2>
@@ -711,7 +740,7 @@ footer{padding:48px 8px 12px}
       <div class="eyebrow">How it works</div>
       <h2 class="h2" style="max-width:14ch">From objective to summit, in three steps.</h2>
       <p class="lede">Choose the trail, let the plan work back from the date, then go with the kit, the permits and the conditions in one place.</p>
-      <a href="#" class="btn btn-p" style="margin-top:26px">Create an account</a>
+      <a href="#join" class="btn btn-p" style="margin-top:26px" data-signup data-src="how">Create an account</a>
     </div>
     <div class="how">
       <article class="card hcard rv">
@@ -778,7 +807,7 @@ footer{padding:48px 8px 12px}
 </section>
 
 <!-- RULES -->
-<section class="sec" style="background:var(--graphite)">
+<section class="sec" id="about" style="background:var(--graphite)">
   <div class="wrap">
     <div class="rv">
       <div class="eyebrow">Our rules</div>
@@ -813,7 +842,7 @@ footer{padding:48px 8px 12px}
         <h3>Base</h3><div class="for">For getting started.</div>
         <div class="price"><b>€0</b><span>forever</span></div>
         <div class="alt"></div>
-        <a href="#" class="btn btn-g">Create an account</a>
+        <a href="#join" class="btn btn-g" data-signup data-src="pricing-base" data-plan="Base — free">Create an account</a>
         <ul class="feat" data-plan="base">
           <li><i>✓</i>One saved trail</li>
           <li><i>✓</i>Trail Readiness score</li>
@@ -836,7 +865,7 @@ footer{padding:48px 8px 12px}
         <h3>Pro</h3><div class="for">Everything EVZO does.</div>
         <div class="price"><b id="proPrice">€9.99</b><span id="proPer">a month</span></div>
         <div class="alt" id="proAlt">or €79 a year</div>
-        <a href="#" class="btn btn-p">Create an account</a>
+        <a href="#join" class="btn btn-p" data-signup data-src="cta">Create an account</a>
         <p style="margin-top:22px;font-size:13px;color:var(--mist-dim)">Everything in Base, plus</p>
         <ul class="feat" data-plan="pro">
           <li><i>✓</i>Warm-up walks before your goal</li>
@@ -872,7 +901,7 @@ footer{padding:48px 8px 12px}
       <div class="card" style="padding:24px">
         <b style="font-weight:500">Still have a question?</b>
         <p style="margin-top:10px;font-size:14px;color:var(--mist);font-weight:300">The About page explains where every number comes from and what EVZO will not do.</p>
-        <a href="#" class="btn btn-g" style="margin-top:16px">Read About</a>
+        <a href="#about" class="btn btn-g" style="margin-top:16px">Read About</a>
       </div>
     </div>
     <div class="faq rv">
@@ -892,7 +921,7 @@ footer{padding:48px 8px 12px}
     <span class="pill"><i class="dot"></i> Cyprus · 60+ trails</span>
     <h2>Your next trail starts here.</h2>
     <p>Set the route, and let everything else work back from it.</p>
-    <a href="#" class="btn btn-p" style="margin-top:28px">Create an account</a>
+    <a href="#join" class="btn btn-p" style="margin-top:28px" data-signup data-src="final">Create an account</a>
   </div>
 </section>
 
@@ -900,18 +929,62 @@ footer{padding:48px 8px 12px}
   <div class="fpanel">
     <div class="fgrid">
       <div>
-        <a href="#" class="logo"><svg class="lockup" role="img" aria-label="EVZO" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424.46 88.06"><g transform="scale(0.8806)"><rect x="13.0" y="11.5" width="74" height="17" rx="3.5" fill="#FFE14D"/><rect x="24.0" y="41.5" width="52" height="17" rx="3.5" fill="#FFE14D"/><rect x="35.0" y="71.5" width="30" height="17" rx="3.5" fill="#FFE14D"/></g><g transform="translate(116.96,78.43)" fill="#FFFFFF"><g transform="scale(0.100000,-0.100000)"><path d="M74 688H669V523H295V428H615V270H295V165H676V0H74Z" transform="translate(0.00,0)"/><path d="M261 0 17 688H253L391 228H395L534 688H760L517 0Z" transform="translate(732.00,0)"/></g></g><g transform="translate(267.96,78.43)" fill="#FFE14D"><g transform="scale(0.100000,-0.100000)"><path d="M364 165H691V0H24V71L343 523H48V688H683V617Z" transform="translate(0.00,0)"/><path d="M788 344Q788 170 691.0 79.0Q594 -12 416 -12Q238 -12 141.5 78.5Q45 169 45 344Q45 519 141.5 609.5Q238 700 416 700Q594 700 691.0 609.0Q788 518 788 344ZM271 376V312Q271 239 308.0 196.0Q345 153 416 153Q487 153 524.5 196.0Q562 239 562 312V376Q562 449 524.5 492.0Q487 535 416 535Q345 535 308.0 492.0Q271 449 271 376Z" transform="translate(732.00,0)"/></g></g></svg></a>
+        <a href="#top" class="logo"><svg class="lockup" role="img" aria-label="EVZO" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424.46 88.06"><g transform="scale(0.8806)"><rect x="13.0" y="11.5" width="74" height="17" rx="3.5" fill="#FFE14D"/><rect x="24.0" y="41.5" width="52" height="17" rx="3.5" fill="#FFE14D"/><rect x="35.0" y="71.5" width="30" height="17" rx="3.5" fill="#FFE14D"/></g><g transform="translate(116.96,78.43)" fill="#FFFFFF"><g transform="scale(0.100000,-0.100000)"><path d="M74 688H669V523H295V428H615V270H295V165H676V0H74Z" transform="translate(0.00,0)"/><path d="M261 0 17 688H253L391 228H395L534 688H760L517 0Z" transform="translate(732.00,0)"/></g></g><g transform="translate(267.96,78.43)" fill="#FFE14D"><g transform="scale(0.100000,-0.100000)"><path d="M364 165H691V0H24V71L343 523H48V688H683V617Z" transform="translate(0.00,0)"/><path d="M788 344Q788 170 691.0 79.0Q594 -12 416 -12Q238 -12 141.5 78.5Q45 169 45 344Q45 519 141.5 609.5Q238 700 416 700Q594 700 691.0 609.0Q788 518 788 344ZM271 376V312Q271 239 308.0 196.0Q345 153 416 153Q487 153 524.5 196.0Q562 239 562 312V376Q562 449 524.5 492.0Q487 535 416 535Q345 535 308.0 492.0Q271 449 271 376Z" transform="translate(732.00,0)"/></g></g></svg></a>
         <p style="margin-top:14px;max-width:30ch;font-size:14px;color:var(--mist);font-weight:300">Plan a trail in Cyprus, train for it, and find the people who walk it.</p>
-        <a href="#" class="btn btn-p" style="margin-top:18px">Create an account</a>
+        <a href="#join" class="btn btn-p" style="margin-top:18px" data-signup data-src="footer">Create an account</a>
       </div>
-      <div><h4>The product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#">Create an account</a></li></ul></div>
-      <div><h4>Cyprus</h4><ul><li><a href="#">Troodos</a></li><li><a href="#">Akamas</a></li><li><a href="#">E4 path</a></li></ul></div>
-      <div><h4>EVZO</h4><ul><li><a href="#">About</a></li><li><a href="#">Support</a></li><li><a href="#">Sign in</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Terms of Use</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Ambassador programme</a></li></ul></div>
+      <div><h4>The product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#join" data-signup data-src="footer-link">Create an account</a></li></ul></div>
+      <div><h4>Cyprus</h4><ul><li><a href="#trails">Troodos</a></li><li><a href="#trails">Akamas</a></li><li><a href="#trails">E4 path</a></li></ul></div>
+      <div><h4>EVZO</h4><ul><li><a href="#about">About</a></li><li><a href="mailto:evzo.method@outlook.com">Support</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="/legal/">Terms of Use</a></li><li><a href="/legal/">Privacy Policy</a></li><li><a href="/legal/">Cookie Policy</a></li></ul></div>
     </div>
     <div class="fbot"><span>Maps, terrain and photographs are credited where they appear.</span><span>© 2026 EVZO</span></div>
   </div>
 </footer>
+
+
+<div class="modal" id="join" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+  <div class="veil" data-close></div>
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">✕</button>
+    <div id="joinForm">
+      <span class="pill"><i class="dot"></i> <span id="joinTag">Early access</span></span>
+      <h3 id="joinTitle">Join the waitlist.</h3>
+      <p class="lead">EVZO Hiking is being built trail by trail. Leave your email and you get in first, with the catalogue free while it is in beta.</p>
+      <div class="fld">
+        <label for="jEmail">Email</label>
+        <input id="jEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div class="fld">
+        <label for="jName">First name <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+        <input id="jName" type="text" autocomplete="given-name" placeholder="Marco">
+      </div>
+      <div class="fld">
+        <label for="jTrail">Which trail are you planning?</label>
+        <select id="jTrail">
+          <option value="">— choose one —</option>
+          <option>Mount Olympus / Artemis trail</option>
+          <option>Caledonia Falls</option>
+          <option>Avakas Gorge</option>
+          <option>Aphrodite / Adonis trail, Akamas</option>
+          <option>The E4 across Cyprus</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <label class="consent"><input type="checkbox" id="jOk">
+        <span>Email me when EVZO Hiking opens, and occasional trail notes. I can unsubscribe any time.</span></label>
+      <div class="err" id="jErr"></div>
+      <button class="btn btn-p" id="jGo">Join the waitlist</button>
+      <p class="fineprint">No card, no charge, no account yet — this is a waitlist. Your email is used to tell you when it opens and nothing else, and it is never sold or passed on.</p>
+    </div>
+    <div class="done" id="joinDone" hidden>
+      <div class="tick">✓</div>
+      <h3>You are on the list.</h3>
+      <p class="lead" id="doneLead">We will write to you the day EVZO Hiking opens. Nothing has been charged, and there is nothing else to do.</p>
+      <button class="btn btn-g" data-close style="width:100%;margin-top:22px">Back to the trails</button>
+    </div>
+  </div>
+</div>
 
 <aside class="cookie" id="cookie">
   <h2>Can we count your visit?</h2>
@@ -1193,6 +1266,82 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
       l.style.marginTop=(y*k*0.6).toFixed(1)+'px';
     });
   });
+})();
+
+/* ---------------- waitlist ----------------
+ * Web3Forms relays the submission to the support inbox: a static site on Pages
+ * has nowhere of its own to keep an address. The key is free at web3forms.com,
+ * and until it is pasted below the form falls back to the visitor's mail app so
+ * no lead is lost meanwhile. Same relay the rest of the site uses. */
+var WAITLIST_KEY = "";                       /* <<< paste the Web3Forms key here */
+var SUPPORT_MAIL = "evzo.method@outlook.com";
+(function(){
+  var modal=document.getElementById('join'); if(!modal) return;
+  var form=document.getElementById('joinForm'), done=document.getElementById('joinDone');
+  var email=document.getElementById('jEmail'), name=document.getElementById('jName');
+  var trail=document.getElementById('jTrail'), ok=document.getElementById('jOk');
+  var err=document.getElementById('jErr'), go=document.getElementById('jGo');
+  var tag=document.getElementById('joinTag'), title=document.getElementById('joinTitle');
+  var lead=document.getElementById('doneLead'), last=null, plan='';
+
+  function open(src,planName){
+    plan=planName||'';
+    tag.textContent = plan ? plan : 'Early access';
+    title.textContent = plan && plan.indexOf('Pro')===0 ? 'Reserve your Pro place.' : 'Join the waitlist.';
+    modal.classList.add('open'); document.body.style.overflow='hidden';
+    last=document.activeElement; setTimeout(function(){email.focus();},80);
+  }
+  function close(){
+    modal.classList.remove('open'); document.body.style.overflow='';
+    if(last&&last.focus) last.focus();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-signup]');
+    if(t){e.preventDefault();open(t.getAttribute('data-src'),t.getAttribute('data-plan'));return;}
+    if(e.target.closest('[data-close]')) {e.preventDefault();close();}
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) close(); });
+
+  function valid(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+
+  go.addEventListener('click',function(){
+    err.textContent='';
+    if(!valid(email.value)){ err.textContent='That email does not look right.'; email.focus(); return; }
+    if(!ok.checked){ err.textContent='Tick the box so we may write to you.'; return; }
+    go.disabled=true; go.textContent='Sending\u2026';
+    var payload={
+      access_key: WAITLIST_KEY,
+      subject: 'EVZO Hiking waitlist \u2014 ' + email.value.trim(),
+      from_name: 'EVZO Hiking',
+      email: email.value.trim(),
+      name: name.value.trim() || '(not given)',
+      trail: trail.value || '(not given)',
+      plan: plan || '(none)',
+      page: location.href
+    };
+    function succeed(){
+      form.hidden=true; done.hidden=false;
+      if(plan.indexOf('Pro')===0) lead.textContent='Your Pro place is reserved. Nothing has been charged \u2014 we will write before anything is.';
+      try{localStorage.setItem('evzo.hiking.joined','1');}catch(e){}
+    }
+    if(!WAITLIST_KEY){
+      /* no key yet: hand it to the visitor's mail app rather than drop it */
+      var body='Email: '+payload.email+'\nName: '+payload.name+'\nTrail: '+payload.trail+'\nPlan: '+payload.plan;
+      location.href='mailto:'+SUPPORT_MAIL+'?subject='+encodeURIComponent(payload.subject)+'&body='+encodeURIComponent(body);
+      setTimeout(succeed,600); return;
+    }
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify(payload)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d&&d.success) succeed();
+      else { err.textContent='That did not send. Try again, or write to '+SUPPORT_MAIL+'.'; go.disabled=false; go.textContent='Join the waitlist'; }
+    }).catch(function(){
+      err.textContent='No connection. Try again, or write to '+SUPPORT_MAIL+'.';
+      go.disabled=false; go.textContent='Join the waitlist';
+    });
+  });
+  email.addEventListener('keydown',function(e){ if(e.key==='Enter') go.click(); });
 })();
 </script>
 </body>
