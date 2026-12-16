@@ -181,6 +181,17 @@ tbody td:last-child{color:var(--acc);font-weight:800;font-variant-numeric:tabula
 .tst blockquote{margin:0 0 12px;font-size:17px;line-height:1.6;color:#dbe4f1}
 .tst figcaption{color:var(--dim);font-size:13.5px;font-weight:600}
 
+.shot{margin:30px 0 10px;max-width:520px}
+.shot svg{width:100%;height:auto;display:block;border-radius:18px;
+  box-shadow:0 26px 60px -28px rgba(0,0,0,.95)}
+.shot figcaption{color:var(--dim);font-size:11.5px;margin-top:9px;line-height:1.45}
+.ic{width:26px;height:26px;margin:0 0 12px;display:block}
+.math{display:grid;gap:9px;margin:20px 0 18px}
+.mrow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.mrow span{color:var(--mut);font-size:14.5px;font-weight:500}
+.mrow b{font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--acc);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
 /* ---------- sticky bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:60;
   background:rgba(7,11,20,.92);backdrop-filter:blur(14px);
@@ -210,15 +221,51 @@ footer a:hover{color:var(--fg)}
     <h1>Μάθε να φέρνεις πελάτες σε κυπριακές επιχειρήσεις, και <em>χρέωσέ τες κάθε μήνα</em>.</h1>
     <p class="lede">Μία εβδομάδα, μαζί μου, στα ελληνικά. Στήνεις τη δική σου
     υπηρεσία lead generation και μαθαίνεις να χρεώνεις <strong>€400–800 τον μήνα ανά
-    επιχείρηση</strong>. Δεν είναι βίντεο που αγοράζεις και ξεχνάς: σου απαντάω
+    επιχείρηση</strong>. Τρεις πελάτες σημαίνει <strong>€1.200+ τον μήνα</strong>. Δεν είναι βίντεο που αγοράζεις και ξεχνάς: σου απαντάω
     προσωπικά, κάθε μέρα.</p>
     <a class="cta heroCta" href="#offer">Κλείσε τη θέση σου · €197 προκαταβολή</a>
     <p class="reassure">Επιστρέφεται εξ ολοκλήρου όσο δεν έχει ξεκινήσει η ομάδα σου · Αφαιρείται από το σύνολο των €997</p>
-    <div class="herometa">
-      <span>Όλα μέσω chat</span>
-      <span>Καμία κλήση, κανένα ραντεβού</span>
-      <span>10 άτομα, ούτε ένα παραπάνω</span>
-    </div>
+<figure class="shot" aria-label="Ταμπλό καμπάνιας με εισερχόμενα leads">
+      <svg viewBox="0 0 560 300" role="img" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ln" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#1fd187" stop-opacity=".25"/>
+            <stop offset="1" stop-color="#1fd187"/>
+          </linearGradient>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1fd187" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#1fd187" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="560" height="300" rx="18" fill="#0e1626"/>
+        <rect x=".5" y=".5" width="559" height="299" rx="18" fill="none" stroke="#243149"/>
+        <circle cx="26" cy="26" r="4" fill="#2d3b56"/><circle cx="40" cy="26" r="4" fill="#2d3b56"/>
+        <circle cx="54" cy="26" r="4" fill="#2d3b56"/>
+        <rect x="26" y="52" width="96" height="9" rx="4.5" fill="#2a3851"/>
+        <text x="26" y="98" fill="#f1f5fb" font-family="Inter,sans-serif" font-size="34" font-weight="800" letter-spacing="-1.4">38</text>
+        <text x="74" y="98" fill="#8e9cb5" font-family="Inter,sans-serif" font-size="13" font-weight="600">leads</text>
+        <text x="26" y="118" fill="#1fd187" font-family="Inter,sans-serif" font-size="12.5" font-weight="700">€4,20 ανά lead</text>
+        <path d="M26 236 L96 214 L166 222 L236 186 L306 192 L376 150 L446 126 L516 96" fill="none" stroke="url(#ln)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M26 236 L96 214 L166 222 L236 186 L306 192 L376 150 L446 126 L516 96 L516 262 L26 262 Z" fill="url(#fill)"/>
+        <circle cx="516" cy="96" r="5" fill="#1fd187"/>
+        <circle cx="516" cy="96" r="11" fill="#1fd187" opacity=".18"/>
+        <g opacity=".55">
+          <rect x="26" y="274" width="34" height="6" rx="3" fill="#243149"/>
+          <rect x="146" y="274" width="34" height="6" rx="3" fill="#243149"/>
+          <rect x="266" y="274" width="34" height="6" rx="3" fill="#243149"/>
+          <rect x="386" y="274" width="34" height="6" rx="3" fill="#243149"/>
+          <rect x="482" y="274" width="34" height="6" rx="3" fill="#243149"/>
+        </g>
+        <g>
+          <rect x="296" y="34" width="238" height="56" rx="13" fill="#121c2e" stroke="#2c3c58"/>
+          <circle cx="324" cy="62" r="13" fill="#1fd187" opacity=".16"/>
+          <path d="M318 62.5l4.2 4.2 7.8-8" fill="none" stroke="#1fd187" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="346" y="58" fill="#f1f5fb" font-family="Inter,sans-serif" font-size="13" font-weight="700">Νέο lead</text>
+          <text x="346" y="76" fill="#8e9cb5" font-family="Inter,sans-serif" font-size="12">Μαρία Κ. · 99 12 34 56</text>
+        </g>
+      </svg>
+      <figcaption>Ενδεικτική απεικόνιση ταμπλό καμπάνιας, όχι στιγμιότυπο πραγματικού λογαριασμού.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -248,13 +295,13 @@ footer a:hover{color:var(--fg)}
     <span class="eyebrow">Τι θα ξέρεις να κάνεις</span>
     <h2>Τρία βήματα που δεν αλλάζουν σε κανέναν κλάδο</h2>
     <div class="grid c3">
-      <div class="card"><h3>Η διαφήμιση</h3>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1fd187" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h3l5 4V6L6 10H3z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19.5 5.5a9 9 0 010 13"/></svg><h3>Η διαφήμιση</h3>
         <p class="mut sm">Μία συγκεκριμένη προσφορά, στους ανθρώπους γύρω από το
         μαγαζί. Όχι brand awareness.</p></div>
-      <div class="card"><h3>Η φόρμα</h3>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1fd187" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><h3>Η φόρμα</h3>
         <p class="mut sm">Αφήνουν όνομα και τηλέφωνο. Αυτό είναι το lead. Αυτό
         πουλάς, όχι «διαφημίσεις».</p></div>
-      <div class="card"><h3>Το τηλέφωνο</h3>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1fd187" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/><path d="M9.5 7.5l1.8 1.8 3.2-3.3"/></svg><h3>Το τηλέφωνο</h3>
         <p class="mut sm">Ειδοποίηση στο κινητό του ιδιοκτήτη. Παίρνει, κλείνει,
         σε ξαναπληρώνει τον επόμενο μήνα.</p></div>
     </div>
@@ -328,7 +375,13 @@ footer a:hover{color:var(--fg)}
         </tbody>
       </table>
     </div>
-    <p class="lede">Τρεις πελάτες είναι μισθός. Πέντε είναι επάγγελμα.</p>
+    <div class="math">
+      <div class="mrow"><span>3 πελάτες × €400</span><b>€1.200/μήνα</b></div>
+      <div class="mrow"><span>5 πελάτες × €400</span><b>€2.000/μήνα</b></div>
+      <div class="mrow"><span>5 πελάτες × €600</span><b>€3.000/μήνα</b></div>
+    </div>
+    <p class="lede">Τρεις πελάτες είναι μισθός. Πέντε είναι επάγγελμα. Και είναι ο ίδιος
+    μήνας δουλειάς, απλώς με περισσότερους λογαριασμούς ανοιχτούς.</p>
     <div class="anchor">
       <p><strong>Ένας πελάτης στα €500 τον μήνα ξεπληρώνει όλο το πρόγραμμα σε δύο μήνες.</strong>
       Ό,τι έρθει μετά είναι δικό σου, και ο πελάτης δεν φεύγει στον δεύτερο μήνα, γιατί
