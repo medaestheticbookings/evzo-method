@@ -86,7 +86,7 @@ strong{font-weight:700;color:#fff}
   letter-spacing:.17em;text-transform:uppercase;margin:0 0 15px}
 
 /* ---------- hero ---------- */
-.hero{padding:clamp(54px,10vw,88px) 0 60px;border:0;overflow:hidden}
+.hero{padding:clamp(26px,6vw,56px) 0 clamp(40px,8vw,60px);border:0;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-30% 0 auto -10%;height:560px;
   background:radial-gradient(60% 55% at 22% 32%,var(--acc-glow),transparent 72%);
   pointer-events:none;z-index:0}
@@ -219,6 +219,53 @@ tbody td:last-child{color:var(--acc);font-weight:800;font-variant-numeric:tabula
 .mrow span{color:var(--mut);font-size:14.5px;font-weight:500}
 .mrow b{font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--acc);
   font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ---------- mobile ---------- */
+@media(max-width:620px){
+  body{font-size:16.5px}
+  .wrap{padding:0 18px}
+  h1{font-size:clamp(28px,8.2vw,38px);letter-spacing:-.035em;line-height:1.16}
+  h2{font-size:clamp(22px,6.2vw,27px);line-height:1.2}
+  .lede{font-size:17px;line-height:1.55}
+  section{padding:42px 0}
+  .hero{padding-bottom:36px}
+  .heroCta,.ctaMid{max-width:none;width:100%}
+  .cta{padding:17px 18px;font-size:16.5px;min-height:54px}
+  .card{padding:18px 18px}
+  .offer{padding:24px 20px;border-radius:18px}
+  .pr b{font-size:46px}
+  .weeks .card{padding-left:60px}
+  .weeks .card::before{left:16px;top:18px;width:30px;height:30px;font-size:14px}
+  .steps li{padding-left:46px}
+  .steps li::before{width:31px;height:31px;font-size:14px}
+  .mrow{padding:13px 15px}
+  .mrow span{font-size:13.5px}
+  .mrow b{font-size:17.5px}
+  .q summary{font-size:15.5px;padding:17px 0;min-height:54px;align-items:center}
+  .ps{padding:17px 18px}
+  .me img{width:112px;height:112px}
+  footer{padding:30px 0 104px}
+}
+@media(max-width:380px){
+  .wrap{padding:0 15px}
+  h1{font-size:27px}
+  .pr b{font-size:40px}
+  .bar .bp b{font-size:15.5px}
+  .bar .cta{padding:13px 15px;font-size:14.5px}
+}
+/* long Greek words must never push the page sideways */
+h1,h2,h3,p,li,summary{overflow-wrap:break-word}
+/* keep the chat clear of the sticky bar and the notch */
+@media(max-width:759px){
+  .chat{bottom:12px;max-height:calc(100vh - 110px)}
+  .chat .log{padding:14px}
+  .chips{padding:0 14px 12px}
+  .chips button{padding:9px 13px;min-height:38px}
+}
+@media(hover:none){
+  .cta:hover{transform:none}
+  .chatbtn:hover{transform:none}
+}
+
 /* ---------- sticky bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:60;
   background:rgba(7,11,20,.92);backdrop-filter:blur(14px);
@@ -248,13 +295,14 @@ footer a:hover{color:var(--fg)}
 .me h2{font-size:clamp(21px,4vw,28px)}
 
 /* ---------- language toggle ---------- */
-.topbar{position:absolute;top:0;left:0;right:0;z-index:40;padding:16px 0}
+.topbar{position:relative;z-index:40;padding:14px 0 0}
 .topbar .wrap{display:flex;justify-content:flex-end}
 .lang{display:inline-flex;background:rgba(255,255,255,.04);border:1px solid var(--line2);
   border-radius:99px;padding:3px;gap:2px}
 .lang button{appearance:none;background:none;border:0;cursor:pointer;
   font:700 12.5px/1 var(--f);letter-spacing:.06em;color:var(--mut);
-  padding:7px 13px;border-radius:99px;transition:background .15s,color .15s}
+  padding:10px 16px;border-radius:99px;min-height:40px;
+  transition:background .15s,color .15s}
 .lang button[aria-pressed="true"]{background:var(--acc);color:#04170e}
 .lang button:hover:not([aria-pressed="true"]){color:var(--fg)}
 
@@ -323,6 +371,24 @@ footer a:hover{color:var(--fg)}
     <a class="cta heroCta" href="#offer" data-checkout-label data-t="cta1">Κλείσε τη θέση σου · €50 προκαταβολή</a>
     <p class="reassure" data-t="reassure">€50 για να κρατήσεις θέση. Αν αλλάξεις γνώμη
     πριν ξεκινήσει η ομάδα σου, τα παίρνεις πίσω όλα.</p>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow" data-t="e7">Ποιος σου μιλάει</span>
+    <div class="me">
+      <img src="/img/instructor.jpg" width="400" height="400" alt="Ο εκπαιδευτής του Media Buyer CY" loading="lazy" decoding="async">
+      <div>
+        <h2 data-t="h2g">Δεν σου πουλάω θεωρία. Αυτό κάνω κάθε μέρα.</h2>
+        <p data-t="me1">Τρέχω διαφημίσεις για πραγματικές επιχειρήσεις, κάθε μέρα, με δικά
+        τους λεφτά. Σου μαθαίνω ακριβώς αυτό που κάνω: όχι κάτι που διάβασα κάπου, αλλά
+        τη δουλειά για την οποία πληρώνομαι.</p>
+        <p class="mut sm" data-t="me2">Γι' αυτό οι θέσεις είναι δέκα. Σου απαντάω ο ίδιος,
+        γραπτώς, κάθε μέρα για επτά μέρες.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -459,24 +525,6 @@ footer a:hover{color:var(--fg)}
       ισχύει ως προς το υλικό αυτό, σύμφωνα με την κυπριακή νομοθεσία. Αν τελικά δεν θες να
       συνεχίσεις, η προκαταβολή επιστρέφεται εξ ολοκλήρου όσο δεν έχει ξεκινήσει η ομάδα
       σου. <a href="/legal/" style="color:var(--acc)">Αναλυτικά οι όροι</a>.</p>
-    </div>
-  </div>
-</section>
-
-<!-- INSTRUCTOR -->
-<section>
-  <div class="wrap">
-    <span class="eyebrow" data-t="e7">Ποιος σου μιλάει</span>
-    <div class="me">
-      <img src="/img/instructor.jpg" width="400" height="400" alt="Ο εκπαιδευτής του Media Buyer CY" loading="lazy" decoding="async">
-      <div>
-        <h2 data-t="h2g">Δεν σου πουλάω θεωρία. Αυτό κάνω κάθε μέρα.</h2>
-        <p data-t="me1">Τρέχω διαφημίσεις για πραγματικές επιχειρήσεις, κάθε μέρα, με δικά
-        τους λεφτά. Σου μαθαίνω ακριβώς αυτό που κάνω: όχι κάτι που διάβασα κάπου, αλλά
-        τη δουλειά για την οποία πληρώνομαι.</p>
-        <p class="mut sm" data-t="me2">Γι' αυτό οι θέσεις είναι δέκα. Σου απαντάω ο ίδιος,
-        γραπτώς, κάθε μέρα για επτά μέρες.</p>
-      </div>
     </div>
   </div>
 </section>
