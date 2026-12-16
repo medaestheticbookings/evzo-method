@@ -2,14 +2,32 @@
 <html lang="el">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <title>Η θέση σου κλείδωσε | Media Buyer GR</title>
 <meta name="theme-color" content="#0a0e1a">
 <meta name="robots" content="noindex">
 <style>
-  :root{--ink:#0a0e1a;--ink2:#111728;--line:#1e2740;--fg:#eef2f9;--mut:#9aa6bd;--acc:#19c37d}
+  :root{
+  --bg:#070b14; --bg2:#0c1220; --card:#101827; --card2:#131c2e;
+  --line:#1c2740; --line2:#27344f;
+  --fg:#f1f5fb; --mut:#94a2bb; --dim:#6c7990;
+  --acc:#1fd187; --acc-d:#13a86a; --acc-glow:rgba(31,209,135,.16);
+  --warn:#ffb13d; --bad:#ff5f6b;
+  --r:16px; --maxw:760px;
+  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);
+  font-size:17px;line-height:1.62;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--ink);color:var(--fg);
+  body{margin:0;background:var(--bg);color:var(--fg);
     font:400 17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   .wrap{max-width:620px;margin:0 auto;padding:0 22px}
   h1{font-size:clamp(27px,5.5vw,38px);font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
@@ -27,7 +45,7 @@
     width:29px;height:29px;border-radius:9px;background:rgba(25,195,125,.12);
     border:1px solid rgba(25,195,125,.4);color:var(--acc);font-weight:800;font-size:14px;
     display:flex;align-items:center;justify-content:center}
-  .box{background:var(--ink2);border:1px solid var(--line);border-radius:13px;
+  .box{background:var(--card);border:1px solid var(--line);border-radius:13px;
     padding:18px 20px;margin:0 0 18px}
 </style>
 
