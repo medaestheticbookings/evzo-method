@@ -23,6 +23,11 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_CY">
 <meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://evzomethod.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Media Buyer CY: δουλειά από το σπίτι στην Κύπρο, μάθε διαφημίσεις σε 7 μέρες">
+<meta name="twitter:image" content="https://evzomethod.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Δουλειά από το σπίτι στην Κύπρο: μάθε διαφημίσεις σε 7 μέρες">
 <meta name="twitter:description" content="Τρέχε διαφημίσεις για κυπριακές επιχειρήσεις και χρέωσε €400–800 τον μήνα για κάθε μία.">
@@ -234,6 +239,13 @@ footer a:hover{color:var(--fg)}
   border-radius:13px;padding:20px 22px;margin:0 0 4px}
 .ps p:last-child{margin:0}
 .ps p{font-size:15.5px;line-height:1.6;color:#cbd5e6}
+
+.me{display:grid;gap:20px;align-items:start}
+@media(min-width:620px){.me{grid-template-columns:150px 1fr;gap:26px}}
+.me img{width:132px;height:132px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--line2);box-shadow:0 14px 34px -14px rgba(0,0,0,.9)}
+@media(min-width:620px){.me img{width:150px;height:150px}}
+.me h2{font-size:clamp(21px,4vw,28px)}
 
 /* ---------- language toggle ---------- */
 .topbar{position:absolute;top:0;left:0;right:0;z-index:40;padding:16px 0}
@@ -448,6 +460,24 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 
+<!-- INSTRUCTOR -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow" data-t="e7">Ποιος σου μιλάει</span>
+    <div class="me">
+      <img src="/img/instructor.jpg" width="400" height="400" alt="Ο εκπαιδευτής του Media Buyer CY" loading="lazy" decoding="async">
+      <div>
+        <h2 data-t="h2g">Δεν σου πουλάω θεωρία. Αυτό κάνω κάθε μέρα.</h2>
+        <p data-t="me1">Τρέχω διαφημίσεις για πραγματικές επιχειρήσεις, κάθε μέρα, με δικά
+        τους λεφτά. Σου μαθαίνω ακριβώς αυτό που κάνω: όχι κάτι που διάβασα κάπου, αλλά
+        τη δουλειά για την οποία πληρώνομαι.</p>
+        <p class="mut sm" data-t="me2">Γι' αυτό οι θέσεις είναι δέκα. Σου απαντάω ο ίδιος,
+        γραπτώς, κάθε μέρα για επτά μέρες.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PS -->
 <section>
   <div class="wrap">
@@ -551,6 +581,10 @@ f1:"Educational programme. Not an income promise, nor professional or tax advice
 f2:"Terms, privacy and refunds",
 barsm:"deposit &middot; from &euro;997", barcta:"Take a place",
 cht:"Questions", chs:"Answers instantly",
+e7:"Who is talking to you",
+h2g:"I am not selling you theory. This is what I do every day.",
+me1:"I run ads for real businesses every day, with their money. I teach you exactly what I do: not something I read somewhere, but the work I get paid for.",
+me2:"That is why there are ten places. I answer you myself, in writing, every day for seven days.",
 ps1:"<strong>P.S.</strong> There are ten places because I answer you myself, in writing, every day. When they fill, the next group is next month.",
 ps2:"<strong>P.P.S.</strong> If you are thinking about it but not sure: that is why the deposit is &euro;50 and not &euro;997. You hold the place, you get all the material today, and you decide in your own time. If you do not continue, you get it back.",
 cta3:"Hold your place &middot; &euro;50",
