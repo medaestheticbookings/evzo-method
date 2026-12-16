@@ -204,252 +204,208 @@ tbody td:last-child{color:var(--acc);font-weight:800;font-variant-numeric:tabula
 footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--dim);font-size:13.5px}
 footer a{color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line2)}
 footer a:hover{color:var(--fg)}
+/* ---------- language toggle ---------- */
+.topbar{position:absolute;top:0;left:0;right:0;z-index:40;padding:16px 0}
+.topbar .wrap{display:flex;justify-content:flex-end}
+.lang{display:inline-flex;background:rgba(255,255,255,.04);border:1px solid var(--line2);
+  border-radius:99px;padding:3px;gap:2px}
+.lang button{appearance:none;background:none;border:0;cursor:pointer;
+  font:700 12.5px/1 var(--f);letter-spacing:.06em;color:var(--mut);
+  padding:7px 13px;border-radius:99px;transition:background .15s,color .15s}
+.lang button[aria-pressed="true"]{background:var(--acc);color:#04170e}
+.lang button:hover:not([aria-pressed="true"]){color:var(--fg)}
+
+/* ---------- faq chat ---------- */
+.chatbtn{position:fixed;right:16px;bottom:16px;z-index:70;width:54px;height:54px;
+  border-radius:50%;border:1px solid rgba(31,209,135,.45);cursor:pointer;
+  background:linear-gradient(180deg,var(--acc),var(--acc-d));
+  box-shadow:0 12px 28px -8px rgba(31,209,135,.6);
+  display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.chatbtn:hover{transform:translateY(-2px)}
+.chatbtn svg{width:25px;height:25px;stroke:#04170e;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.chatbtn.hide{display:none}
+@media(max-width:759px){.chatbtn{bottom:84px}}
+
+.chat{position:fixed;right:16px;bottom:16px;z-index:80;width:min(380px,calc(100vw - 32px));
+  max-height:min(560px,calc(100vh - 32px));display:none;flex-direction:column;
+  background:var(--bg2);border:1px solid var(--line2);border-radius:18px;overflow:hidden;
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.9)}
+.chat.on{display:flex}
+.chat header{display:flex;align-items:center;gap:11px;padding:15px 16px;
+  border-bottom:1px solid var(--line);background:var(--card)}
+.chat header b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;flex:1}
+.chat header small{display:block;color:var(--acc);font-size:11.5px;font-weight:600}
+.chat header button{appearance:none;background:none;border:0;color:var(--mut);
+  cursor:pointer;font-size:22px;line-height:1;padding:0 2px}
+.chat .log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:14.5px;line-height:1.55}
+.msg.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;
+  border-bottom-left-radius:5px}
+.msg.me{background:var(--acc);color:#04170e;align-self:flex-end;font-weight:600;
+  border-bottom-right-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 14px}
+.chips button{appearance:none;cursor:pointer;background:rgba(31,209,135,.08);
+  border:1px solid rgba(31,209,135,.32);color:var(--acc);border-radius:99px;
+  padding:8px 13px;font:600 12.5px/1.3 var(--f);text-align:right}
+.chips button:hover{background:rgba(31,209,135,.16)}
+.chat .foot{padding:11px 16px 14px;border-top:1px solid var(--line);
+  color:var(--dim);font-size:11.5px;line-height:1.45}
+.chat .foot a{color:var(--acc)}
 </style>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="lang" role="group" aria-label="Γλώσσα / Language">
+      <button type="button" data-lang="el" aria-pressed="true">ΕΛ</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
 
 <main>
 
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="pill"><i></i> 10 θέσεις ανά ομάδα</div>
-    <h1>Τρέχεις διαφημίσεις για επιχειρήσεις. <em>Σε πληρώνουν κάθε μήνα.</em></h1>
-    <p class="lede">Σου μαθαίνω να φέρνεις πελάτες σε επιχειρήσεις με διαφημίσεις, και
-    να χρεώνεις <strong>€400–800 τον μήνα</strong> για κάθε μία. Τρεις επιχειρήσεις
-    είναι <strong>€1.200+ τον μήνα</strong>. Επτά μέρες, μαζί μου, στα ελληνικά.</p>
-    <a class="cta heroCta" href="#offer">Κλείσε τη θέση σου · €50 προκαταβολή</a>
-    <p class="reassure">Επιστρέφεται εξ ολοκλήρου όσο δεν έχει ξεκινήσει η ομάδα σου · Αφαιρείται από το σύνολο των €997</p>
+    <div class="pill"><i></i> <span data-t="pill">10 θέσεις ανά ομάδα</span></div>
+    <h1 data-t="h1">Δούλεψε από όπου θες. <em>Μην ξαναδουλέψεις για αφεντικό.</em></h1>
+    <p class="lede" data-t="lede">Σου μαθαίνω να τρέχεις διαφημίσεις για επιχειρήσεις και
+    να χρεώνεις <strong>€400–800 τον μήνα</strong> για κάθε μία. Τρεις επιχειρήσεις είναι
+    <strong>€1.200+ τον μήνα</strong>, από το λάπτοπ σου.</p>
+    <a class="cta heroCta" href="#offer" data-checkout-label data-t="cta1">Κλείσε τη θέση σου · €50 προκαταβολή</a>
+    <p class="reassure" data-t="reassure">Επτά μέρες, μαζί μου. Επιστρέφεται εξ ολοκλήρου
+    όσο δεν έχει ξεκινήσει η ομάδα σου.</p>
   </div>
 </section>
 
-<!-- PROBLEM -->
+<!-- WHY -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">Γιατί σε πληρώνουν</span>
-    <h2>Κάθε επιχείρηση θέλει πελάτες. Λίγες ξέρουν πώς να τους φέρουν.</h2>
-    <p>Ο ιδιοκτήτης δεν έχει χρόνο να μάθει διαφημίσεις. Έχει δοκιμάσει το μπλε
-    κουμπί «Προώθηση δημοσίευσης» και πήρε προβολές αντί για τηλέφωνα.</p>
-    <p>Εσύ του φέρνεις τηλέφωνα. Σε πληρώνει κάθε μήνα για να συνεχίσεις.
+    <span class="eyebrow" data-t="e1">Γιατί σε πληρώνουν</span>
+    <h2 data-t="h2a">Κάθε επιχείρηση θέλει πελάτες. Λίγες ξέρουν πώς να τους φέρουν.</h2>
+    <p data-t="why1">Ο ιδιοκτήτης δεν έχει χρόνο να μάθει διαφημίσεις. Έχει δοκιμάσει το
+    μπλε κουμπί «Προώθηση δημοσίευσης» και πήρε προβολές αντί για τηλέφωνα.</p>
+    <p data-t="why2">Εσύ του φέρνεις τηλέφωνα. Σε πληρώνει κάθε μήνα για να συνεχίσεις.
     <strong>Αυτή είναι όλη η δουλειά.</strong></p>
   </div>
 </section>
 
-<!-- SYSTEM -->
+<!-- WHAT YOU LEARN -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">Τι θα ξέρεις να κάνεις</span>
-    <h2>Τρία βήματα που δεν αλλάζουν σε κανέναν κλάδο</h2>
-    <div class="grid c3">
-      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1fd187" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h3l5 4V6L6 10H3z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19.5 5.5a9 9 0 010 13"/></svg><h3>Η διαφήμιση</h3>
-        <p class="mut sm">Μία συγκεκριμένη προσφορά, στους ανθρώπους γύρω από το
-        μαγαζί. Όχι brand awareness.</p></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1fd187" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><h3>Η φόρμα</h3>
-        <p class="mut sm">Αφήνουν όνομα και τηλέφωνο. Αυτό είναι το lead. Αυτό
-        πουλάς, όχι «διαφημίσεις».</p></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1fd187" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/><path d="M9.5 7.5l1.8 1.8 3.2-3.3"/></svg><h3>Το τηλέφωνο</h3>
-        <p class="mut sm">Ειδοποίηση στο κινητό του ιδιοκτήτη. Παίρνει, κλείνει,
-        σε ξαναπληρώνει τον επόμενο μήνα.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROGRAM -->
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Το πρόγραμμα</span>
-    <h2>Επτά μέρες, τέσσερα κομμάτια</h2>
-    <p class="mut" style="margin-bottom:22px">Έρευνα, διαφημίσεις, εύρεση πελατών,
-    κλείσιμο, χρέωση. Όλη η αλυσίδα.</p>
+    <span class="eyebrow" data-t="e2">Τι μαθαίνεις</span>
+    <h2 data-t="h2b">Επτά μέρες, από το μηδέν</h2>
     <div class="weeks">
-      <div class="card"><span class="wk">Μέρα 1–2</span><h3>Στήσιμο</h3>
-        <p class="mut sm">Meta Business Manager με σωστή δομή, pixel, πρόσβαση πελάτη,
-        εγγραφή ως αυτοεργοδοτούμενος, ΦΠΑ και τιμολόγηση. Βρίσκουμε μαζί τον κλάδο που σου ταιριάζει και κάνεις την έρευνα αγοράς του.</p></div>
-      <div class="card"><span class="wk">Μέρα 3–4</span><h3>Η καμπάνια</h3>
-        <p class="mut sm">Δομή, targeting, budget, creatives και copy στα ελληνικά που
-        πουλάει. Στήνεις την πρώτη σου καμπάνια και τη διορθώνουμε μαζί.</p></div>
-      <div class="card"><span class="wk">Μέρα 5–6</span><h3>Οι πελάτες</h3>
-        <p class="mut sm">Βρίσκεις 100 υποψήφιες επιχειρήσεις, στέλνεις τα μηνύματα,
-        κάνεις το δωρεάν audit που κλείνει τη συμφωνία.</p></div>
-      <div class="card"><span class="wk">Μέρα 7</span><h3>Η συμφωνία</h3>
-        <p class="mut sm">Τιμολόγηση, συμβόλαιο, onboarding, μηνιαία αναφορά. Τι
-        υπόσχεσαι και τι όχι, και ποιος πληρώνει πάντα το ad budget.</p></div>
+      <div class="card"><span class="wk" data-t="d1">Μέρα 1–2</span><h3 data-t="d1h">Στήσιμο</h3>
+        <p class="mut sm" data-t="d1p">Λογαριασμός διαφημίσεων, pixel, τιμολόγηση.
+        Βρίσκουμε μαζί τον κλάδο που σου ταιριάζει.</p></div>
+      <div class="card"><span class="wk" data-t="d2">Μέρα 3–4</span><h3 data-t="d2h">Η καμπάνια</h3>
+        <p class="mut sm" data-t="d2p">Στήνεις την πρώτη σου διαφήμιση, με δικό σου copy
+        και creative, και τη διορθώνουμε μαζί μέχρι να φέρνει leads.</p></div>
+      <div class="card"><span class="wk" data-t="d3">Μέρα 5–6</span><h3 data-t="d3h">Οι πελάτες</h3>
+        <p class="mut sm" data-t="d3p">Βρίσκεις επιχειρήσεις, στέλνεις τα μηνύματα,
+        κλείνεις τη συμφωνία με δωρεάν audit.</p></div>
+      <div class="card"><span class="wk" data-t="d4">Μέρα 7</span><h3 data-t="d4h">Η χρέωση</h3>
+        <p class="mut sm" data-t="d4p">Τιμολόγηση, συμβόλαιο, μηνιαία αναφορά. Βγαίνεις με
+        καμπάνια που τρέχει και πρόταση έτοιμη να σταλεί.</p></div>
     </div>
   </div>
 </section>
 
-<!-- INCLUDED -->
+<!-- MONEY -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">Τι περιλαμβάνει</span>
-    <h2>Και τι δεν χρειάζεσαι</h2>
-    <ul class="l">
-      <li><strong>Προσωπική συνομιλία μαζί μου</strong> για όλη την εβδομάδα, γραπτώς.
-      Μου στέλνεις την καμπάνια σου, σου λέω τι φταίει. Γράφεις όποτε θες.</li>
-      <li><strong>Η κλειστή ομάδα των 10.</strong> Βλέπεις τι δουλεύει στους άλλους
-      και τι όχι, σε πραγματικό χρόνο.</li>
-      <li><strong>Όλα τα PDF δωρεάν μέσα:</strong> ο οδηγός με όλο το σύστημα,
-      30 διαφημίσεις από την Κύπρο που δούλεψαν με ανάλυση, scripts outreach, πρότυπο
-      πρότασης, συμβόλαιο και μηνιαία αναφορά.</li>
-      <li><strong>Έτοιμες καμπάνιες για 7 κλάδους</strong>: copy, creative brief, φόρμα.</li>
-      <li><strong>Τον κλάδο σου τον βρίσκουμε μαζί.</strong> Μου λες τι σε ενδιαφέρει
-      και σου προτείνω πού αξίζει να μπεις. Η καθοδήγηση είναι ένας προς έναν.</li>
-    </ul>
-    <p style="margin:28px 0 14px"><strong>Δεν χρειάζεσαι:</strong></p>
-    <ul class="l x">
-      <li>Πτυχίο μάρκετινγκ. Κανείς ιδιοκτήτης δεν ρώτησε ποτέ.</li>
-      <li>Κεφάλαιο για διαφημίσεις: το budget είναι του πελάτη, από τη δική του κάρτα.</li>
-      <li>Γραφείο, followers, ή δικό σου προϊόν.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- NUMBERS -->
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Τα νούμερα</span>
-    <h2>Τι χρεώνουν αυτοί που το κάνουν</h2>
-    <div class="tbl">
-      <table>
-        <thead><tr><th>Μέγεθος πελάτη</th><th>Setup</th><th>Μηνιαίο</th></tr></thead>
-        <tbody>
-          <tr><td>Μικρή τοπική επιχείρηση</td><td class="mut">€150</td><td>€300–400</td></tr>
-          <tr><td>Μεσαία επιχείρηση</td><td class="mut">€250</td><td>€400–600</td></tr>
-          <tr><td>Πολλαπλά καταστήματα</td><td class="mut">€400</td><td>€700–1.000</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <span class="eyebrow" data-t="e3">Τα λεφτά</span>
+    <h2 data-t="h2c">Τι χρεώνεις</h2>
     <div class="math">
-      <div class="mrow"><span>3 πελάτες × €400</span><b>€1.200/μήνα</b></div>
-      <div class="mrow"><span>5 πελάτες × €400</span><b>€2.000/μήνα</b></div>
-      <div class="mrow"><span>5 πελάτες × €600</span><b>€3.000/μήνα</b></div>
+      <div class="mrow"><span data-t="m1">3 πελάτες × €400</span><b>€1.200/μήνα</b></div>
+      <div class="mrow"><span data-t="m2">5 πελάτες × €400</span><b>€2.000/μήνα</b></div>
+      <div class="mrow"><span data-t="m3">5 πελάτες × €600</span><b>€3.000/μήνα</b></div>
     </div>
-    <p class="lede">Τρεις πελάτες είναι μισθός. Πέντε είναι επάγγελμα.</p>
-    <div class="anchor">
-      <p><strong>Ένας πελάτης στα €500 τον μήνα ξεπληρώνει όλο το πρόγραμμα σε δύο
-      μήνες.</strong> Ό,τι έρθει μετά είναι δικό σου.</p>
-    </div>
-    <a class="cta ctaMid" href="#offer">Θέλω μία από τις 10 θέσεις · €50</a>
-    <div class="legal"><p>Τα ποσά είναι εύρη τιμών της κυπριακής αγοράς, όχι υπόσχεση
+    <p data-t="money">Το διαφημιστικό budget το πληρώνει πάντα ο πελάτης, από τη δική του
+    κάρτα. Εσύ χρεώνεις για τη δουλειά σου.</p>
+    <div class="legal"><p data-t="disc">Τα ποσά είναι εύρη τιμών της αγοράς, όχι υπόσχεση
     εισοδήματος. Το πρόγραμμα διδάσκει τη μέθοδο· το αν και πόσους πελάτες θα βρεις
-    εξαρτάται από εσένα, τον κλάδο και την προσπάθεια που θα βάλεις. Κανένα κέρδος
-    δεν είναι εγγυημένο.</p></div>
+    εξαρτάται από εσένα και την προσπάθεια που θα βάλεις. Κανένα κέρδος δεν είναι
+    εγγυημένο.</p></div>
   </div>
 </section>
 
-<!-- DISQUALIFY -->
+<!-- WHAT YOU GET -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">Για ποιον δεν είναι</span>
-    <h2>Μην πάρεις θέση αν…</h2>
-    <ul class="l x">
-      <li>Δεν έχεις <strong>1–2 ώρες τη μέρα</strong> για επτά μέρες.</li>
-      <li>Δεν μπορείς να βάλεις <strong>€200–300</strong> δοκιμαστικό budget στη δική
-      σου πρώτη καμπάνια.</li>
-      <li>Περιμένεις να σου φέρω εγώ τους πελάτες.</li>
+    <span class="eyebrow" data-t="e4">Τι παίρνεις</span>
+    <h2 data-t="h2d">Εμένα, για επτά μέρες</h2>
+    <ul class="l">
+      <li data-t="g1"><strong>Προσωπική συνομιλία μαζί μου</strong>, γραπτώς, όποτε θες.
+      Καμία κλήση, κανένα ραντεβού.</li>
+      <li data-t="g2"><strong>Ένας προς έναν.</strong> Μου λες τι σε ενδιαφέρει και σου
+      προτείνω πού αξίζει να μπεις. Όχι ένα γενικό βίντεο για όλους.</li>
+      <li data-t="g3"><strong>Όλα τα PDF δωρεάν:</strong> ο οδηγός, 30 διαφημίσεις με
+      ανάλυση, scripts, πρόταση, συμβόλαιο, μηνιαία αναφορά.</li>
+      <li data-t="g4"><strong>Η κλειστή ομάδα των 10.</strong> Βλέπεις τι δουλεύει στους
+      άλλους.</li>
     </ul>
+    <p class="mut sm" style="margin-top:22px" data-t="g5">Δεν χρειάζεσαι πτυχίο, κεφάλαιο,
+    γραφείο, followers ή δικό σου προϊόν. Λάπτοπ και ίντερνετ.</p>
   </div>
 </section>
 
-<!-- PROOF -->
+<!-- NOT FOR -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">Ποιος σου μιλάει</span>
-    <h2>Δεν σου πουλάω θεωρία. Αυτό κάνω κάθε μέρα.</h2>
-    <p>Τρέχω διαφημίσεις για πραγματικούς πελάτες κάθε μέρα. Σου μαθαίνω αυτό που
-    κάνω, όχι κάτι που διάβασα.</p>
-
-    <!-- TODO_OWNER: ΒΑΛΕ ΕΔΩ ΤΑ ΔΙΚΑ ΣΟΥ ΠΡΑΓΜΑΤΙΚΑ ΝΟΥΜΕΡΑ.
-         Μόνο ό,τι μπορείς να αποδείξεις με screenshot από το Ads Manager.
-         Αν δεν τα βάλεις, σβήσε ολόκληρο το .stats μπλοκ. -->
-    <div class="stats">
-      <div class="stat"><b>TODO</b><small>leads τον τελευταίο μήνα</small></div>
-      <div class="stat"><b>TODO</b><small>μέσο κόστος ανά lead</small></div>
-      <div class="stat"><b>TODO</b><small>ενεργοί πελάτες</small></div>
-    </div>
-
-    <div class="anchor">
-      <p><strong>Αυτή είναι η πρώτη ομάδα.</strong> Δεν έχω ακόμα μαρτυρίες μαθητών, και
-      δεν θα σου σερβίρω φτιαχτές. Γι' αυτό μπαίνεις με <strong>€50</strong> και όχι με
-      ολόκληρο το ποσό.</p>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS: ΚΕΝΟ ΜΕΧΡΙ ΝΑ ΕΡΘΟΥΝ ΑΛΗΘΙΝΕΣ.
-     Ξεσχολίασε αυτό μόνο με πραγματικά λόγια πραγματικού μαθητή, με την άδειά του.
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Τι λένε</span>
-    <h2>Από την πρώτη ομάδα</h2>
-    <figure class="tst">
-      <blockquote>ΤΟ ΠΡΑΓΜΑΤΙΚΟ ΣΧΟΛΙΟ ΕΔΩ</blockquote>
-      <figcaption>Όνομα · Πόλη · τι πέτυχε</figcaption>
-    </figure>
-  </div>
-</section>
--->
-
-<!-- FAQ -->
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Πριν ρωτήσεις</span>
-    <h2>Τα τέσσερα που με ρωτάνε πάντα</h2>
-    <details class="q"><summary>Δεν ξέρω τίποτα από διαφημίσεις. Θα τα καταφέρω;</summary>
-      <p class="mut sm">Το πρόγραμμα ξεκινάει από το μηδέν: οι πρώτες δύο μέρες είναι το
-      στήσιμο του λογαριασμού. Αυτό που χρειάζεται δεν είναι γνώση, είναι 5–8 ώρες την
-      μέρα, για επτά μέρες. Αν δεν τις έχεις, μην πάρεις θέση.</p></details>
-    <details class="q"><summary>Γιατί προκαταβολή και όχι ολόκληρο το ποσό;</summary>
-      <p class="mut sm">Γιατί δεν θέλω να πληρώσεις τα €997 πριν δεις τι παίρνεις. Με τα
-      €50 κλειδώνει η θέση, παίρνεις αμέσως όλο το υλικό σε PDF, και μπαίνεις στο chat.
-      Το υπόλοιπο το δίνεις όταν εσύ πεις ότι είσαι έτοιμος να ξεκινήσεις.</p></details>
-    <details class="q"><summary>Τι γίνεται αν αλλάξω γνώμη;</summary>
-      <p class="mut sm">Όσο δεν έχει ξεκινήσει η ομάδα σου, η προκαταβολή επιστρέφεται
-      εξ ολοκλήρου, ακόμη κι αν έχεις ήδη κατεβάσει τα PDF. Στέλνεις ένα email και
-      τελείωσε. Μετά την έναρξη δεν επιστρέφεται, γιατί η θέση έχει δεσμευτεί.</p></details>
-    <details class="q"><summary>Θα χρειαστεί να μιλήσουμε στο τηλέφωνο;</summary>
-      <p class="mut sm">Ποτέ. Όλα γίνονται γραπτώς στο chat, όποτε σε βολεύει. Δεν
-      υπάρχουν κλήσεις, ραντεβού, ούτε ώρες που πρέπει να είσαι κάπου.</p></details>
+    <span class="eyebrow" data-t="e5">Για ποιον δεν είναι</span>
+    <h2 data-t="h2e">Μην πάρεις θέση αν…</h2>
+    <ul class="l x">
+      <li data-t="n1">Δεν έχεις <strong>1–2 ώρες τη μέρα</strong> για επτά μέρες.</li>
+      <li data-t="n2">Δεν μπορείς να βάλεις <strong>€200–300</strong> δοκιμαστικό budget
+      στη δική σου πρώτη καμπάνια.</li>
+      <li data-t="n3">Περιμένεις να σου φέρω εγώ τους πελάτες.</li>
+    </ul>
   </div>
 </section>
 
 <!-- OFFER -->
 <section id="offer">
   <div class="wrap">
-    <span class="eyebrow">Πώς μπαίνεις</span>
-    <h2>Προκαταβολή και θέση</h2>
+    <span class="eyebrow" data-t="e6">Πώς μπαίνεις</span>
+    <h2 data-t="h2f">€50 τώρα, η θέση δική σου</h2>
     <ol class="steps">
-      <li><strong>Πληρώνεις την προκαταβολή των €50</strong> και κλειδώνει η θέση σου
-      για την επόμενη ομάδα. Αφαιρείται από το συνολικό ποσό.</li>
-      <li><strong>Παίρνεις αμέσως όλα τα PDF</strong> στο email σου, την ίδια στιγμή.
-      Ξεκινάς να διαβάζεις πριν καν αρχίσει η ομάδα.</li>
-      <li><strong>Μπαίνεις στο chat</strong> με το που πληρώσεις. Καμία κλήση, κανένα
-      ραντεβού. Γράφεις όποτε σε βολεύει και απαντάω.</li>
-      <li><strong>Το υπόλοιπο των €947</strong> όταν είσαι έτοιμος να ξεκινήσεις.
-      Μου το λες εσύ, σου στέλνω τον σύνδεσμο, και μπαίνεις στην επόμενη ομάδα.</li>
+      <li data-t="s1"><strong>Πληρώνεις €50</strong> και κλειδώνει η θέση σου. Αφαιρούνται
+      από το σύνολο.</li>
+      <li data-t="s2"><strong>Παίρνεις αμέσως όλα τα PDF</strong> στο email σου.</li>
+      <li data-t="s3"><strong>Μπαίνεις στο chat</strong> την ίδια στιγμή. Γράφεις όποτε θες.</li>
+      <li data-t="s4"><strong>Τα υπόλοιπα €947</strong> όταν εσύ πεις ότι είσαι έτοιμος να
+      ξεκινήσεις.</li>
     </ol>
 
     <div class="offer">
-      <div class="pr"><b>€50</b> <span>προκαταβολή</span></div>
-      <p class="mut sm" style="margin:0">Συνολικό κόστος προγράμματος
-      <strong>€997</strong>: €50 τώρα, €947 όταν ξεκινήσεις. Χωρίς συνδρομή.</p>
-      <a class="cta" href="#" data-checkout>Κλείσε τη θέση σου · €50</a>
-      <p class="paynote">Πληρωμή με κάρτα μέσω Stripe · Τα PDF έρχονται αμέσως στο email σου</p>
+      <div class="pr"><b>€50</b> <span data-t="dep">προκαταβολή</span></div>
+      <p class="mut sm" style="margin:0" data-t="tot">Συνολικό κόστος <strong>€997</strong>:
+      €50 τώρα, €947 όταν ξεκινήσεις. Χωρίς συνδρομή.</p>
+      <a class="cta" href="#" data-checkout data-t="cta2">Κλείσε τη θέση σου · €50</a>
+      <p class="paynote" data-t="pay">Πληρωμή με κάρτα μέσω Stripe · Τα PDF έρχονται αμέσως</p>
       <div class="guard">
-        <span>✓ Πλήρης επιστροφή πριν την έναρξη</span>
-        <span>✓ Τα €50 αφαιρούνται από τα €997</span>
-        <span>✓ Χωρίς συνδρομή, χωρίς κρυφές χρεώσεις</span>
+        <span data-t="gu1">✓ Πλήρης επιστροφή πριν την έναρξη</span>
+        <span data-t="gu2">✓ Τα €50 αφαιρούνται από τα €997</span>
+        <span data-t="gu3">✓ Χωρίς συνδρομή, χωρίς κρυφές χρεώσεις</span>
       </div>
     </div>
 
+    <p class="mut sm" data-t="first"><strong style="color:var(--fg)">Αυτή είναι η πρώτη
+    ομάδα.</strong> Δεν έχω ακόμα μαρτυρίες μαθητών, και δεν θα σου σερβίρω φτιαχτές.
+    Γι' αυτό μπαίνεις με €50 και όχι με ολόκληρο το ποσό.</p>
+
     <div class="legal">
-      <p>Η προκαταβολή κατοχυρώνει μία από τις 10 θέσεις της επόμενης ομάδας και
-      αφαιρείται από το συνολικό ποσό των €997. Με την πληρωμή ζητείται η ρητή
-      συγκατάθεσή σου ώστε να ξεκινήσει αμέσως η παράδοση του ψηφιακού υλικού (τα PDF)·
-      με αυτήν, το δικαίωμα υπαναχώρησης 14 ημερών παύει να ισχύει ως προς το υλικό
-      αυτό, σύμφωνα με την κυπριακή νομοθεσία. Αν τελικά δεν θες να συνεχίσεις, η
-      προκαταβολή επιστρέφεται εξ ολοκλήρου όσο δεν έχει ξεκινήσει η ομάδα σου.
-      <a href="/legal/" style="color:var(--acc)">Αναλυτικά οι όροι</a>.</p>
+      <p data-t="terms">Η προκαταβολή κατοχυρώνει μία από τις 10 θέσεις και αφαιρείται από
+      τα €997. Με την πληρωμή ζητείται η ρητή συγκατάθεσή σου ώστε να ξεκινήσει αμέσως η
+      παράδοση του ψηφιακού υλικού· με αυτήν, το δικαίωμα υπαναχώρησης 14 ημερών παύει να
+      ισχύει ως προς το υλικό αυτό, σύμφωνα με την κυπριακή νομοθεσία. Αν τελικά δεν θες να
+      συνεχίσεις, η προκαταβολή επιστρέφεται εξ ολοκλήρου όσο δεν έχει ξεκινήσει η ομάδα
+      σου. <a href="/legal/" style="color:var(--acc)">Αναλυτικά οι όροι</a>.</p>
     </div>
   </div>
 </section>
@@ -459,48 +415,199 @@ footer a:hover{color:var(--fg)}
 <footer>
   <div class="wrap">
     <p style="margin:0 0 9px;color:var(--fg);font-weight:800;letter-spacing:-.02em;font-size:15px">Media Buyer CY</p>
-    <p style="margin:0 0 11px">Εκπαιδευτικό πρόγραμμα. Δεν αποτελεί υπόσχεση εισοδήματος
-    ούτε επαγγελματική ή φορολογική συμβουλή.</p>
-    <p style="margin:0"><a href="/legal/">Όροι, απόρρητο και επιστροφές</a></p>
+    <p style="margin:0 0 11px" data-t="f1">Εκπαιδευτικό πρόγραμμα. Δεν αποτελεί υπόσχεση
+    εισοδήματος ούτε επαγγελματική ή φορολογική συμβουλή.</p>
+    <p style="margin:0"><a href="/legal/" data-t="f2">Όροι, απόρρητο και επιστροφές</a></p>
   </div>
 </footer>
 
-<!-- sticky mobile CTA -->
 <div class="bar" id="bar">
-  <div class="bp"><b>€50</b><small>προκαταβολή · από €997</small></div>
-  <a class="cta" href="#offer" data-bar>Κλείσε θέση</a>
+  <div class="bp"><b>€50</b><small data-t="barsm">προκαταβολή · από €997</small></div>
+  <a class="cta" href="#offer" data-bar data-t="barcta">Κλείσε θέση</a>
 </div>
+
+<button class="chatbtn" id="chatbtn" type="button" aria-label="Ερωτήσεις">
+  <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9.3 9.3 0 01-2.9-.4L3 21l1.6-4.7A8.1 8.1 0 013 11.5 8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/></svg>
+</button>
+
+<aside class="chat" id="chat" aria-live="polite">
+  <header>
+    <div style="flex:1">
+      <b data-t="cht">Ερωτήσεις</b>
+      <small data-t="chs">Απαντάει αμέσως</small>
+    </div>
+    <button type="button" id="chatx" aria-label="Κλείσιμο">&times;</button>
+  </header>
+  <div class="log" id="chatlog"></div>
+  <div class="chips" id="chatchips"></div>
+  <p class="foot" data-t="chf">Αυτόματες απαντήσεις στις συχνές ερωτήσεις. Για οτιδήποτε
+  άλλο, <a href="/legal/">δες τους όρους</a>.</p>
+</aside>
 
 <script>
 (function(){
-  /* Ο σύνδεσμος πληρωμής της προκαταβολής μπαίνει εδώ. */
-  var DEPOSIT_URL = "";
+/* ---------------- copy ---------------- */
+var EN = {
+pill:"10 places per group",
+h1:"Work from anywhere. <em>Never work for a boss again.</em>",
+lede:"I teach you to run ads for businesses and charge <strong>&euro;400&ndash;800 a month</strong> for each one. Three businesses is <strong>&euro;1,200+ a month</strong>, from your laptop.",
+cta1:"Take your place &middot; &euro;50 deposit",
+reassure:"Seven days, with me. Fully refunded as long as your group has not started.",
+e1:"Why they pay you",
+h2a:"Every business wants customers. Few know how to get them.",
+why1:"The owner has no time to learn ads. He has tried the blue Boost post button and got views instead of phone calls.",
+why2:"You bring him phone calls. He pays you every month to keep going. <strong>That is the whole job.</strong>",
+e2:"What you learn",
+h2b:"Seven days, from zero",
+d1:"Day 1&ndash;2", d1h:"Setup",
+d1p:"Ad account, pixel, invoicing. We find the niche that suits you together.",
+d2:"Day 3&ndash;4", d2h:"The campaign",
+d2p:"You build your first ad, with your own copy and creative, and we fix it together until it brings leads.",
+d3:"Day 5&ndash;6", d3h:"The clients",
+d3p:"You find businesses, send the messages, close the deal with a free audit.",
+d4:"Day 7", d4h:"Getting paid",
+d4p:"Invoicing, contract, monthly report. You finish with a campaign running and a proposal ready to send.",
+e3:"The money", h2c:"What you charge",
+m1:"3 clients &times; &euro;400", m2:"5 clients &times; &euro;400", m3:"5 clients &times; &euro;600",
+money:"The ad budget is always paid by the client, from their own card. You charge for your work.",
+disc:"These are market price ranges, not an income promise. The programme teaches the method; whether and how many clients you find depends on you and the work you put in. No earnings are guaranteed.",
+e4:"What you get", h2d:"Me, for seven days",
+g1:"<strong>Personal conversation with me</strong>, in writing, whenever you want. No calls, no appointments.",
+g2:"<strong>One to one.</strong> You tell me what interests you and I recommend where it is worth going in. Not one generic video for everyone.",
+g3:"<strong>Every PDF free:</strong> the guide, 30 ads with analysis, scripts, proposal, contract, monthly report.",
+g4:"<strong>The closed group of 10.</strong> You see what is working for the others.",
+g5:"You need no degree, no capital, no office, no followers and no product of your own. A laptop and internet.",
+e5:"Who it is not for", h2e:"Do not take a place if&hellip;",
+n1:"You do not have <strong>1&ndash;2 hours a day</strong> for seven days.",
+n2:"You cannot put <strong>&euro;200&ndash;300</strong> of test budget into your own first campaign.",
+n3:"You expect me to bring you the clients.",
+e6:"How you join", h2f:"&euro;50 now, the place is yours",
+s1:"<strong>You pay &euro;50</strong> and your place is locked. It comes off the total.",
+s2:"<strong>You get every PDF immediately</strong> in your inbox.",
+s3:"<strong>You are in the chat</strong> the same moment. Write whenever you want.",
+s4:"<strong>The remaining &euro;947</strong> when you say you are ready to start.",
+dep:"deposit",
+tot:"Total cost <strong>&euro;997</strong>: &euro;50 now, &euro;947 when you start. No subscription.",
+cta2:"Take your place &middot; &euro;50",
+pay:"Card payment via Stripe &middot; The PDFs arrive immediately",
+gu1:"&check; Full refund before the start", gu2:"&check; The &euro;50 comes off the &euro;997",
+gu3:"&check; No subscription, no hidden charges",
+first:"<strong style=\"color:var(--fg)\">This is the first group.</strong> I have no student testimonials yet, and I will not serve you fake ones. That is why you join with &euro;50 and not the whole amount.",
+terms:"The deposit secures one of the 10 places and comes off the &euro;997. At payment you are asked for your express consent for delivery of the digital material to begin immediately; with it, the 14 day right of withdrawal ceases to apply to that material, under Cypriot law. If you decide not to continue, the deposit is refunded in full as long as your group has not started. <a href=\"/legal/\" style=\"color:var(--acc)\">Full terms</a>.",
+f1:"Educational programme. Not an income promise, nor professional or tax advice.",
+f2:"Terms, privacy and refunds",
+barsm:"deposit &middot; from &euro;997", barcta:"Take a place",
+cht:"Questions", chs:"Answers instantly",
+chf:"Automatic answers to common questions. For anything else, <a href=\"/legal/\">see the terms</a>."
+};
 
-  var main = document.querySelectorAll("[data-checkout]");
+var D = document, EL = {}, lang = "el";
+D.querySelectorAll("[data-t]").forEach(function(n){ EL[n.dataset.t] = n.innerHTML; });
+
+function setLang(l){
+  lang = l;
+  D.documentElement.lang = l;
+  D.querySelectorAll("[data-t]").forEach(function(n){
+    var k = n.dataset.t, v = (l === "en") ? EN[k] : EL[k];
+    if (v) n.innerHTML = v;
+  });
+  D.querySelectorAll("[data-lang]").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.dataset.lang === l));
+  });
+  try { localStorage.setItem("mbcy_lang", l); } catch(e){}
+  paintCheckout();
+  paintChat();
+}
+D.querySelectorAll("[data-lang]").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+});
+/* Greek is the default. Only a previous explicit choice changes it, never the browser locale. */
+try { if (localStorage.getItem("mbcy_lang") === "en") setLang("en"); } catch(e){}
+
+/* ---------------- checkout ---------------- */
+var DEPOSIT_URL = "";
+function paintCheckout(){
   if (DEPOSIT_URL) {
-    main.forEach(function(a){ a.href = DEPOSIT_URL; });
-  } else {
-    main.forEach(function(a){
-      a.setAttribute("aria-disabled","true");
-      a.textContent = "Οι θέσεις ανοίγουν σύντομα";
+    D.querySelectorAll("[data-checkout]").forEach(function(a){
+      a.href = DEPOSIT_URL; a.removeAttribute("aria-disabled");
     });
-    var b = document.querySelector("[data-bar]");
-    if (b) b.textContent = "Σύντομα";
+    return;
   }
+  D.querySelectorAll("[data-checkout]").forEach(function(a){
+    a.setAttribute("aria-disabled","true");
+    a.textContent = lang === "en" ? "Places open shortly" : "Οι θέσεις ανοίγουν σύντομα";
+  });
+  var bb = D.querySelector("[data-bar]");
+  if (bb) bb.textContent = lang === "en" ? "Soon" : "Σύντομα";
+}
+paintCheckout();
 
-  /* sticky bar appears once the hero is behind you, hides over the offer */
-  var bar = document.getElementById("bar"), offer = document.getElementById("offer");
-  var inOffer = false;
-  if ("IntersectionObserver" in window && offer) {
-    new IntersectionObserver(function(e){ inOffer = e[0].isIntersecting; tick(); },
-      {threshold:0}).observe(offer);
-  }
-  function tick(){
-    var past = window.scrollY > window.innerHeight * .75;
-    bar.classList.toggle("on", past && !inOffer);
-  }
-  addEventListener("scroll", tick, {passive:true});
-  tick();
+/* ---------------- sticky bar ---------------- */
+var bar = D.getElementById("bar"), offer = D.getElementById("offer"), inOffer = false;
+if ("IntersectionObserver" in window && offer) {
+  new IntersectionObserver(function(e){ inOffer = e[0].isIntersecting; tick(); },{threshold:0}).observe(offer);
+}
+function tick(){ bar.classList.toggle("on", window.scrollY > innerHeight*0.75 && !inOffer); }
+addEventListener("scroll", tick, {passive:true}); tick();
+
+/* ---------------- FAQ chat ---------------- */
+var QA = {
+el: [
+ ["Πόσο κοστίζει;","Συνολικά €997. Πληρώνεις €50 τώρα για να κλειδώσει η θέση σου, και τα υπόλοιπα €947 όταν εσύ πεις ότι είσαι έτοιμος να ξεκινήσεις. Χωρίς συνδρομή."],
+ ["Πόσα μπορώ να βγάλω;","Οι επιχειρήσεις πληρώνουν συνήθως €400–800 τον μήνα η καθεμία. Τρεις πελάτες είναι €1.200+ τον μήνα. Δεν είναι εγγυημένο: εξαρτάται από εσένα και τη δουλειά που θα βάλεις."],
+ ["Δεν ξέρω τίποτα από διαφημίσεις","Ξεκινάμε από το μηδέν, από το στήσιμο του λογαριασμού. Δεν χρειάζεται γνώση ούτε πτυχίο. Χρειάζονται 1–2 ώρες τη μέρα για επτά μέρες."],
+ ["Πόσο διαρκεί;","Επτά μέρες. Μέρα 1–2 στήσιμο, 3–4 η πρώτη σου καμπάνια, 5–6 η εύρεση πελατών, μέρα 7 η χρέωση."],
+ ["Θα μιλήσουμε στο τηλέφωνο;","Ποτέ. Όλα γίνονται γραπτώς στο chat, όποτε σε βολεύει. Καμία κλήση, κανένα ραντεβού."],
+ ["Αν αλλάξω γνώμη;","Όσο δεν έχει ξεκινήσει η ομάδα σου, τα €50 επιστρέφονται εξ ολοκλήρου, ακόμη κι αν έχεις ήδη κατεβάσει τα PDF. Στέλνεις ένα email και τελείωσε."],
+ ["Χρειάζομαι λεφτά για διαφημίσεις;","Το budget των πελατών το πληρώνουν οι ίδιοι, από τη δική τους κάρτα. Για τη δική σου πρώτη δοκιμαστική καμπάνια χρειάζεσαι €200–300, ώστε να έχεις αποτέλεσμα να δείξεις."],
+ ["Σε ποιον κλάδο;","Όποιον σε ενδιαφέρει. Μου λες τι σου αρέσει και σου προτείνω πού αξίζει να μπεις. Δεν σε κλειδώνω σε καμία νίσα."],
+ ["Τι ακριβώς παίρνω;","Προσωπική συνομιλία μαζί μου για επτά μέρες, την κλειστή ομάδα των 10, και όλα τα PDF: οδηγό, 30 διαφημίσεις με ανάλυση, scripts, πρόταση, συμβόλαιο και μηνιαία αναφορά."]
+],
+en: [
+ ["How much is it?","€997 in total. You pay €50 now to lock your place, and the remaining €947 when you say you are ready to start. No subscription."],
+ ["How much can I make?","Businesses usually pay €400–800 a month each. Three clients is €1,200+ a month. It is not guaranteed: it depends on you and the work you put in."],
+ ["I know nothing about ads","We start from zero, from setting up the account. No knowledge or degree needed. It takes 1–2 hours a day for seven days."],
+ ["How long is it?","Seven days. Day 1–2 setup, 3–4 your first campaign, 5–6 finding clients, day 7 getting paid."],
+ ["Will we talk on the phone?","Never. Everything is in writing in the chat, whenever suits you. No calls, no appointments."],
+ ["What if I change my mind?","As long as your group has not started, the €50 is refunded in full, even if you already downloaded the PDFs. One email and it is done."],
+ ["Do I need money for ads?","Clients pay their own ad budget, from their own card. For your own first test campaign you need €200–300, so you have a result to show."],
+ ["Which niche?","Whichever interests you. You tell me what you like and I recommend where it is worth going in. I do not lock you into any niche."],
+ ["What exactly do I get?","Personal conversation with me for seven days, the closed group of 10, and every PDF: the guide, 30 ads with analysis, scripts, proposal, contract and monthly report."]
+]};
+var HI = { el:"Γεια! Ρώτα με ό,τι θες για το πρόγραμμα. Διάλεξε κάτι από κάτω ή γράψε την ερώτησή σου.",
+           en:"Hi! Ask me anything about the programme. Pick one below or type your question." },
+    NF = { el:"Δεν το βρήκα αυτό. Δοκίμασε μία από τις ερωτήσεις από κάτω, ή δες τους όρους.",
+           en:"I did not find that one. Try one of the questions below, or see the terms." };
+
+var log = D.getElementById("chatlog"), chips = D.getElementById("chatchips"),
+    chat = D.getElementById("chat"), btn = D.getElementById("chatbtn");
+
+function say(text, who){
+  var d = D.createElement("div");
+  d.className = "msg " + who; d.textContent = text;
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+function answer(i){
+  var set = QA[lang] || QA.el;
+  say(set[i][0], "me");
+  setTimeout(function(){ say(set[i][1], "bot"); }, 260);
+}
+function paintChat(){
+  if (!log) return;
+  log.innerHTML = ""; chips.innerHTML = "";
+  say(HI[lang] || HI.el, "bot");
+  (QA[lang] || QA.el).forEach(function(pair, i){
+    var b = D.createElement("button");
+    b.type = "button"; b.textContent = pair[0];
+    b.addEventListener("click", function(){ answer(i); });
+    chips.appendChild(b);
+  });
+}
+paintChat();
+btn.addEventListener("click", function(){ chat.classList.add("on"); btn.classList.add("hide"); });
+D.getElementById("chatx").addEventListener("click", function(){
+  chat.classList.remove("on"); btn.classList.remove("hide");
+});
 })();
 </script>
 </body>
