@@ -43,6 +43,17 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
   h2{margin-top:34px}
   header{padding:34px 0 6px}
 }
+/* centred */
+body{text-align:center}
+h1,h2,h3,p,li{text-align:center}
+ul{padding-left:0;list-style:none;max-width:600px;margin-left:auto;margin-right:auto}
+ul li{position:relative;padding-top:0}
+ul li::before{content:"·";color:var(--acc);font-weight:800;margin-left:-14px;padding-left:6px}
+.box{max-width:600px;margin-left:auto;margin-right:auto;border-left:0;border-top:3px solid var(--acc)}
+header,main,footer{text-align:center}
+.steps li{padding-left:0;padding-top:42px;text-align:center}
+.steps li::before{left:50%;transform:translateX(-50%);top:0}
+.tick{margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
