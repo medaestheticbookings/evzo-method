@@ -36,13 +36,13 @@
 {"@type":"WebSite","@id":"https://evzomethod.com/#site","url":"https://evzomethod.com/","name":"EVZO","inLanguage":["el","en"],"publisher":{"@id":"https://evzomethod.com/#org"}},
 {"@type":"Course","@id":"https://evzomethod.com/#course","name":"EVZO: διαφημίσεις και lead generation για κυπριακές επιχειρήσεις","description":"Πρόγραμμα επτά ημερών με προσωπική γραπτή καθοδήγηση: στήσιμο λογαριασμού διαφημίσεων, πρώτη καμπάνια, εύρεση πελατών, τιμολόγηση. Για όποιον θέλει να δουλεύει από το σπίτι στην Κύπρο.","inLanguage":"el","provider":{"@id":"https://evzomethod.com/#org"},"educationalLevel":"Beginner","numberOfLessons":7,"timeRequired":"P7D","teaches":["Διαφημίσεις Facebook και Instagram","Έρευνα αγοράς","Εύρεση πελατών","Τιμολόγηση υπηρεσιών","Lead generation"],
 "hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"P7D","numberOfCredits":7,"inLanguage":"el","location":{"@type":"VirtualLocation","url":"https://evzomethod.com/"},"maximumAttendeeCapacity":10},
-"offers":{"@type":"Offer","price":"1500","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","url":"https://evzomethod.com/#offer","category":"Paid"}},
+"offers":{"@type":"Offer","price":"1495","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","url":"https://evzomethod.com/#offer","category":"Paid"}},
 {"@type":"FAQPage","@id":"https://evzomethod.com/#faq","mainEntity":[
-{"@type":"Question","name":"Πόσο κοστίζει το πρόγραμμα;","acceptedAnswer":{"@type":"Answer","text":"Συνολικά €1.500. Μπορείς να πληρώσεις σε 3 δόσεις των €500. Πληρώνεις €50 προκαταβολή για να κλειδώσει η θέση σου και αφαιρούνται από την πρώτη δόση. Χωρίς συνδρομή."}},
+{"@type":"Question","name":"Πόσο κοστίζει το πρόγραμμα;","acceptedAnswer":{"@type":"Answer","text":"Συνολικά €1.495, σε 3 δόσεις. Πληρώνεις €50 προκαταβολή για να κλειδώσει η θέση σου και αφαιρούνται από την πρώτη δόση, η οποία γίνεται €445. Ακολουθούν δύο δόσεις των €500. Χωρίς συνδρομή."}},
 {"@type":"Question","name":"Πόσα μπορώ να βγάλω τρέχοντας διαφημίσεις στην Κύπρο;","acceptedAnswer":{"@type":"Answer","text":"Οι επιχειρήσεις πληρώνουν συνήθως €400 έως €800 τον μήνα η καθεμία. Τρεις πελάτες είναι πάνω από €1.200 τον μήνα. Δεν είναι εγγυημένο, εξαρτάται από εσένα και τη δουλειά που θα βάλεις."}},
 {"@type":"Question","name":"Χρειάζομαι εμπειρία ή πτυχίο;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Ξεκινάμε από το μηδέν, από το στήσιμο του λογαριασμού διαφημίσεων. Χρειάζονται 1 με 2 ώρες τη μέρα για επτά μέρες."}},
 {"@type":"Question","name":"Πόσο διαρκεί;","acceptedAnswer":{"@type":"Answer","text":"Επτά μέρες. Μέρα 1 και 2 το στήσιμο, 3 και 4 η πρώτη καμπάνια, 5 και 6 η εύρεση πελατών, μέρα 7 η τιμολόγηση και η χρέωση."}},
-{"@type":"Question","name":"Θα χρειαστεί να μιλήσουμε στο τηλέφωνο;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Όλη η καθοδήγηση γίνεται γραπτώς μέσω chat, όποτε σε βολεύει. Καμία κλήση και κανένα ραντεβού."}},
+{"@type":"Question","name":"Γίνονται ζωντανές κλήσεις;","acceptedAnswer":{"@type":"Answer","text":"Ναι. Γίνονται 4 ζωντανές κλήσεις των 30 λεπτών, μία ανά ενότητα, σε ώρα που βολεύει και τους δύο. Ενδιάμεσα η επικοινωνία γίνεται γραπτώς μέσω chat."}},
 {"@type":"Question","name":"Τι γίνεται αν αλλάξω γνώμη;","acceptedAnswer":{"@type":"Answer","text":"Όσο δεν έχει ξεκινήσει η ομάδα σου, η προκαταβολή των €50 επιστρέφεται εξ ολοκλήρου, ακόμη κι αν έχεις ήδη κατεβάσει το υλικό."}}
 ]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -447,6 +447,17 @@ footer{text-align:center}
   background:linear-gradient(180deg,rgba(31,209,135,.07),var(--card))}
 .vsc.good h3{color:var(--acc)}
 .vsc.good li{color:#dbe4f1}
+.lf{max-width:440px;margin:22px auto 0;display:flex;flex-direction:column;gap:11px}
+.lf input{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;
+  color:var(--fg);font:500 16.5px/1 var(--f);padding:17px 18px;text-align:center;
+  min-height:56px;-webkit-appearance:none}
+.lf input::placeholder{color:var(--dim)}
+.lf input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(31,209,135,.16)}
+.lf input[aria-invalid="true"]{border-color:var(--bad)}
+.lf .cta{margin:0;width:100%}
+.lfnote{color:var(--dim);font-size:12.5px;margin:0}
+.lfmsg{margin:0;font-size:14.5px;font-weight:600;min-height:1px}
+.lfmsg.ok{color:var(--acc)} .lfmsg.err{color:var(--bad)}
 </style>
 </head>
 <body>
@@ -473,13 +484,13 @@ footer{text-align:center}
     <strong>€1.200+ τον μήνα</strong> από το λάπτοπ σου: χωρίς αφεντικό, χωρίς ωράριο,
     χωρίς άδεια από κανέναν.</p>
     <div class="pricetag">
-      <div><b data-t="pt1">€1.500</b><small data-t="pt2">ή 3 δόσεις των €500</small></div>
+      <div><b data-t="pt1">€1.495</b><small data-t="pt2">ή σε 3 δόσεις</small></div>
       <span class="psep"></span>
       <div><b data-t="pt3">€50</b><small data-t="pt4">για να κρατήσεις θέση τώρα</small></div>
     </div>
     <a class="cta heroCta" href="#offer" data-checkout-label data-t="cta1">Κλείσε τη θέση σου · €50 προκαταβολή</a>
-    <p class="reassure" data-t="reassure">€50 για να κρατήσεις θέση. Αν αλλάξεις γνώμη
-    πριν ξεκινήσει η ομάδα σου, τα παίρνεις πίσω όλα.</p>
+    <p class="reassure" data-t="reassure">Επτά μέρες μαζί μου, με ζωντανές κλήσεις. €50 για
+    να κρατήσεις θέση, και αν αλλάξεις γνώμη πριν ξεκινήσει η ομάδα σου τα παίρνεις πίσω όλα.</p>
   </div>
 </section>
 
@@ -494,8 +505,8 @@ footer{text-align:center}
         <p data-t="me1">Τρέχω διαφημίσεις για πραγματικές επιχειρήσεις, κάθε μέρα, με δικά
         τους λεφτά. Σου μαθαίνω ακριβώς αυτό που κάνω: όχι κάτι που διάβασα κάπου, αλλά
         τη δουλειά για την οποία πληρώνομαι.</p>
-        <p class="mut sm" data-t="me2">Γι' αυτό οι θέσεις είναι δέκα. Σου απαντάω ο ίδιος,
-        γραπτώς, κάθε μέρα για επτά μέρες.</p>
+        <p class="mut sm" data-t="me2">Γι' αυτό οι θέσεις είναι δέκα. Μπαίνω σε κλήση μαζί σου
+        και σου απαντάω ο ίδιος κάθε μέρα.</p>
       </div>
     </div>
   </div>
@@ -567,8 +578,10 @@ footer{text-align:center}
     <span class="eyebrow" data-t="e4">Τι παίρνεις</span>
     <h2 data-t="h2d">Δεν αγοράζεις βίντεο. Αγοράζεις εμένα για επτά μέρες.</h2>
     <ul class="l">
-      <li data-t="g1"><strong>Προσωπική συνομιλία μαζί μου</strong>, γραπτώς, όποτε θες.
-      Καμία κλήση, κανένα ραντεβού.</li>
+      <li data-t="g1"><strong>4 ζωντανές κλήσεις των 30 λεπτών</strong> μαζί μου, μία για
+      κάθε ενότητα. Μοιραζόμαστε οθόνη, βλέπω τον λογαριασμό σου και διορθώνουμε ό,τι χρειάζεται.</li>
+      <li data-t="g1b"><strong>Και chat ενδιάμεσα</strong>, γραπτώς, όποτε θες. Δεν περιμένεις
+      την επόμενη κλήση για να ρωτήσεις.</li>
       <li data-t="g2"><strong>Ένας προς έναν.</strong> Μου λες τι σε ενδιαφέρει και σου
       προτείνω πού αξίζει να μπεις. Όχι ένα γενικό βίντεο για όλους.</li>
       <li data-t="g6"><strong>7 μαθήματα σε 4 ενότητες</strong>, ένα κάθε μέρα, δικά σου για πάντα.</li>
@@ -596,6 +609,24 @@ footer{text-align:center}
   </div>
 </section>
 
+<!-- LEAD MAGNET -->
+<section id="guide">
+  <div class="wrap">
+    <span class="eyebrow" data-t="e10">Δωρεάν</span>
+    <h2 data-t="h2j">Δεν είσαι έτοιμος; Πάρε πρώτα τον οδηγό.</h2>
+    <p data-t="lg1">Σου στέλνω δωρεάν τον οδηγό <strong>«Τα 7 λάθη που καίνε το budget»</strong>:
+    τα λάθη που κάνουν οι επιχειρήσεις στις διαφημίσεις τους, και πώς τα διορθώνεις.
+    Είναι το πρώτο πράγμα που θα πουλήσεις σε έναν πελάτη.</p>
+    <form class="lf" id="guideform" novalidate>
+      <input type="email" id="gmail" name="email" required autocomplete="email"
+             placeholder="Το email σου" data-ph="ph" aria-label="Email">
+      <button type="submit" class="cta" data-t="lgb">Στείλε μου τον οδηγό</button>
+      <p class="lfnote" data-t="lg2">Χωρίς spam. Μπορείς να διαγραφείς όποτε θες.</p>
+      <p class="lfmsg" id="gmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
 <!-- COMPARE -->
 <section>
   <div class="wrap">
@@ -616,7 +647,7 @@ footer{text-align:center}
         <h3 data-t="v2h">EVZO</h3>
         <ul data-t="v2l">
           <li><strong>10 άτομα</strong>, τέλος</li>
-          <li>Σου απαντάω <strong>ο ίδιος</strong>, κάθε μέρα</li>
+          <li><strong>4 κλήσεις 30 λεπτών</strong> μαζί μου</li>
           <li>Δικός σου κλάδος, δικά σου creatives</li>
           <li><strong>7 μέρες</strong> και τελείωσες</li>
           <li>Βγαίνεις με καμπάνια που τρέχει</li>
@@ -632,9 +663,9 @@ footer{text-align:center}
     <span class="eyebrow" data-t="e8">Πριν ρωτήσεις</span>
     <h2 data-t="h2h">Οι ερωτήσεις που μου κάνουν πάντα</h2>
     <details class="q"><summary data-t="q1">Πόσο κοστίζει;</summary>
-      <p class="mut sm" data-t="a1">Συνολικά €1.500, σε <strong>3 δόσεις των €500</strong>.
-      Δίνεις €50 τώρα για να κλειδώσει η θέση σου και αφαιρούνται από την πρώτη δόση.
-      Χωρίς συνδρομή, χωρίς κρυφές χρεώσεις.</p></details>
+      <p class="mut sm" data-t="a1">Συνολικά €1.495, σε <strong>3 δόσεις</strong>:
+      €445 στην αρχή και μετά δύο των €500. Δίνεις €50 τώρα για να κλειδώσει η θέση σου
+      και αφαιρούνται ήδη από την πρώτη. Χωρίς συνδρομή, χωρίς κρυφές χρεώσεις.</p></details>
     <details class="q"><summary data-t="q2">Δεν ξέρω τίποτα από διαφημίσεις.</summary>
       <p class="mut sm" data-t="a2">Ξεκινάμε από το μηδέν, από το στήσιμο του λογαριασμού.
       Αυτό που χρειάζεται δεν είναι γνώση, είναι 1–2 ώρες τη μέρα για επτά μέρες.</p></details>
@@ -642,9 +673,9 @@ footer{text-align:center}
       <p class="mut sm" data-t="a3">Το budget των πελατών το πληρώνουν οι ίδιοι, από τη δική
       τους κάρτα. Για τη δική σου πρώτη δοκιμαστική καμπάνια χρειάζεσαι €200–300, ώστε να
       έχεις αποτέλεσμα να δείξεις.</p></details>
-    <details class="q"><summary data-t="q4">Θα μιλήσουμε στο τηλέφωνο;</summary>
-      <p class="mut sm" data-t="a4">Ποτέ. Όλη η καθοδήγηση γίνεται γραπτώς στο chat, όποτε σε
-      βολεύει. Καμία κλήση και κανένα ραντεβού.</p></details>
+    <details class="q"><summary data-t="q4">Γίνονται ζωντανές κλήσεις;</summary>
+      <p class="mut sm" data-t="a4">Ναι. Κάνουμε <strong>4 κλήσεις των 30 λεπτών</strong>, μία
+      ανά ενότητα, σε ώρα που βολεύει και τους δύο. Ενδιάμεσα μιλάμε γραπτώς στο chat.</p></details>
     <details class="q"><summary data-t="q5">Αν αλλάξω γνώμη;</summary>
       <p class="mut sm" data-t="a5">Όσο δεν έχει ξεκινήσει η ομάδα σου, τα €50 επιστρέφονται
       εξ ολοκλήρου, ακόμη κι αν έχεις ήδη κατεβάσει το υλικό.</p></details>
@@ -664,19 +695,19 @@ footer{text-align:center}
       από το σύνολο.</li>
       <li data-t="s2"><strong>Παίρνεις αμέσως όλα τα PDF</strong> στο email σου.</li>
       <li data-t="s3"><strong>Μπαίνεις στο chat</strong> την ίδια στιγμή. Γράφεις όποτε θες.</li>
-      <li data-t="s4"><strong>Πληρώνεις σε 3 δόσεις των €500</strong>, ή μονομιάς αν προτιμάς.
-      Η πρώτη δόση γίνεται €450, γιατί αφαιρούνται τα €50 που έδωσες.</li>
+      <li data-t="s4"><strong>Πληρώνεις σε 3 δόσεις</strong>, ή μονομιάς αν προτιμάς:
+      €445 στην αρχή (τα €50 σου έχουν ήδη αφαιρεθεί) και μετά δύο δόσεις των €500.</li>
     </ol>
 
     <div class="offer">
       <div class="pr"><b>€50</b> <span data-t="dep">προκαταβολή</span></div>
-      <p class="mut sm" style="margin:0" data-t="tot">Συνολικό κόστος <strong>€1.500</strong>,
-      σε <strong>3 δόσεις των €500</strong>. Τα €50 αφαιρούνται από την πρώτη. Χωρίς συνδρομή.</p>
+      <p class="mut sm" style="margin:0" data-t="tot">Συνολικό κόστος <strong>€1.495</strong>,
+      σε <strong>3 δόσεις</strong>: €445 + €500 + €500. Χωρίς συνδρομή.</p>
       <a class="cta" href="#" data-checkout data-t="cta2">Κλείσε τη θέση σου · €50</a>
       <p class="paynote" data-t="pay">Πληρωμή με κάρτα μέσω Stripe · Τα PDF έρχονται αμέσως</p>
       <div class="guard">
         <span data-t="gu1">✓ Πλήρης επιστροφή πριν την έναρξη</span>
-        <span data-t="gu2">✓ Πληρωμή σε 3 δόσεις των €500</span>
+        <span data-t="gu2">✓ Πληρωμή σε 3 δόσεις, χωρίς τόκους</span>
         <span data-t="gu3">✓ Χωρίς συνδρομή, χωρίς κρυφές χρεώσεις</span>
       </div>
     </div>
@@ -687,7 +718,7 @@ footer{text-align:center}
 
     <div class="legal">
       <p data-t="terms">Η προκαταβολή κατοχυρώνει μία από τις 10 θέσεις και αφαιρείται από
-      τα €1.500. Με την πληρωμή ζητείται η ρητή συγκατάθεσή σου ώστε να ξεκινήσει αμέσως η
+      τα €1.495. Με την πληρωμή ζητείται η ρητή συγκατάθεσή σου ώστε να ξεκινήσει αμέσως η
       παράδοση του ψηφιακού υλικού· με αυτήν, το δικαίωμα υπαναχώρησης 14 ημερών παύει να
       ισχύει ως προς το υλικό αυτό, σύμφωνα με την κυπριακή νομοθεσία. Αν τελικά δεν θες να
       συνεχίσεις, η προκαταβολή επιστρέφεται εξ ολοκλήρου όσο δεν έχει ξεκινήσει η ομάδα
@@ -700,8 +731,8 @@ footer{text-align:center}
 <section>
   <div class="wrap">
     <div class="ps">
-      <p data-t="ps1"><strong>Υ.Γ.</strong> Οι θέσεις είναι δέκα γιατί σου απαντάω ο ίδιος,
-      γραπτώς, κάθε μέρα. Όταν γεμίσουν, η επόμενη ομάδα είναι τον άλλο μήνα.</p>
+      <p data-t="ps1"><strong>Υ.Γ.</strong> Οι θέσεις είναι δέκα γιατί μπαίνω σε κλήση μαζί σου
+      και σου απαντάω ο ίδιος κάθε μέρα. Όταν γεμίσουν, η επόμενη ομάδα είναι τον άλλο μήνα.</p>
       <p data-t="ps2"><strong>Υ.Γ.2</strong> Αν το σκέφτεσαι αλλά δεν είσαι σίγουρος: γι'
       αυτό η προκαταβολή είναι €50 και όχι ολόκληρο το ποσό. Κρατάς τη θέση, παίρνεις όλο το υλικό
       σήμερα, και αποφασίζεις με την ησυχία σου. Αν δεν συνεχίσεις, τα παίρνεις πίσω.</p>
@@ -723,7 +754,7 @@ footer{text-align:center}
 </footer>
 
 <div class="bar" id="bar">
-  <div class="bp"><b>€50</b><small data-t="barsm">προκαταβολή · σύνολο €1.500</small></div>
+  <div class="bp"><b>€50</b><small data-t="barsm">προκαταβολή · σύνολο €1.495</small></div>
   <a class="cta" href="#offer" data-bar data-t="barcta">Κλείσε θέση</a>
 </div>
 
@@ -752,10 +783,10 @@ var EN = {
 pill:"10 places per group",
 h1:"If you are tired of a salary that never changes, <em>read this page to the end.</em>",
 lede:"In <strong>seven days</strong> I teach you to run ads for businesses. Each one pays you <strong>&euro;400&ndash;800 a month</strong>, every month, to bring it customers. Three businesses and you have <strong>&euro;1,200+ a month</strong> from your laptop: no boss, no shift, nobody to ask.",
-pt1:"&euro;1,500", pt2:"or 3 instalments of &euro;500",
+pt1:"&euro;1,495", pt2:"or in 3 instalments",
 pt3:"&euro;50", pt4:"to hold a place now",
 cta1:"Take your place &middot; &euro;50 deposit",
-reassure:"&euro;50 to hold a place. Change your mind before your group starts and you get all of it back.",
+reassure:"Seven days with me, live calls included. &euro;50 to hold a place. Change your mind before your group starts and you get all of it back.",
 e1:"Why they pay you",
 h2a:"Every business wants customers. Almost none know how to get them.",
 why1:"Think of an owner you know. They pressed the blue Boost post button, spent &euro;20, got 4,000 views and <strong>zero phone calls</strong>. They have no time to learn why. They have a shop to keep open.",
@@ -777,7 +808,8 @@ m1:"3 clients &times; &euro;400", m2:"5 clients &times; &euro;400", m3:"5 client
 money:"The ad budget is always paid by the client, from their own card. You charge for your work.",
 disc:"These are market price ranges, not an income promise. The programme teaches the method; whether and how many clients you find depends on you and the work you put in. No earnings are guaranteed.",
 e4:"What you get", h2d:"You are not buying videos. You are buying me for seven days.",
-g1:"<strong>Personal conversation with me</strong>, in writing, whenever you want. No calls, no appointments.",
+g1:"<strong>4 live 30 minute calls</strong> with me, one per module. We share screens, I look at your account and we fix whatever needs fixing.",
+g1b:"<strong>And chat in between</strong>, in writing, whenever you want. You do not wait for the next call to ask.",
 g2:"<strong>One to one.</strong> You tell me what interests you and I recommend where it is worth going in. Not one generic video for everyone.",
 g6:"<strong>7 lessons in 4 modules</strong>, one a day, yours to keep.",
 g3:"<strong>Every PDF free:</strong> the guide, 30 ads with analysis, scripts, proposal, contract, monthly report.",
@@ -787,20 +819,24 @@ e5:"Who it is not for", h2e:"Do not take a place if&hellip;",
 n1:"You do not have <strong>1&ndash;2 hours a day</strong> for seven days.",
 n2:"You cannot put <strong>&euro;200&ndash;300</strong> of test budget into your own first campaign.",
 n3:"You expect me to bring you the clients.",
+e10:"Free", h2j:"Not ready? Take the guide first.",
+lg1:"I will send you the guide <strong>'The 7 mistakes that burn the budget'</strong> free: the mistakes businesses make in their ads, and how you fix them. It is the first thing you will sell to a client.",
+lgb:"Send me the guide",
+lg2:"No spam. Unsubscribe whenever you want.",
 e9:"The difference", h2i:"Why not a seminar with 50 people",
 v1h:"Group seminar",
 v1l:"<li>50+ people in one Zoom</li><li>Your question is lost in the chat</li><li>The same material for everyone</li><li>Weeks or months</li><li>It ends and you are on your own</li>",
 v2h:"EVZO",
-v2l:"<li><strong>10 people</strong>, that is it</li><li><strong>I answer you myself</strong>, every day</li><li>Your niche, your creatives</li><li><strong>7 days</strong> and you are done</li><li>You leave with a campaign running</li>",
+v2l:"<li><strong>10 people</strong>, that is it</li><li><strong>4 calls of 30 minutes</strong> with me</li><li>Your niche, your creatives</li><li><strong>7 days</strong> and you are done</li><li>You leave with a campaign running</li>",
 e8:"Before you ask", h2h:"The questions I always get",
 q1:"How much is it?",
-a1:"&euro;1,500 in total, in <strong>3 instalments of &euro;500</strong>. You pay &euro;50 now to lock your place and it comes off the first instalment. No subscription, no hidden charges.",
+a1:"&euro;1,495 in total, in <strong>3 instalments</strong>: &euro;445 to begin then two of &euro;500. You pay &euro;50 now to lock your place, already deducted from the first. No subscription, no hidden charges.",
 q2:"I know nothing about ads.",
 a2:"We start from zero, from setting up the account. What it takes is not knowledge, it is 1&ndash;2 hours a day for seven days.",
 q3:"Do I need money for ads?",
 a3:"Clients pay their own ad budget, from their own card. For your own first test campaign you need &euro;200&ndash;300, so you have a result to show.",
-q4:"Will we talk on the phone?",
-a4:"Never. All the guidance is in writing in the chat, whenever suits you. No calls and no appointments.",
+q4:"Are there live calls?",
+a4:"Yes. We do <strong>4 calls of 30 minutes</strong>, one per module, at a time that suits us both. In between we talk in writing in the chat.",
 q5:"What if I change my mind?",
 a5:"As long as your group has not started, the &euro;50 is refunded in full, even if you already downloaded the material.",
 q6:"Which niche will I go into?",
@@ -809,30 +845,30 @@ e6:"How you join", h2f:"Hold a place for &euro;50. Decide afterwards.",
 s1:"<strong>You pay &euro;50</strong> and your place is locked. It comes off the total.",
 s2:"<strong>You get every PDF immediately</strong> in your inbox.",
 s3:"<strong>You are in the chat</strong> the same moment. Write whenever you want.",
-s4:"<strong>You pay in 3 instalments of &euro;500</strong>, or in one go if you prefer. The first instalment becomes &euro;450, because the &euro;50 you paid comes off it.",
+s4:"<strong>You pay in 3 instalments</strong>, or in one go if you prefer: &euro;445 to begin (your &euro;50 is already deducted) then two instalments of &euro;500.",
 dep:"deposit",
-tot:"Total cost <strong>&euro;1,500</strong>, in <strong>3 instalments of &euro;500</strong>. The &euro;50 comes off the first. No subscription.",
+tot:"Total cost <strong>&euro;1,495</strong>, in <strong>3 instalments</strong>: &euro;445 + &euro;500 + &euro;500. No subscription.",
 cta2:"Take your place &middot; &euro;50",
 pay:"Card payment via Stripe &middot; The PDFs arrive immediately",
-gu1:"&check; Full refund before the start", gu2:"&check; Payment in 3 instalments of &euro;500",
+gu1:"&check; Full refund before the start", gu2:"&check; Payment in 3 instalments, interest free",
 gu3:"&check; No subscription, no hidden charges",
 first:"<strong style=\"color:var(--fg)\">This is the first group.</strong> I have no student testimonials yet, and I will not serve you fake ones. That is why you join with &euro;50 and not the whole amount.",
-terms:"The deposit secures one of the 10 places and comes off the &euro;1,500. At payment you are asked for your express consent for delivery of the digital material to begin immediately; with it, the 14 day right of withdrawal ceases to apply to that material, under Cypriot law. If you decide not to continue, the deposit is refunded in full as long as your group has not started. <a href=\"/legal/\" style=\"color:var(--acc)\">Full terms</a>.",
+terms:"The deposit secures one of the 10 places and comes off the &euro;1,495. At payment you are asked for your express consent for delivery of the digital material to begin immediately; with it, the 14 day right of withdrawal ceases to apply to that material, under Cypriot law. If you decide not to continue, the deposit is refunded in full as long as your group has not started. <a href=\"/legal/\" style=\"color:var(--acc)\">Full terms</a>.",
 f1:"Educational programme. Not an income promise, nor professional or tax advice.",
 f2:"Terms, privacy and refunds",
-barsm:"deposit &middot; &euro;1,500 total", barcta:"Take a place",
+barsm:"deposit &middot; &euro;1,495 total", barcta:"Take a place",
 cht:"Questions", chs:"Answers instantly",
 e7:"Who is talking to you",
 h2g:"I am not selling you theory. This is what I do every day.",
 me1:"I run ads for real businesses every day, with their money. I teach you exactly what I do: not something I read somewhere, but the work I get paid for.",
-me2:"That is why there are ten places. I answer you myself, in writing, every day for seven days.",
-ps1:"<strong>P.S.</strong> There are ten places because I answer you myself, in writing, every day. When they fill, the next group is next month.",
+me2:"That is why there are ten places. I get on a call with you and answer you myself, every day.",
+ps1:"<strong>P.S.</strong> There are ten places because I get on a call with you and answer you myself, every day. When they fill, the next group is next month.",
 ps2:"<strong>P.P.S.</strong> If you are thinking about it but not sure: that is why the deposit is &euro;50 and not the whole amount. You hold the place, you get all the material today, and you decide in your own time. If you do not continue, you get it back.",
 cta3:"Hold your place &middot; &euro;50",
 chf:"Automatic answers to common questions. For anything else, write to <a href=\"mailto:evzomethod@outlook.com\">evzomethod@outlook.com</a>."
 };
 
-var D = document, EL = {}, lang = "el";
+var D = document, EL = {}, lang = "el", setLangHooks = [];
 D.querySelectorAll("[data-t]").forEach(function(n){ EL[n.dataset.t] = n.innerHTML; });
 
 function setLang(l){
@@ -846,6 +882,7 @@ function setLang(l){
     b.setAttribute("aria-pressed", String(b.dataset.lang === l));
   });
   try { localStorage.setItem("evzo_lang", l); } catch(e){}
+  setLangHooks.forEach(function(fn){ try{ fn(l); }catch(e){} });
   paintCheckout();
   paintChat();
 }
@@ -881,25 +918,74 @@ if ("IntersectionObserver" in window && offer) {
 function tick(){ bar.classList.toggle("on", window.scrollY > innerHeight*0.75 && !inOffer); }
 addEventListener("scroll", tick, {passive:true}); tick();
 
+/* ---------------- free guide ---------------- */
+/* Set FORM_ENDPOINT to a form service (Formspree, Getform, your own) and it posts
+   silently. Left empty, it opens the visitor's mail app with the request written. */
+var FORM_ENDPOINT = "";
+var GUIDE_MAIL = "evzomethod@outlook.com";
+var gf = D.getElementById("guideform");
+if (gf) {
+  var gi = D.getElementById("gmail"), gm = D.getElementById("gmsg");
+  var T = {
+    el: { bad:"Γράψε ένα σωστό email.",
+          ok:"Έγινε. Έλεγξε το email σου σε λίγα λεπτά.",
+          sent:"Άνοιξε το email σου και πάτα αποστολή, και σου τον στέλνω.",
+          err:"Κάτι πήγε στραβά. Δοκίμασε ξανά ή γράψε μου στο " + GUIDE_MAIL + ".",
+          ph:"Το email σου" },
+    en: { bad:"Enter a valid email.",
+          ok:"Done. Check your inbox in a few minutes.",
+          sent:"Open your email app and press send, and I will send it over.",
+          err:"Something went wrong. Try again or write to " + GUIDE_MAIL + ".",
+          ph:"Your email" }
+  };
+  gf.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var t = T[lang] || T.el, v = (gi.value || "").trim();
+    gm.className = "lfmsg";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) {
+      gi.setAttribute("aria-invalid", "true");
+      gm.textContent = t.bad; gm.classList.add("err"); gi.focus(); return;
+    }
+    gi.removeAttribute("aria-invalid");
+    if (!FORM_ENDPOINT) {
+      location.href = "mailto:" + GUIDE_MAIL +
+        "?subject=" + encodeURIComponent(lang === "en" ? "Send me the free guide" : "Στείλε μου τον δωρεάν οδηγό") +
+        "&body=" + encodeURIComponent(v);
+      gm.textContent = t.sent; gm.classList.add("ok"); return;
+    }
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({ email: v, source: "guide", lang: lang })
+    }).then(function (r) {
+      if (!r.ok) throw 0;
+      gm.textContent = t.ok; gm.classList.add("ok"); gf.reset();
+    }).catch(function () {
+      gm.textContent = t.err; gm.classList.add("err");
+    });
+  });
+  setLangHooks.push(function (l) { gi.setAttribute("placeholder", (T[l] || T.el).ph); });
+}
+
 /* ---------------- FAQ chat ---------------- */
 var QA = {
 el: [
- ["Πόσο κοστίζει;","Συνολικά €1.500, και μπορείς να το πληρώσεις σε 3 δόσεις των €500. Δίνεις €50 τώρα για να κλειδώσει η θέση σου, και αφαιρούνται από την πρώτη δόση. Χωρίς συνδρομή."],
+ ["Πόσο κοστίζει;","Συνολικά €1.495, και μπορείς να το πληρώσεις σε 3 δόσεις: €445 στην αρχή και μετά δύο των €500. Δίνεις €50 τώρα για να κλειδώσει η θέση σου, και αφαιρούνται ήδη από την πρώτη δόση. Χωρίς συνδρομή."],
  ["Πόσα μπορώ να βγάλω;","Οι επιχειρήσεις πληρώνουν συνήθως €400–800 τον μήνα η καθεμία. Τρεις πελάτες είναι €1.200+ τον μήνα. Δεν είναι εγγυημένο: εξαρτάται από εσένα και τη δουλειά που θα βάλεις."],
  ["Δεν ξέρω τίποτα από διαφημίσεις","Ξεκινάμε από το μηδέν, από το στήσιμο του λογαριασμού. Δεν χρειάζεται γνώση ούτε πτυχίο. Χρειάζονται 1–2 ώρες τη μέρα για επτά μέρες."],
  ["Πόσο διαρκεί;","Επτά μέρες. Μέρα 1–2 στήσιμο, 3–4 η πρώτη σου καμπάνια, 5–6 η εύρεση πελατών, μέρα 7 η χρέωση."],
- ["Θα μιλήσουμε στο τηλέφωνο;","Ποτέ. Όλα γίνονται γραπτώς στο chat, όποτε σε βολεύει. Καμία κλήση, κανένα ραντεβού."],
+ ["Γίνονται κλήσεις;","Ναι, 4 κλήσεις των 30 λεπτών, μία ανά ενότητα, σε ώρα που βολεύει και τους δύο. Ενδιάμεσα μιλάμε γραπτώς στο chat όποτε θες."],
  ["Αν αλλάξω γνώμη;","Όσο δεν έχει ξεκινήσει η ομάδα σου, τα €50 επιστρέφονται εξ ολοκλήρου, ακόμη κι αν έχεις ήδη κατεβάσει τα PDF. Στέλνεις ένα email και τελείωσε."],
  ["Χρειάζομαι λεφτά για διαφημίσεις;","Το budget των πελατών το πληρώνουν οι ίδιοι, από τη δική τους κάρτα. Για τη δική σου πρώτη δοκιμαστική καμπάνια χρειάζεσαι €200–300, ώστε να έχεις αποτέλεσμα να δείξεις."],
  ["Σε ποιον κλάδο;","Όποιον σε ενδιαφέρει. Μου λες τι σου αρέσει και σου προτείνω πού αξίζει να μπεις. Δεν σε κλειδώνω σε καμία νίσα."],
  ["Τι ακριβώς παίρνω;","Προσωπική συνομιλία μαζί μου για επτά μέρες, την κλειστή ομάδα των 10, και όλα τα PDF: οδηγό, 30 διαφημίσεις με ανάλυση, scripts, πρόταση, συμβόλαιο και μηνιαία αναφορά."]
 ],
 en: [
- ["How much is it?","€1,500 in total, and you can pay it in 3 instalments of €500. You pay €50 now to lock your place, and it comes off the first instalment. No subscription."],
+ ["How much is it?","€1,495 in total, and you can pay in 3 instalments: €445 to begin then two of €500. You pay €50 now to lock your place, already deducted from the first instalment. No subscription."],
  ["How much can I make?","Businesses usually pay €400–800 a month each. Three clients is €1,200+ a month. It is not guaranteed: it depends on you and the work you put in."],
  ["I know nothing about ads","We start from zero, from setting up the account. No knowledge or degree needed. It takes 1–2 hours a day for seven days."],
  ["How long is it?","Seven days. Day 1–2 setup, 3–4 your first campaign, 5–6 finding clients, day 7 getting paid."],
- ["Will we talk on the phone?","Never. Everything is in writing in the chat, whenever suits you. No calls, no appointments."],
+ ["Are there calls?","Yes, 4 calls of 30 minutes, one per module, at a time that suits us both. In between we talk in writing in the chat whenever you want."],
  ["What if I change my mind?","As long as your group has not started, the €50 is refunded in full, even if you already downloaded the PDFs. One email and it is done."],
  ["Do I need money for ads?","Clients pay their own ad budget, from their own card. For your own first test campaign you need €200–300, so you have a result to show."],
  ["Which niche?","Whichever interests you. You tell me what you like and I recommend where it is worth going in. I do not lock you into any niche."],
