@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /_preview-reviews.html
-Disallow: /ebooks/
-Disallow: /content/
+Disallow: /thanks/
 Disallow: /mentor/
+Disallow: /delivery/
 
 Sitemap: https://evzomethod.com/sitemap.xml
