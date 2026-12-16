@@ -461,6 +461,9 @@ footer{text-align:center}
 /* no orphan words on the last line */
 h1,h2,h3,.lede,summary,.vsc h3,.pr span{text-wrap:balance}
 p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap:pretty}
+.sums{font-size:13.5px;color:var(--mut);font-weight:600;margin:0 auto 4px;
+  max-width:460px;font-variant-numeric:tabular-nums}
+@media(max-width:380px){.sums{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -489,8 +492,9 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
     <div class="pricetag">
       <div><b data-t="pt1">€1.495</b><small data-t="pt2">ή σε 3 δόσεις</small></div>
       <span class="psep"></span>
-      <div><b data-t="pt3">€50</b><small data-t="pt4">για να κρατήσεις θέση τώρα</small></div>
+      <div><b data-t="pt3">€50</b><small data-t="pt4">τώρα, και αφαιρούνται από το σύνολο</small></div>
     </div>
+    <p class="sums" data-t="sums">€50 τώρα → €445 στην έναρξη → €500 → €500. Σύνολο €1.495.</p>
     <a class="cta heroCta" href="#offer" data-checkout-label data-t="cta1">Κλείσε τη θέση σου · €50 προκαταβολή</a>
     <p class="reassure" data-t="reassure">Επτά μέρες μαζί μου, με ζωντανές κλήσεις. €50 για
     να κρατήσεις θέση, και αν αλλάξεις γνώμη πριν ξεκινήσει η ομάδα σου τα παίρνεις πίσω όλα.</p>
@@ -787,7 +791,8 @@ pill:"10 places per group",
 h1:"If you are tired of a salary that never changes, <em>read this page to the end.</em>",
 lede:"In <strong>seven days</strong> I teach you to run ads for businesses. Each one pays you <strong>&euro;400&ndash;800 a month</strong>, every month, to bring it customers. Three businesses and you have <strong>&euro;1,200+ a month</strong> from your laptop: no boss, no shift, nobody to ask.",
 pt1:"&euro;1,495", pt2:"or in 3 instalments",
-pt3:"&euro;50", pt4:"to hold a place now",
+pt3:"&euro;50", pt4:"now, and it comes off the total",
+sums:"&euro;50 now &rarr; &euro;445 at the start &rarr; &euro;500 &rarr; &euro;500. Total &euro;1,495.",
 cta1:"Take your place &middot; &euro;50 deposit",
 reassure:"Seven days with me, live calls included. &euro;50 to hold a place. Change your mind before your group starts and you get all of it back.",
 e1:"Why they pay you",
