@@ -145,6 +145,28 @@ tbody td:last-child{color:var(--acc);font-weight:800;font-variant-numeric:tabula
   padding:17px 19px;color:var(--mut);font-size:13.5px;line-height:1.65}
 .legal p:last-child{margin:0}
 
+/* ---------- CRO bits ---------- */
+.heroCta{max-width:420px;margin:30px 0 12px}
+.reassure{font-size:13.5px;color:var(--dim);margin:0;max-width:420px;line-height:1.5}
+.ctaMid{max-width:460px;margin:22px auto 0}
+.anchor{background:linear-gradient(180deg,rgba(31,209,135,.07),rgba(31,209,135,.02));
+  border:1px solid rgba(31,209,135,.26);border-radius:var(--r);
+  padding:20px 22px;margin:18px 0}
+.anchor p{margin:0;font-size:16.5px;line-height:1.6;color:#d6e0ef}
+.q{border:1px solid var(--line);border-radius:13px;background:var(--card);
+  padding:0 20px;margin:0 0 11px;overflow:hidden}
+.q summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;
+  font-size:16.5px;letter-spacing:-.015em;display:flex;align-items:flex-start;gap:12px}
+.q summary::-webkit-details-marker{display:none}
+.q summary::before{content:'+';color:var(--acc);font-weight:800;font-size:19px;
+  line-height:1.1;flex:none;transition:transform .18s}
+.q[open] summary::before{content:'−'}
+.q[open] summary{padding-bottom:10px}
+.q p{padding:0 0 19px;margin:0}
+.guard{display:flex;flex-direction:column;gap:7px;margin:17px 0 0;
+  padding:15px 0 0;border-top:1px solid var(--line)}
+.guard span{font-size:13.5px;color:var(--mut);font-weight:500}
+
 /* ---------- sticky bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:60;
   background:rgba(7,11,20,.92);backdrop-filter:blur(14px);
@@ -172,10 +194,12 @@ footer a:hover{color:var(--fg)}
   <div class="wrap">
     <div class="pill"><i></i> 10 θέσεις ανά ομάδα</div>
     <h1>Μάθε να φέρνεις πελάτες σε κυπριακές επιχειρήσεις — και <em>χρέωσέ τες κάθε μήνα</em>.</h1>
-    <p class="lede">Τέσσερις εβδομάδες, μαζί μου, στα ελληνικά. Στήνεις τη δική σου
+    <p class="lede">Μία εβδομάδα, μαζί μου, στα ελληνικά. Στήνεις τη δική σου
     υπηρεσία lead generation και μαθαίνεις να χρεώνεις <strong>€400–800 τον μήνα ανά
     επιχείρηση</strong>. Δεν είναι βίντεο που αγοράζεις και ξεχνάς — σου απαντάω
     προσωπικά, κάθε μέρα.</p>
+    <a class="cta heroCta" href="#offer">Κλείσε τη θέση σου · €197 προκαταβολή</a>
+    <p class="reassure">Επιστρέφεται εξ ολοκλήρου όσο δεν έχει ξεκινήσει η ομάδα σου · Αφαιρείται από το σύνολο των €997</p>
     <div class="herometa">
       <span>Όλα μέσω chat</span>
       <span>Καμία κλήση, κανένα ραντεβού</span>
@@ -228,18 +252,18 @@ footer a:hover{color:var(--fg)}
 <section>
   <div class="wrap">
     <span class="eyebrow">Το πρόγραμμα</span>
-    <h2>Τέσσερις εβδομάδες</h2>
+    <h2>Επτά μέρες, τέσσερα κομμάτια</h2>
     <div class="weeks">
-      <div class="card"><span class="wk">Εβδομάδα 1</span><h3>Στήσιμο</h3>
+      <div class="card"><span class="wk">Μέρα 1–2</span><h3>Στήσιμο</h3>
         <p class="mut sm">Meta Business Manager με σωστή δομή, pixel, πρόσβαση πελάτη,
         εγγραφή ως αυτοεργοδοτούμενος, ΦΠΑ και τιμολόγηση. Διαλέγεις τον κλάδο σου.</p></div>
-      <div class="card"><span class="wk">Εβδομάδα 2</span><h3>Η καμπάνια</h3>
+      <div class="card"><span class="wk">Μέρα 3–4</span><h3>Η καμπάνια</h3>
         <p class="mut sm">Δομή, targeting, budget, creatives και copy στα ελληνικά που
         πουλάει. Στήνεις την πρώτη σου καμπάνια και τη διορθώνουμε μαζί.</p></div>
-      <div class="card"><span class="wk">Εβδομάδα 3</span><h3>Οι πελάτες</h3>
+      <div class="card"><span class="wk">Μέρα 5–6</span><h3>Οι πελάτες</h3>
         <p class="mut sm">Βρίσκεις 100 υποψήφιες επιχειρήσεις, στέλνεις τα μηνύματα,
         κάνεις το δωρεάν audit που κλείνει τη συμφωνία.</p></div>
-      <div class="card"><span class="wk">Εβδομάδα 4</span><h3>Η συμφωνία</h3>
+      <div class="card"><span class="wk">Μέρα 7</span><h3>Η συμφωνία</h3>
         <p class="mut sm">Τιμολόγηση, συμβόλαιο, onboarding, μηνιαία αναφορά. Τι
         υπόσχεσαι και τι όχι — και ποιος πληρώνει πάντα το ad budget.</p></div>
     </div>
@@ -252,7 +276,7 @@ footer a:hover{color:var(--fg)}
     <span class="eyebrow">Τι περιλαμβάνει</span>
     <h2>Και τι δεν χρειάζεσαι</h2>
     <ul class="l">
-      <li><strong>Προσωπική συνομιλία μαζί μου</strong> για 4 εβδομάδες, γραπτώς.
+      <li><strong>Προσωπική συνομιλία μαζί μου</strong> για όλη την εβδομάδα, γραπτώς.
       Μου στέλνεις την καμπάνια σου, σου λέω τι φταίει. Γράφεις όποτε θες.</li>
       <li><strong>Η κλειστή ομάδα των 10.</strong> Βλέπεις τι δουλεύει στους άλλους
       και τι όχι, σε πραγματικό χρόνο.</li>
@@ -286,6 +310,12 @@ footer a:hover{color:var(--fg)}
       </table>
     </div>
     <p class="lede">Τρεις πελάτες είναι μισθός. Πέντε είναι επάγγελμα.</p>
+    <div class="anchor">
+      <p><strong>Ένας πελάτης στα €500 τον μήνα ξεπληρώνει όλο το πρόγραμμα σε δύο μήνες.</strong>
+      Ό,τι έρθει μετά είναι δικό σου — και ο πελάτης δεν φεύγει στον δεύτερο μήνα, γιατί
+      του φέρνεις ραντεβού.</p>
+    </div>
+    <a class="cta ctaMid" href="#offer">Θέλω μία από τις 10 θέσεις · €197</a>
     <div class="legal"><p>Τα ποσά είναι εύρη τιμών της κυπριακής αγοράς, όχι υπόσχεση
     εισοδήματος. Το πρόγραμμα διδάσκει τη μέθοδο· το αν και πόσους πελάτες θα βρεις
     εξαρτάται από εσένα, τον κλάδο και την προσπάθεια που θα βάλεις. Κανένα κέρδος
@@ -300,13 +330,36 @@ footer a:hover{color:var(--fg)}
     <h2>Μην πάρεις θέση αν…</h2>
     <ul class="l x">
       <li>Ψάχνεις «παθητικό εισόδημα» χωρίς δουλειά. Είναι επάγγελμα, όχι κόλπο.</li>
-      <li>Δεν μπορείς να διαθέσεις <strong>5–8 ώρες την εβδομάδα</strong> για έναν μήνα.</li>
+      <li>Δεν μπορείς να διαθέσεις <strong>1–2 ώρες τη μέρα</strong> για επτά μέρες.</li>
       <li>Δεν μπορείς να βάλεις <strong>€200–300</strong> δοκιμαστικό budget στη δική
       σου πρώτη καμπάνια, ώστε να έχεις αποτέλεσμα να δείξεις.</li>
       <li>Περιμένεις να σου φέρω εγώ τους πελάτες.</li>
     </ul>
     <p>Οι 10 θέσεις είναι λίγες γιατί σου απαντάω ο ίδιος. Αν δεν σκοπεύεις να
     δουλέψεις, παίρνεις τη θέση κάποιου που θα δούλευε.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Πριν ρωτήσεις</span>
+    <h2>Τα τέσσερα που με ρωτάνε πάντα</h2>
+    <details class="q"><summary>Δεν ξέρω τίποτα από διαφημίσεις. Θα τα καταφέρω;</summary>
+      <p class="mut sm">Το πρόγραμμα ξεκινάει από το μηδέν — πρώτη εβδομάδα είναι το
+      στήσιμο του λογαριασμού. Αυτό που χρειάζεται δεν είναι γνώση, είναι 5–8 ώρες την
+      μέρα, για επτά μέρες. Αν δεν τις έχεις, μην πάρεις θέση.</p></details>
+    <details class="q"><summary>Γιατί προκαταβολή και όχι ολόκληρο το ποσό;</summary>
+      <p class="mut sm">Γιατί δεν θέλω να πληρώσεις τα €997 πριν δεις τι παίρνεις. Με τα
+      €197 κλειδώνει η θέση, παίρνεις αμέσως όλο το υλικό σε PDF, και μπαίνεις στο chat.
+      Το υπόλοιπο το δίνεις όταν εσύ πεις ότι είσαι έτοιμος να ξεκινήσεις.</p></details>
+    <details class="q"><summary>Τι γίνεται αν αλλάξω γνώμη;</summary>
+      <p class="mut sm">Όσο δεν έχει ξεκινήσει η ομάδα σου, η προκαταβολή επιστρέφεται
+      εξ ολοκλήρου, ακόμη κι αν έχεις ήδη κατεβάσει τα PDF. Στέλνεις ένα email και
+      τελείωσε. Μετά την έναρξη δεν επιστρέφεται, γιατί η θέση έχει δεσμευτεί.</p></details>
+    <details class="q"><summary>Θα χρειαστεί να μιλήσουμε στο τηλέφωνο;</summary>
+      <p class="mut sm">Ποτέ. Όλα γίνονται γραπτώς στο chat, όποτε σε βολεύει. Δεν
+      υπάρχουν κλήσεις, ραντεβού, ούτε ώρες που πρέπει να είσαι κάπου.</p></details>
   </div>
 </section>
 
@@ -332,6 +385,11 @@ footer a:hover{color:var(--fg)}
       <strong>€997</strong> — €197 τώρα, €800 όταν ξεκινήσεις. Χωρίς συνδρομή.</p>
       <a class="cta" href="#" data-checkout>Κλείσε τη θέση σου · €197</a>
       <p class="paynote">Πληρωμή με κάρτα μέσω Stripe · Τα PDF έρχονται αμέσως στο email σου</p>
+      <div class="guard">
+        <span>✓ Πλήρης επιστροφή πριν την έναρξη</span>
+        <span>✓ Τα €197 αφαιρούνται από τα €997</span>
+        <span>✓ Χωρίς συνδρομή, χωρίς κρυφές χρεώσεις</span>
+      </div>
     </div>
 
     <div class="legal">
