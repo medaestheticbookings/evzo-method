@@ -34,7 +34,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://evzomethod.com/#org","name":"EVZO","url":"https://evzomethod.com/","areaServed":{"@type":"Country","name":"Cyprus"},"description":"Εκπαίδευση στη διαχείριση διαφημίσεων και στη δημιουργία υπηρεσίας lead generation για επιχειρήσεις στην Κύπρο."},
 {"@type":"WebSite","@id":"https://evzomethod.com/#site","url":"https://evzomethod.com/","name":"EVZO","inLanguage":["el","en"],"publisher":{"@id":"https://evzomethod.com/#org"}},
-{"@type":"Course","@id":"https://evzomethod.com/#course","name":"EVZO: διαφημίσεις και lead generation για κυπριακές επιχειρήσεις","description":"Πρόγραμμα επτά ημερών με προσωπική γραπτή καθοδήγηση: στήσιμο λογαριασμού διαφημίσεων, πρώτη καμπάνια, εύρεση πελατών, τιμολόγηση. Για όποιον θέλει να δουλεύει από το σπίτι στην Κύπρο.","inLanguage":"el","provider":{"@id":"https://evzomethod.com/#org"},"educationalLevel":"Beginner","numberOfLessons":7,"timeRequired":"P7D","teaches":["Διαφημίσεις Facebook και Instagram","Έρευνα αγοράς","Εύρεση πελατών","Τιμολόγηση υπηρεσιών","Lead generation"],
+{"@type":"Course","@id":"https://evzomethod.com/#course","name":"EVZO: διαφημίσεις και lead generation για κυπριακές επιχειρήσεις","description":"Πρόγραμμα επτά ημερών με προσωπική γραπτή καθοδήγηση: στήσιμο λογαριασμού διαφημίσεων, πρώτη καμπάνια, εύρεση πελατών, τιμολόγηση. Για όποιον θέλει να δουλεύει από το σπίτι στην Κύπρο.","inLanguage":"el","provider":{"@id":"https://evzomethod.com/#org"},"instructor":{"@type":"Person","name":"Μάρκος Χριστοδούλου","jobTitle":"Media Buyer","image":"https://evzomethod.com/img/instructor.jpg"},"educationalLevel":"Beginner","numberOfLessons":7,"timeRequired":"P7D","teaches":["Διαφημίσεις Facebook και Instagram","Έρευνα αγοράς","Εύρεση πελατών","Τιμολόγηση υπηρεσιών","Lead generation"],
 "hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"P7D","numberOfCredits":7,"inLanguage":"el","location":{"@type":"VirtualLocation","url":"https://evzomethod.com/"},"maximumAttendeeCapacity":10},
 "offers":{"@type":"Offer","price":"1495","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","url":"https://evzomethod.com/#offer","category":"Paid"}},
 {"@type":"FAQPage","@id":"https://evzomethod.com/#faq","mainEntity":[
@@ -288,6 +288,12 @@ footer a:hover{color:var(--fg)}
 .ps p{font-size:15.5px;line-height:1.6;color:#cbd5e6}
 
 .me{display:block}
+.me img{width:132px;height:132px;border-radius:50%;object-fit:cover;margin:0 auto 14px;
+  border:2px solid var(--line2);box-shadow:0 14px 34px -14px rgba(0,0,0,.9)}
+.mename{margin:0 0 18px}
+.mename b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.mename span{display:block;color:var(--acc);font-size:13px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
 @media(min-width:620px){.me{grid-template-columns:150px 1fr;gap:26px}}
 .me img{width:132px;height:132px;border-radius:50%;object-fit:cover;
   border:2px solid var(--line2);box-shadow:0 14px 34px -14px rgba(0,0,0,.9)}
@@ -464,9 +470,6 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 .sums{font-size:13.5px;color:var(--mut);font-weight:600;margin:0 auto 4px;
   max-width:460px;font-variant-numeric:tabular-nums}
 @media(max-width:380px){.sums{font-size:12.5px}}
-.heroface{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 20px;
-  border:2px solid var(--line2);box-shadow:0 14px 32px -14px rgba(0,0,0,.95)}
-@media(max-width:620px){.heroface{width:84px;height:84px;margin-bottom:16px}}
 </style>
 </head>
 <body>
@@ -485,8 +488,6 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <img class="heroface" src="/img/instructor.jpg" width="512" height="512"
-         alt="Ο εκπαιδευτής του EVZO" fetchpriority="high" decoding="async">
     <div class="pill"><i></i> <span data-t="pill">10 θέσεις ανά ομάδα</span></div>
     <h1 data-t="h1">Φέρε πελάτες σε επιχειρήσεις. <em>Πληρώσου κάθε μήνα.</em></h1>
     <p class="lede" data-t="lede">Σε <strong>7 μέρες</strong> σου μαθαίνω να τρέχεις
@@ -507,8 +508,11 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 <!-- INSTRUCTOR -->
 <section>
   <div class="wrap">
-    <span class="eyebrow" data-t="e7">Ποιος σου μιλάει</span>
+    <span class="eyebrow" data-t="e7">Με ποιον θα δουλέψεις</span>
     <div class="me">
+      <img src="/img/instructor.jpg" width="512" height="512"
+           alt="Μάρκος Χριστοδούλου" loading="lazy" decoding="async">
+      <p class="mename"><b>Μάρκος Χριστοδούλου</b><span data-t="metitle">Media Buyer · Διαφημίσεις Meta</span></p>
       <div>
         <h2 data-t="h2g">Δεν σου πουλάω θεωρία. Αυτό κάνω κάθε μέρα.</h2>
         <p data-t="me1">Τρέχω διαφημίσεις για πραγματικές επιχειρήσεις, κάθε μέρα, με δικά
@@ -868,8 +872,9 @@ f1:"Educational programme. Not an income promise, nor professional or tax advice
 f2:"Terms, privacy and refunds",
 barsm:"deposit &middot; &euro;1,495 total", barcta:"Take a place",
 cht:"Questions", chs:"Answers instantly",
-e7:"Who is talking to you",
+e7:"Who you will work with",
 h2g:"I am not selling you theory. This is what I do every day.",
+metitle:"Media Buyer &middot; Meta ads",
 me1:"I run ads for real businesses every day, with their money. I teach you exactly what I do: not something I read somewhere, but the work I get paid for.",
 me2:"That is why there are ten places. I get on a call with you and answer you myself, every day.",
 ps1:"<strong>P.S.</strong> There are ten places because I get on a call with you and answer you myself, every day. When they fill, the next group is next month.",
