@@ -474,6 +474,15 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 .remote span{background:rgba(31,209,135,.08);border:1px solid rgba(31,209,135,.3);
   color:var(--acc);border-radius:99px;padding:8px 15px;font-size:13.5px;font-weight:700}
 @media(max-width:380px){.remote span{font-size:12.5px;padding:7px 12px}}
+
+/* ---------- payback callout ---------- */
+.payback{margin:22px auto 0;max-width:720px;text-align:center;padding:24px 26px;
+  border:1px solid rgba(31,209,135,.3);border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(31,209,135,.07),rgba(31,209,135,.02))}
+.payback h3{margin:0 0 10px;font-size:19px;letter-spacing:-.02em}
+.payback p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.65}
+.payback strong{color:var(--fg)}
+@media(max-width:620px){.payback{padding:20px 18px}.payback h3{font-size:17.5px}}
 </style>
 </head>
 <body>
@@ -606,6 +615,14 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
         <p class="mut sm" data-t="d4p">Τιμολόγηση, συμβόλαιο, μηνιαία αναφορά. Βγαίνεις με
         καμπάνια που τρέχει και πρόταση έτοιμη να σταλεί.</p></div>
     </div>
+      <div class="payback">
+        <h3 data-t="pbh">Δεν σε αφήνω στο «τώρα βρες πελάτη μόνος σου».</h3>
+        <p data-t="pbp">Η Μέρα 5 έως 7 είναι ακριβώς αυτό: σου δείχνω ποιες επιχειρήσεις
+        να πλησιάσεις, τι ακριβώς να τους γράψεις, πώς να κλείσεις τη συμφωνία και
+        πόσο να χρεώσεις. Σε περνάω βήμα βήμα μέχρι τον <strong>πρώτο σου πελάτη</strong>,
+        γιατί αυτός είναι ο στόχος: ένας πελάτης στα €400–800 τον μήνα βγάζει πίσω
+        όσα έδωσες, και από εκεί και πέρα είναι δικά σου.</p>
+      </div>
   </div>
 </section>
 
@@ -864,6 +881,9 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 (function(){
 /* ---------------- copy ---------------- */
 var EN = {
+  pbh: "I do not leave you to find a client on your own.",
+  pbp: "Days 5 to 7 are exactly that: which businesses to approach, what to write to them, how to close the deal and what to charge. I walk you step by step to your <strong>first client<\/strong>, because that is the goal: one client at &euro;400&ndash;800 a month pays back what you spent, and everything after that is yours.",
+
 pill:"100% online &middot; 10 places per group",
 h1:"Stop building someone else&rsquo;s business. <em>Build your own, from anywhere.</em>",
 lede:"In <strong>7 days</strong> I teach you to run ads for businesses, <strong>from your laptop</strong>. Each one pays you <strong>&euro;400&ndash;800 a month</strong>. Three, and you have <strong>&euro;1,200+ every month</strong>.",
