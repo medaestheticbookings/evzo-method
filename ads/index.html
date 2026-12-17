@@ -470,6 +470,10 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 .sums{font-size:13.5px;color:var(--mut);font-weight:600;margin:0 auto 4px;
   max-width:460px;font-variant-numeric:tabular-nums}
 @media(max-width:380px){.sums{font-size:12.5px}}
+.remote{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0;max-width:520px}
+.remote span{background:rgba(31,209,135,.08);border:1px solid rgba(31,209,135,.3);
+  color:var(--acc);border-radius:99px;padding:8px 15px;font-size:13.5px;font-weight:700}
+@media(max-width:380px){.remote span{font-size:12.5px;padding:7px 12px}}
 </style>
 </head>
 <body>
@@ -488,11 +492,16 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="pill"><i></i> <span data-t="pill">10 θέσεις ανά ομάδα</span></div>
-    <h1 data-t="h1">Φέρε πελάτες σε επιχειρήσεις. <em>Πληρώσου κάθε μήνα.</em></h1>
+    <div class="pill"><i></i> <span data-t="pill">100% online · 10 θέσεις ανά ομάδα</span></div>
+    <h1 data-t="h1">Δούλεψε online από το σπίτι σου. <em>Πληρώσου κάθε μήνα.</em></h1>
     <p class="lede" data-t="lede">Σε <strong>7 μέρες</strong> σου μαθαίνω να τρέχεις
-    διαφημίσεις. Κάθε επιχείρηση σε πληρώνει <strong>€400–800 τον μήνα</strong>.
-    Τρεις επιχειρήσεις, <strong>€1.200+ τον μήνα</strong>, από το λάπτοπ σου.</p>
+    διαφημίσεις για επιχειρήσεις, <strong>από το λάπτοπ σου</strong>. Η κάθε μία σε πληρώνει
+    <strong>€400–800 τον μήνα</strong>. Τρεις, και έχεις <strong>€1.200+ κάθε μήνα</strong>.</p>
+    <div class="remote">
+      <span data-t="r1">Από το σπίτι σου</span>
+      <span data-t="r2">Δικές σου ώρες</span>
+      <span data-t="r3">Χωρίς αφεντικό</span>
+    </div>
     <div class="pricetag">
       <div><b data-t="pt1">€1.495</b><small data-t="pt2">ή σε 3 δόσεις</small></div>
       <span class="psep"></span>
@@ -500,8 +509,9 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
     </div>
     <p class="sums" data-t="sums">€50 τώρα → €445 στην έναρξη → €500 → €500. Σύνολο €1.495.</p>
     <a class="cta heroCta" href="#offer" data-checkout-label data-t="cta1">Κλείσε τη θέση σου · €50 προκαταβολή</a>
-    <p class="reassure" data-t="reassure">Επτά μέρες μαζί μου, με ζωντανές κλήσεις. €50 για
-    να κρατήσεις θέση, και αν αλλάξεις γνώμη πριν ξεκινήσει η ομάδα σου τα παίρνεις πίσω όλα.</p>
+    <p class="reassure" data-t="reassure">Χρειάζεσαι λάπτοπ και ίντερνετ. Τίποτε άλλο.
+    Επτά μέρες μαζί μου, με ζωντανές κλήσεις. Αν αλλάξεις γνώμη πριν ξεκινήσει η ομάδα σου,
+    παίρνεις τα €50 πίσω.</p>
   </div>
 </section>
 
@@ -576,8 +586,9 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
       <div class="mrow"><span data-t="m2">5 πελάτες × €400</span><b>€2.000/μήνα</b></div>
       <div class="mrow"><span data-t="m3">5 πελάτες × €600</span><b>€3.000/μήνα</b></div>
     </div>
-    <p data-t="money">Το διαφημιστικό budget το πληρώνει πάντα ο πελάτης, από τη δική του
-    κάρτα. Εσύ χρεώνεις για τη δουλειά σου.</p>
+    <p data-t="money">Όλα γίνονται από το λάπτοπ σου: η διαφήμιση, η επικοινωνία, η πληρωμή.
+    Το διαφημιστικό budget το πληρώνει πάντα ο πελάτης, από τη δική του κάρτα. Εσύ χρεώνεις
+    για τη δουλειά σου.</p>
     <div class="legal"><p data-t="disc">Τα ποσά είναι εύρη τιμών της αγοράς, όχι υπόσχεση
     εισοδήματος. Το πρόγραμμα διδάσκει τη μέθοδο· το αν και πόσους πελάτες θα βρεις
     εξαρτάται από εσένα και την προσπάθεια που θα βάλεις. Κανένα κέρδος δεν είναι
@@ -589,7 +600,7 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 <section>
   <div class="wrap">
     <span class="eyebrow" data-t="e4">Τι παίρνεις</span>
-    <h2 data-t="h2d">Δεν αγοράζεις βίντεο. Αγοράζεις εμένα για επτά μέρες.</h2>
+    <h2 data-t="h2d">Τι χρειάζεσαι για να δουλέψεις από το σπίτι</h2>
     <ul class="l">
       <li data-t="g1"><strong>4 ζωντανές κλήσεις των 30 λεπτών</strong> μαζί μου, μία για
       κάθε ενότητα. Μοιραζόμαστε οθόνη, βλέπω τον λογαριασμό σου και διορθώνουμε ό,τι χρειάζεται.</li>
@@ -603,8 +614,9 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
       <li data-t="g4"><strong>Η κλειστή ομάδα των 10.</strong> Βλέπεις τι δουλεύει στους
       άλλους.</li>
     </ul>
-    <p class="mut sm" style="margin-top:22px" data-t="g5">Δεν χρειάζεσαι πτυχίο, κεφάλαιο,
-    γραφείο, followers ή δικό σου προϊόν. Λάπτοπ και ίντερνετ.</p>
+    <p class="mut sm" style="margin-top:22px" data-t="g5">Λάπτοπ και ίντερνετ. Δεν χρειάζεσαι
+    πτυχίο, κεφάλαιο, γραφείο, followers, ούτε δικό σου προϊόν. Δεν βγαίνεις από το σπίτι σου
+    ούτε μία φορά: τους πελάτες τους βρίσκεις και τους εξυπηρετείς online.</p>
   </div>
 </section>
 
@@ -793,14 +805,15 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 (function(){
 /* ---------------- copy ---------------- */
 var EN = {
-pill:"10 places per group",
-h1:"Bring businesses customers. <em>Get paid every month.</em>",
-lede:"In <strong>7 days</strong> I teach you to run ads. Each business pays you <strong>&euro;400&ndash;800 a month</strong>. Three businesses, <strong>&euro;1,200+ a month</strong>, from your laptop.",
+pill:"100% online &middot; 10 places per group",
+h1:"Work online from home. <em>Get paid every month.</em>",
+lede:"In <strong>7 days</strong> I teach you to run ads for businesses, <strong>from your laptop</strong>. Each one pays you <strong>&euro;400&ndash;800 a month</strong>. Three, and you have <strong>&euro;1,200+ every month</strong>.",
+r1:"From your home", r2:"Your own hours", r3:"No boss",
 pt1:"&euro;1,495", pt2:"or in 3 instalments",
 pt3:"&euro;50", pt4:"now, and it comes off the total",
 sums:"&euro;50 now &rarr; &euro;445 at the start &rarr; &euro;500 &rarr; &euro;500. Total &euro;1,495.",
 cta1:"Take your place &middot; &euro;50 deposit",
-reassure:"Seven days with me, live calls included. &euro;50 to hold a place. Change your mind before your group starts and you get all of it back.",
+reassure:"You need a laptop and internet. Nothing else. Seven days with me, live calls included. Change your mind before your group starts and you get the &euro;50 back.",
 e1:"Why they pay you",
 h2a:"Every business wants customers. Almost none know how to get them.",
 why1:"Think of an owner you know. They pressed the blue Boost post button, spent &euro;20, got 4,000 views and <strong>zero phone calls</strong>. They have no time to learn why. They have a shop to keep open.",
@@ -819,16 +832,16 @@ d4:"Day 7 &middot; 1 lesson", d4h:"Getting paid",
 d4p:"Invoicing, contract, monthly report. You finish with a campaign running and a proposal ready to send.",
 e3:"The money", h2c:"Do the maths yourself",
 m1:"3 clients &times; &euro;400", m2:"5 clients &times; &euro;400", m3:"5 clients &times; &euro;600",
-money:"The ad budget is always paid by the client, from their own card. You charge for your work.",
+money:"Everything happens from your laptop: the ads, the contact, the payment. The ad budget is always paid by the client, from their own card. You charge for your work.",
 disc:"These are market price ranges, not an income promise. The programme teaches the method; whether and how many clients you find depends on you and the work you put in. No earnings are guaranteed.",
-e4:"What you get", h2d:"You are not buying videos. You are buying me for seven days.",
+e4:"What you get", h2d:"What you need to work from home",
 g1:"<strong>4 live 30 minute calls</strong> with me, one per module. We share screens, I look at your account and we fix whatever needs fixing.",
 g1b:"<strong>And chat in between</strong>, in writing, whenever you want. You do not wait for the next call to ask.",
 g2:"<strong>One to one.</strong> You tell me what interests you and I recommend where it is worth going in. Not one generic video for everyone.",
 g6:"<strong>7 lessons in 4 modules</strong>, one a day, yours to keep.",
 g3:"<strong>Every PDF free:</strong> the guide, 30 ads with analysis, scripts, proposal, contract, monthly report.",
 g4:"<strong>The closed group of 10.</strong> You see what is working for the others.",
-g5:"You need no degree, no capital, no office, no followers and no product of your own. A laptop and internet.",
+g5:"A laptop and internet. No degree, no capital, no office, no followers, no product of your own. You never leave your house: you find and serve the clients online.",
 e5:"Who it is not for", h2e:"Do not take a place if&hellip;",
 n1:"You do not have <strong>1&ndash;2 hours a day</strong> for seven days.",
 n2:"You cannot put <strong>&euro;200&ndash;300</strong> of test budget into your own first campaign.",
