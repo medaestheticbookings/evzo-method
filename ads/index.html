@@ -74,7 +74,7 @@ section + section{border-top:1px solid var(--line)}
 
 /* ---------- type ---------- */
 h1,h2,h3{margin:0 0 16px;line-height:1.14;letter-spacing:-.033em;font-weight:800}
-h1{font-size:clamp(32px,7.4vw,54px);font-weight:900;letter-spacing:-.042em}
+h1{font-size:clamp(30px,5.6vw,44px);font-weight:900;letter-spacing:-.038em;max-width:16ch;margin-left:auto;margin-right:auto}
 h2{font-size:clamp(25px,5vw,36px)}
 h3{font-size:19px;letter-spacing:-.02em;line-height:1.3}
 p{margin:0 0 17px}
@@ -223,7 +223,7 @@ tbody td:last-child{color:var(--acc);font-weight:800;font-variant-numeric:tabula
 @media(max-width:620px){
   body{font-size:16.5px}
   .wrap{padding:0 18px}
-  h1{font-size:clamp(28px,8.2vw,38px);letter-spacing:-.035em;line-height:1.16}
+  h1{font-size:clamp(27px,7.2vw,34px);letter-spacing:-.032em;line-height:1.18;max-width:14ch}
   h2{font-size:clamp(22px,6.2vw,27px);line-height:1.2}
   .lede{font-size:17px;line-height:1.55}
   section{padding:42px 0}
@@ -352,7 +352,7 @@ h1,h2,h3,p,.lede,.eyebrow{text-align:center}
 .hero .pill{margin-left:auto;margin-right:auto}
 .heroCta,.ctaMid,.cta{margin-left:auto;margin-right:auto}
 .reassure{margin-left:auto;margin-right:auto;max-width:460px}
-.lede{max-width:620px;margin-left:auto;margin-right:auto}
+.lede{max-width:540px;margin-left:auto;margin-right:auto}
 section > .wrap > p{max-width:620px;margin-left:auto;margin-right:auto}
 
 /* instructor block stacks and centres */
@@ -488,12 +488,10 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
     <img class="heroface" src="/img/instructor.jpg" width="512" height="512"
          alt="Ο εκπαιδευτής του EVZO" fetchpriority="high" decoding="async">
     <div class="pill"><i></i> <span data-t="pill">10 θέσεις ανά ομάδα</span></div>
-    <h1 data-t="h1">Αν βαρέθηκες μισθό που δεν αλλάζει ποτέ, <em>διάβασε αυτή τη σελίδα μέχρι το τέλος.</em></h1>
-    <p class="lede" data-t="lede">Σε <strong>επτά μέρες</strong> σου μαθαίνω να τρέχεις
-    διαφημίσεις για επιχειρήσεις. Η κάθε μία σε πληρώνει <strong>€400–800 τον μήνα</strong>,
-    κάθε μήνα, για να της φέρνεις πελάτες. Τρεις επιχειρήσεις και έχεις
-    <strong>€1.200+ τον μήνα</strong> από το λάπτοπ σου: χωρίς αφεντικό, χωρίς ωράριο,
-    χωρίς άδεια από κανέναν.</p>
+    <h1 data-t="h1">Φέρε πελάτες σε επιχειρήσεις. <em>Πληρώσου κάθε μήνα.</em></h1>
+    <p class="lede" data-t="lede">Σε <strong>7 μέρες</strong> σου μαθαίνω να τρέχεις
+    διαφημίσεις. Κάθε επιχείρηση σε πληρώνει <strong>€400–800 τον μήνα</strong>.
+    Τρεις επιχειρήσεις, <strong>€1.200+ τον μήνα</strong>, από το λάπτοπ σου.</p>
     <div class="pricetag">
       <div><b data-t="pt1">€1.495</b><small data-t="pt2">ή σε 3 δόσεις</small></div>
       <span class="psep"></span>
@@ -793,8 +791,8 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 /* ---------------- copy ---------------- */
 var EN = {
 pill:"10 places per group",
-h1:"If you are tired of a salary that never changes, <em>read this page to the end.</em>",
-lede:"In <strong>seven days</strong> I teach you to run ads for businesses. Each one pays you <strong>&euro;400&ndash;800 a month</strong>, every month, to bring it customers. Three businesses and you have <strong>&euro;1,200+ a month</strong> from your laptop: no boss, no shift, nobody to ask.",
+h1:"Bring businesses customers. <em>Get paid every month.</em>",
+lede:"In <strong>7 days</strong> I teach you to run ads. Each business pays you <strong>&euro;400&ndash;800 a month</strong>. Three businesses, <strong>&euro;1,200+ a month</strong>, from your laptop.",
 pt1:"&euro;1,495", pt2:"or in 3 instalments",
 pt3:"&euro;50", pt4:"now, and it comes off the total",
 sums:"&euro;50 now &rarr; &euro;445 at the start &rarr; &euro;500 &rarr; &euro;500. Total &euro;1,495.",
