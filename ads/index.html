@@ -105,11 +105,13 @@ strong{font-weight:700;color:#fff}
 .herometa span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc)}
 
 /* ---------- lists ---------- */
-ul.l{margin:0 0 18px;padding:0;list-style:none}
-ul.l li{position:relative;padding-left:30px;margin-bottom:12px}
-ul.l li::before{content:"";position:absolute;left:3px;top:.6em;width:10px;height:10px;
-  border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(31,209,135,.11)}
-ul.x li::before{background:var(--bad);box-shadow:0 0 0 4px rgba(255,95,107,.1)}
+ul.l{margin:0 auto 18px;padding:0;list-style:none;max-width:620px}
+ul.l li{position:relative;padding:15px 18px 15px 52px;margin:0 0 10px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;line-height:1.55}
+ul.l li::before{content:"";position:absolute;left:17px;top:17px;width:19px;height:19px;
+  border-radius:6px;background-color:rgba(31,209,135,.13);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231fd187' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>");
+  background-repeat:no-repeat;background-position:center;background-size:12px 12px;box-shadow:none}
+ul.x li::before{background-color:rgba(255,95,107,.13);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5f6b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 6 6 18M6 6l12 12'/></svg>")}
 
 /* ---------- cards ---------- */
 .card{background:linear-gradient(180deg,var(--card),var(--card2));
@@ -367,9 +369,7 @@ section > .wrap > p{max-width:620px;margin-left:auto;margin-right:auto}
 .me > div{text-align:center}
 
 /* lists: centred text, dot above instead of beside */
-ul.l{max-width:600px;margin-left:auto;margin-right:auto}
-ul.l li{padding-left:0;padding-top:20px;text-align:center}
-ul.l li::before{left:50%;top:4px;transform:translateX(-50%)}
+ul.l{max-width:620px;margin-left:auto;margin-right:auto}
 
 /* cards */
 .card{text-align:center}
@@ -418,7 +418,7 @@ footer{text-align:center}
 /* ================= mobile ================= */
 @media(max-width:620px){
   .lede{font-size:16.8px}
-  ul.l li{margin-bottom:16px}
+  ul.l li{margin-bottom:10px;padding:14px 16px 14px 48px}
   .weeks .card{padding-top:58px;padding-left:18px;padding-right:18px}
   .steps li{padding-top:42px;margin-bottom:20px}
   .offer{padding:22px 18px}
