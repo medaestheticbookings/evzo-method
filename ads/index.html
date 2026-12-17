@@ -503,6 +503,9 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 @media(max-width:480px){.cbtns{flex-direction:column}.cbtn{width:100%;justify-content:center}}
 .chat .foot .cbtns{margin-top:10px}
 .chat .foot .cbtn{padding:10px 14px;font-size:13.5px}
+.payfull{margin:12px 0 0;font-size:14.5px;color:var(--mut);text-align:center}
+.payfull a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.payfull a[aria-disabled="true"]{color:var(--mut);text-decoration:none;pointer-events:none}
 </style>
 
 <!-- Meta Pixel -->
@@ -841,6 +844,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
       <p class="mut sm" style="margin:0" data-t="tot">Συνολικό κόστος <strong>€1.495</strong>,
       σε <strong>3 δόσεις</strong>: €445 + €500 + €500. Χωρίς συνδρομή.</p>
       <a class="cta" href="#" data-checkout data-t="cta2">Κλείσε τη θέση σου · €50</a>
+      <p class="payfull" data-t="payfull">Ή πλήρωσέ το ολόκληρο τώρα:
+      <a href="#" data-checkout-full>€1.495 εφάπαξ</a>.</p>
       <p class="paynote" data-t="pay">Πληρωμή με κάρτα μέσω Stripe · Τα PDF έρχονται αμέσως</p>
       <div class="guard">
         <span data-t="gu1">✓ Κρατάει τη θέση σου στις 10</span>
@@ -998,6 +1003,7 @@ g1:"<strong>4 live 30 minute calls</strong> with me, one at the end of each modu
 g1b:"<strong>And chat in between</strong>, in writing, whenever you want. You do not wait for the next call to ask.",
 g2:"<strong>One to one.</strong> You tell me what interests you and I recommend where it is worth going in. Not one generic video for everyone.",
 g6:"<strong>4 PDF guides</strong>, one per module, yours to keep.",
+  payfull:"Or pay for it in full now: <a href=\"#\" data-checkout-full>\u20ac1,495 one-off</a>.",
 g3:"<strong>Every PDF free:</strong> the guide, 30 ads with analysis, scripts, proposal, contract, monthly report.",
 g4:"<strong>The closed group of 10.</strong> You see what is working for the others.",
 g5:"A laptop and internet. No degree, no capital, no office, no followers, no product of your own. You never leave your house: you find and serve the clients online.",
@@ -1071,6 +1077,7 @@ function setLang(l){
   try { localStorage.setItem("evzo_lang", l); } catch(e){}
   setLangHooks.forEach(function(fn){ try{ fn(l); }catch(e){} });
   paintCheckout();
+  if (typeof paintFull === "function") paintFull();
   paintChat();
 }
 D.querySelectorAll("[data-lang]").forEach(function(b){
@@ -1084,6 +1091,10 @@ try { if (localStorage.getItem("evzo_lang") === "en") setLang("en"); } catch(e){
    language falls back to the Greek link. */
 var DEPOSIT_EL = "https://book.stripe.com/5kQ00kahX1ps2i5g1S3ZK0k";
 var DEPOSIT_EN = "";
+
+/* Pay-in-full links, same rule. */
+var FULL_EL = "https://buy.stripe.com/cNifZibm10lo4qdcPG3ZK0l";
+var FULL_EN = "";
 
 /* Your number in full international form, digits only, no + and no spaces.
    Cyprus example: 35799123456. Leave it empty and both buttons stay hidden. */
@@ -1109,6 +1120,18 @@ var PHONE = "";
 function depositUrl(){
   return (lang === "en" && DEPOSIT_EN) ? DEPOSIT_EN : DEPOSIT_EL;
 }
+function fullUrl(){
+  return (lang === "en" && FULL_EN) ? FULL_EN : FULL_EL;
+}
+function paintFull(){
+  var f = fullUrl();
+  D.querySelectorAll("[data-checkout-full]").forEach(function(a){
+    if (f) { a.href = f; a.removeAttribute("aria-disabled"); }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); }
+  });
+  var p = D.querySelector(".payfull");
+  if (p) p.style.display = f ? "" : "none";
+}
 function paintCheckout(){
   var url = depositUrl();
   if (url) {
@@ -1129,6 +1152,7 @@ function paintCheckout(){
   if (bb) bb.textContent = lang === "en" ? "Soon" : "Σύντομα";
 }
 paintCheckout();
+paintFull();
 
 /* ---------------- sticky bar ---------------- */
 var bar = D.getElementById("bar"), offer = D.getElementById("offer"), inOffer = false;
