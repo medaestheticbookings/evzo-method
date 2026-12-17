@@ -484,6 +484,21 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 
 .scope{max-width:660px;margin:0 auto 6px;color:var(--mut);font-size:15.5px;line-height:1.65}
 .scope strong{color:var(--acc)}
+
+/* ---------- direct contact ---------- */
+.contact{margin:26px auto 0;max-width:620px;text-align:center}
+.contact p{margin:0 0 13px;color:var(--mut);font-size:15px}
+.cbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cbtn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:12px;
+  font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;
+  transition:transform .14s ease,filter .14s ease}
+.cbtn svg{width:19px;height:19px;flex:none}
+.cbtn.wa{background:#25D366;color:#06240f}
+.cbtn.vb{background:#7360F2;color:#fff}
+@media(hover:hover){.cbtn:hover{transform:translateY(-1px);filter:brightness(1.06)}}
+@media(max-width:480px){.cbtns{flex-direction:column}.cbtn{width:100%;justify-content:center}}
+.chat .foot .cbtns{margin-top:10px}
+.chat .foot .cbtn{padding:10px 14px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -828,6 +843,14 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
     ομάδα.</strong> Δεν έχω ακόμα μαρτυρίες μαθητών, και δεν θα σου σερβίρω φτιαχτές.
     Γι' αυτό μπαίνεις με €50 και όχι με ολόκληρο το ποσό.</p>
 
+    <div class="contact">
+      <p data-t="ctp">Έχεις ερώτηση πριν πληρώσεις; Γράψε μου απευθείας.</p>
+      <div class="cbtns">
+        <a class="cbtn wa" id="walink" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.6-5.95C.15 5.33 5.5 0 12.08 0a11.82 11.82 0 018.41 3.49 11.8 11.8 0 013.48 8.4c0 6.56-5.35 11.9-11.92 11.9a12 12 0 01-5.7-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.42 1.59 5.45 0 9.9-4.43 9.9-9.89a9.85 9.85 0 00-9.9-9.9c-5.46 0-9.9 4.44-9.9 9.9 0 2.24.65 3.92 1.76 5.68l-1 3.65 3.72-1.03zm11.39-5.3c-.08-.12-.27-.2-.56-.35-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.18.2-.35.22-.64.07a8.1 8.1 0 01-2.38-1.47 9 9 0 01-1.65-2.05c-.17-.3-.02-.46.13-.6.14-.14.3-.36.45-.53.16-.18.21-.3.31-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.91-2.2-.24-.57-.49-.5-.67-.5l-.57-.01c-.2 0-.52.07-.8.37s-1.04 1.02-1.04 2.48 1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41z"/></svg><span>WhatsApp</span></a>
+        <a class="cbtn vb" id="vblink" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4.02C9.47.05 5.33.37 3.02 2.5 1.3 4.2.7 6.72.63 9.84c-.06 3.11-.13 8.95 5.5 10.53v2.42s-.04.98.6 1.18c.8.25 1.26-.5 2.01-1.31l1.4-1.58c3.85.32 6.8-.42 7.14-.53.78-.25 5.2-.81 5.92-6.67.74-6.04-.36-9.86-2.34-11.58C20.26 1.75 17.5.1 11.4.02zm.2 1.76c5.16.02 7.5 1.4 8.1 1.9 1.67 1.44 2.53 4.88 1.9 9.93-.6 4.9-4.18 5.2-4.84 5.42-.28.09-2.88.73-6.15.52l-2.41 2.9c-.38.38-.79.34-.78-.4v-3.16C2.65 17.6 2.93 12.63 3 10.02c.06-2.6.56-4.74 2.02-6.17 1.95-1.76 5.47-2.05 6.58-2.07zm.42 2.52a.5.5 0 00-.03 1c2.2.15 3.95.9 5.17 2.25 1.12 1.23 1.68 2.78 1.63 4.65a.5.5 0 101 .03c.06-2.1-.58-3.9-1.89-5.35-1.42-1.57-3.4-2.4-5.84-2.57zm-3.3 1.1a1.4 1.4 0 00-.88.25c-.6.37-1.17.89-1.56 1.54-.3.52-.37 1.03-.21 1.5.42 1.2 1.26 2.85 2.6 4.32 1.33 1.47 2.9 2.46 4.05 3.01.47.22.99.2 1.54-.05a4.7 4.7 0 001.65-1.37c.3-.42.33-.86.11-1.21-.23-.38-1.5-1.26-2-1.52-.47-.24-.9-.15-1.13.2l-.44.57c-.23.29-.63.25-.63.25-2.9-.74-3.68-3.68-3.68-3.68s-.04-.4.25-.63l.57-.44c.35-.23.44-.66.2-1.13-.26-.5-1.14-1.77-1.52-2a1 1 0 00-.47-.14zm3.75.88a.5.5 0 00-.05 1c1.56.18 2.3.7 2.75 1.19.45.5.75 1.25.8 2.44a.5.5 0 101-.04c-.06-1.35-.41-2.35-1.06-3.07-.66-.73-1.63-1.33-3.33-1.52h-.1zm.36 2.08a.5.5 0 00-.1 1c.6.1.9.27 1.09.47.18.2.3.48.36.97a.5.5 0 10.99-.12c-.07-.6-.25-1.12-.62-1.52-.37-.4-.9-.63-1.58-.76a.5.5 0 00-.14-.04z"/></svg><span>Viber</span></a>
+      </div>
+    </div>
+
     <div class="legal">
       <p data-t="terms">Η προκαταβολή κατοχυρώνει μία από τις 10 θέσεις και αφαιρείται από
       τα €1.495. Με την πληρωμή ζητείται η ρητή συγκατάθεσή σου ώστε να ξεκινήσει αμέσως η
@@ -885,14 +908,20 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
   </header>
   <div class="log" id="chatlog"></div>
   <div class="chips" id="chatchips"></div>
-  <p class="foot" data-t="chf">Αυτόματες απαντήσεις στις συχνές ερωτήσεις. Για οτιδήποτε
-  άλλο, γράψε στο <a href="mailto:evzomethod@outlook.com">evzomethod@outlook.com</a>.</p>
+  <p class="foot" data-t="chf">Αυτόματες απαντήσεις στις συχνές ερωτήσεις. Για οτιδήποτε άλλο
+  γράψε μου απευθείας, ή στο <a href="mailto:evzomethod@outlook.com">evzomethod@outlook.com</a>.</p>
+  <div class="cbtns" style="padding:0 16px 14px">
+    <a class="cbtn wa" id="walink2" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.6-5.95C.15 5.33 5.5 0 12.08 0a11.82 11.82 0 018.41 3.49 11.8 11.8 0 013.48 8.4c0 6.56-5.35 11.9-11.92 11.9a12 12 0 01-5.7-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.42 1.59 5.45 0 9.9-4.43 9.9-9.89a9.85 9.85 0 00-9.9-9.9c-5.46 0-9.9 4.44-9.9 9.9 0 2.24.65 3.92 1.76 5.68l-1 3.65 3.72-1.03zm11.39-5.3c-.08-.12-.27-.2-.56-.35-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.18.2-.35.22-.64.07a8.1 8.1 0 01-2.38-1.47 9 9 0 01-1.65-2.05c-.17-.3-.02-.46.13-.6.14-.14.3-.36.45-.53.16-.18.21-.3.31-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.91-2.2-.24-.57-.49-.5-.67-.5l-.57-.01c-.2 0-.52.07-.8.37s-1.04 1.02-1.04 2.48 1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41z"/></svg><span>WhatsApp</span></a>
+    <a class="cbtn vb" id="vblink2" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4.02C9.47.05 5.33.37 3.02 2.5 1.3 4.2.7 6.72.63 9.84c-.06 3.11-.13 8.95 5.5 10.53v2.42s-.04.98.6 1.18c.8.25 1.26-.5 2.01-1.31l1.4-1.58c3.85.32 6.8-.42 7.14-.53.78-.25 5.2-.81 5.92-6.67.74-6.04-.36-9.86-2.34-11.58C20.26 1.75 17.5.1 11.4.02zm.2 1.76c5.16.02 7.5 1.4 8.1 1.9 1.67 1.44 2.53 4.88 1.9 9.93-.6 4.9-4.18 5.2-4.84 5.42-.28.09-2.88.73-6.15.52l-2.41 2.9c-.38.38-.79.34-.78-.4v-3.16C2.65 17.6 2.93 12.63 3 10.02c.06-2.6.56-4.74 2.02-6.17 1.95-1.76 5.47-2.05 6.58-2.07zm.42 2.52a.5.5 0 00-.03 1c2.2.15 3.95.9 5.17 2.25 1.12 1.23 1.68 2.78 1.63 4.65a.5.5 0 101 .03c.06-2.1-.58-3.9-1.89-5.35-1.42-1.57-3.4-2.4-5.84-2.57zm-3.3 1.1a1.4 1.4 0 00-.88.25c-.6.37-1.17.89-1.56 1.54-.3.52-.37 1.03-.21 1.5.42 1.2 1.26 2.85 2.6 4.32 1.33 1.47 2.9 2.46 4.05 3.01.47.22.99.2 1.54-.05a4.7 4.7 0 001.65-1.37c.3-.42.33-.86.11-1.21-.23-.38-1.5-1.26-2-1.52-.47-.24-.9-.15-1.13.2l-.44.57c-.23.29-.63.25-.63.25-2.9-.74-3.68-3.68-3.68-3.68s-.04-.4.25-.63l.57-.44c.35-.23.44-.66.2-1.13-.26-.5-1.14-1.77-1.52-2a1 1 0 00-.47-.14zm3.75.88a.5.5 0 00-.05 1c1.56.18 2.3.7 2.75 1.19.45.5.75 1.25.8 2.44a.5.5 0 101-.04c-.06-1.35-.41-2.35-1.06-3.07-.66-.73-1.63-1.33-3.33-1.52h-.1zm.36 2.08a.5.5 0 00-.1 1c.6.1.9.27 1.09.47.18.2.3.48.36.97a.5.5 0 10.99-.12c-.07-.6-.25-1.12-.62-1.52-.37-.4-.9-.63-1.58-.76a.5.5 0 00-.14-.04z"/></svg><span>Viber</span></a>
+  </div>
 </aside>
 
 <script>
 (function(){
 /* ---------------- copy ---------------- */
 var EN = {
+  ctp: "Have a question before you pay? Message me directly.",
+
   aiscope: "<strong>And you do all of it with AI.<\/strong> I show you exactly which tools I use and what to write in them: AI produces the ad copy, the creatives, the messages you send businesses and the monthly reports. That is why you can keep clients on your own, with no team.",
 
   scope: "<strong>You learn one thing: lead generation.<\/strong> How to bring phone calls and messages to a business with paid ads. No filming, no video editing, no content creation, and you do not become a \u00absocial media manager\u00bb. One skill, the one that gets paid.",
@@ -1039,6 +1068,28 @@ try { if (localStorage.getItem("evzo_lang") === "en") setLang("en"); } catch(e){
 
 /* ---------------- checkout ---------------- */
 var DEPOSIT_URL = "";
+
+/* Your number in full international form, digits only, no + and no spaces.
+   Cyprus example: 35799123456. Leave it empty and both buttons stay hidden. */
+var PHONE = "";
+(function(){
+  var msgEL = "Γεια σου Μάρκο, είδα τη σελίδα για το EVZO και θέλω να ρωτήσω κάτι.";
+  var msgEN = "Hi Marcos, I saw the EVZO page and I have a question.";
+  function wire(){
+    var el = document.documentElement.getAttribute("lang") === "en";
+    var msg = encodeURIComponent(el ? msgEN : msgEL);
+    var wa = "https://wa.me/" + PHONE + "?text=" + msg;
+    var vb = "viber://chat?number=%2B" + PHONE;
+    ["walink","walink2"].forEach(function(id){ var a=document.getElementById(id); if(a) a.href=wa; });
+    ["vblink","vblink2"].forEach(function(id){ var a=document.getElementById(id); if(a) a.href=vb; });
+  }
+  if(!PHONE){
+    document.querySelectorAll(".contact,.chat .foot .cbtns").forEach(function(n){ n.style.display="none"; });
+    return;
+  }
+  wire();
+  setLangHooks.push(wire);
+})();
 function paintCheckout(){
   if (DEPOSIT_URL) {
     D.querySelectorAll("[data-checkout]").forEach(function(a){
