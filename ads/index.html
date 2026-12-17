@@ -134,11 +134,12 @@ ul.x li::before{background-color:rgba(255,95,107,.13);background-image:url("data
   text-transform:uppercase;color:var(--acc);font-weight:800;margin-bottom:4px}
 
 /* steps */
-.steps{counter-reset:s;margin:0 0 20px;padding:0;list-style:none}
-.steps li{position:relative;padding-left:52px;margin-bottom:19px}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;
-  width:34px;height:34px;border-radius:11px;background:rgba(31,209,135,.1);
-  border:1px solid rgba(31,209,135,.34);color:var(--acc);font-weight:800;font-size:15px;
+.steps{counter-reset:s;margin:0 auto 20px;padding:0;list-style:none;max-width:620px}
+.steps li{position:relative;padding:16px 18px 16px 64px;margin:0 0 10px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;line-height:1.6}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:15px;
+  width:32px;height:32px;border-radius:10px;background:rgba(31,209,135,.1);
+  border:1px solid rgba(31,209,135,.34);color:var(--acc);font-weight:800;font-size:14.5px;
   display:flex;align-items:center;justify-content:center}
 
 /* ---------- table ---------- */
@@ -237,7 +238,7 @@ tbody td:last-child{color:var(--acc);font-weight:800;font-variant-numeric:tabula
   .pr b{font-size:46px}
   .weeks .card{padding-left:60px}
   .weeks .card::before{left:16px;top:18px;width:30px;height:30px;font-size:14px}
-  .steps li{padding-left:46px}
+  .steps li{padding-left:58px}
   .steps li::before{width:31px;height:31px;font-size:14px}
   .mrow{padding:13px 15px}
   .mrow span{font-size:13.5px}
@@ -375,14 +376,11 @@ ul.l{max-width:620px;margin-left:auto;margin-right:auto}
 .card{text-align:center}
 .card .ic{margin-left:auto;margin-right:auto}
 
-/* week cards: number badge centred above the title */
-.weeks .card{padding-left:24px;padding-top:62px}
-.weeks .card::before{left:50%;transform:translateX(-50%);top:20px}
+/* week cards: number badge on the left */
+.weeks .card{text-align:left;padding-left:70px}
 
-/* steps: number centred above each step */
-.steps{max-width:600px;margin-left:auto;margin-right:auto}
-.steps li{padding-left:0;padding-top:44px;text-align:center}
-.steps li::before{left:50%;transform:translateX(-50%);top:0}
+/* steps: rows, number on the left */
+.steps{max-width:620px;margin-left:auto;margin-right:auto}
 
 /* money rows and table */
 .math{max-width:520px;margin-left:auto;margin-right:auto}
@@ -419,8 +417,8 @@ footer{text-align:center}
 @media(max-width:620px){
   .lede{font-size:16.8px}
   ul.l li{margin-bottom:10px;padding:14px 16px 14px 48px}
-  .weeks .card{padding-top:58px;padding-left:18px;padding-right:18px}
-  .steps li{padding-top:42px;margin-bottom:20px}
+  .weeks .card{padding-left:60px;padding-right:18px}
+  .steps li{padding:15px 16px 15px 58px;margin-bottom:10px}
   .offer{padding:22px 18px}
   .q summary{padding:16px 2px}
   .me img{width:118px;height:118px}
