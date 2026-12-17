@@ -465,7 +465,7 @@ footer{text-align:center}
 /* no orphan words on the last line */
 h1,h2,h3,.lede,summary,.vsc h3,.pr span{text-wrap:balance}
 p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap:pretty}
-.sums{font-size:13.5px;color:var(--mut);font-weight:600;margin:0 auto 4px;
+.sums{max-width:470px;margin-left:auto;margin-right:auto;font-size:13.5px;color:var(--mut);font-weight:600;margin:0 auto 4px;
   max-width:460px;font-variant-numeric:tabular-nums}
 @media(max-width:380px){.sums{font-size:12.5px}}
 .remote{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0;max-width:520px}
@@ -518,22 +518,14 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 <section class="hero">
   <div class="wrap">
     <div class="pill"><i></i> <span data-t="pill">100% online · 10 θέσεις ανά ομάδα</span></div>
-    <h1 data-t="h1">Σταμάτα να χτίζεις την επιχείρηση κάποιου άλλου. <em>Χτίσε τη δική σου, από όπου θες.</em></h1>
-    <p class="lede" data-t="lede">Σε <strong>7 μέρες</strong> σου μαθαίνω να τρέχεις
-    διαφημίσεις για επιχειρήσεις, <strong>από το λάπτοπ σου</strong>. Η κάθε μία σε πληρώνει
-    <strong>€400–800 τον μήνα</strong>. Τρεις, και έχεις <strong>€1.200+ κάθε μήνα</strong>.</p>
-    <div class="remote">
-      <span data-t="r1">Από το σπίτι σου</span>
-      <span data-t="r2">Δικές σου ώρες</span>
-      <span data-t="r3">Χωρίς αφεντικό</span>
-    </div>
-    <div class="pricetag">
-      <div><b data-t="pt1">€1.495</b><small data-t="pt2">ή σε 3 δόσεις</small></div>
-      <span class="psep"></span>
-      <div><b data-t="pt3">€50</b><small data-t="pt4">προκαταβολή, για να μη χάσεις τη θέση</small></div>
-    </div>
-    <p class="sums" data-t="sums">€50 τώρα → €445 στην έναρξη → €500 → €500. Σύνολο €1.495.</p>
+    <h1 data-t="h1">Σε 7 μέρες μαθαίνεις να φέρνεις πελάτες σε επιχειρήσεις.
+    <em>Σε πληρώνουν €400–800 τον μήνα. Η κάθε μία.</em></h1>
+    <p class="lede" data-t="lede">Μία δεξιότητα, που τη δουλεύεις με AI από το λάπτοπ σου.
+    Τρεις επιχειρήσεις και είσαι στα <strong>€1.200+ κάθε μήνα</strong>, χωρίς γραφείο,
+    χωρίς αφεντικό, από όπου θες.</p>
     <a class="cta heroCta" href="#offer" data-checkout-label data-t="cta1">Κλείσε τη θέση σου · €50 προκαταβολή</a>
+    <p class="sums" data-t="sums">€1.495 συνολικά, σε 3 δόσεις. Κρατάς θέση με €50, που αφαιρούνται.
+    Επιστρέφονται αν αλλάξεις γνώμη πριν ξεκινήσει η ομάδα σου.</p>
   </div>
 </section>
 
@@ -588,7 +580,7 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
       <li data-t="q4l"><strong>Freelancing:</strong> σωστή ιδέα, αλλά χωρίς δεξιότητα που
       κάποιος πληρώνει κάθε μήνα, δουλεύεις με το κομμάτι και ξαναψάχνεις από την αρχή.</li>
     </ul>
-    <p data-t="q5">Σε όλα αυτά λείπει το ίδιο πράγμα: <strong>μια δεξιότητα που οι
+    <p data-t="probk">Σε όλα αυτά λείπει το ίδιο πράγμα: <strong>μια δεξιότητα που οι
     επιχειρήσεις ήδη πληρώνουν, κάθε μήνα, και την πληρώνουν ακριβά.</strong></p>
   </div>
 </section>
@@ -920,6 +912,10 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 (function(){
 /* ---------------- copy ---------------- */
 var EN = {
+  h1: "In 7 days you learn to bring customers to businesses. <em>They pay you &euro;400&ndash;800 a month. Each one.<\/em>",
+  lede: "One skill, done with AI from your laptop. Three businesses and you are at <strong>&euro;1,200+ every month<\/strong>, no office, no boss, from wherever you want.",
+  sums: "&euro;1,495 in total, in 3 instalments. You hold a place with &euro;50, which comes off it. Refunded if you change your mind before your group starts.",
+
   ctp: "Have a question before you pay? Message me directly.",
 
   aiscope: "<strong>And you do all of it with AI.<\/strong> I show you exactly which tools I use and what to write in them: AI produces the ad copy, the creatives, the messages you send businesses and the monthly reports. That is why you can keep clients on your own, with no team.",
@@ -930,12 +926,6 @@ var EN = {
   pbp: "Days 5 to 7 are exactly that: which businesses to approach, what to write to them, how to close the deal and what to charge. I walk you step by step to your <strong>first client<\/strong>, because that is the goal: one client at &euro;400&ndash;800 a month pays back what you spent, and everything after that is yours.",
 
 pill:"100% online &middot; 10 places per group",
-h1:"Stop building someone else&rsquo;s business. <em>Build your own, from anywhere.</em>",
-lede:"In <strong>7 days</strong> I teach you to run ads for businesses, <strong>from your laptop</strong>. Each one pays you <strong>&euro;400&ndash;800 a month</strong>. Three, and you have <strong>&euro;1,200+ every month</strong>.",
-r1:"From your home", r2:"Your own hours", r3:"No boss",
-pt1:"&euro;1,495", pt2:"or in 3 instalments",
-pt3:"&euro;50", pt4:"deposit, so you do not lose the place",
-sums:"&euro;50 now &rarr; &euro;445 at the start &rarr; &euro;500 &rarr; &euro;500. Total &euro;1,495.",
 cta1:"Take your place &middot; &euro;50 deposit",
 reassure:"The <strong>&euro;50 is a deposit</strong>: it holds one of the 10 places in your name so you do not lose it while you think it over. It comes off the total, and if you change your mind before your group starts you get it back.",
 ep:"If you recognise yourself",
@@ -949,12 +939,11 @@ q1l:"<strong>Dropshipping:</strong> a product you did not know, ads you did not 
 q2l:"<strong>Crypto and trading:</strong> not a job. A bet with extra steps.",
 q3l:"<strong>&lsquo;Online jobs&rsquo;:</strong> data entry and surveys at &euro;3 an hour. Another boss, worse paid.",
 q4l:"<strong>Freelancing:</strong> right idea, but without a skill someone pays for every month you work piece by piece and start the search again.",
-q5:"They are all missing the same thing: <strong>a skill businesses already pay for, every month, and pay well for.</strong>",
+probk:"They are all missing the same thing: <strong>a skill businesses already pay for, every month, and pay well for.</strong>",
 why3:"Businesses like this exist in every town in Cyprus: Nicosia, Limassol, Larnaca, Paphos, Paralimni. And you need to visit none of them. <strong>You find them, close them and serve them from your laptop</strong>, from home or from a beach, wherever you happen to be that month.",
 e1:"The solution",
 h2a:"There is one: bringing businesses customers.",
 why1:"Think of an owner you know. They pressed the blue Boost post button, spent &euro;20, got 4,000 views and <strong>zero phone calls</strong>. They have no time to learn why. They have a shop to keep open.",
-why3:"Businesses like this exist in every town in Cyprus: Nicosia, Limassol, Larnaca, Paphos, Paralimni. You work from home and serve all of them from the same laptop.",
 why2:"You bring them phone calls. They pay you every month so you do not stop. <strong>That is the whole job.</strong> You sell nothing of your own, hold no stock, open no shop.",
 e2:"What you learn",
 h2b:"Seven days from zero to your first proposal",
