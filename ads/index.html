@@ -504,6 +504,20 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
 .chat .foot .cbtns{margin-top:10px}
 .chat .foot .cbtn{padding:10px 14px;font-size:13.5px}
 </style>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1201429125797686');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -1219,6 +1233,30 @@ btn.addEventListener("click", function(){ chat.classList.add("on"); btn.classLis
 D.getElementById("chatx").addEventListener("click", function(){
   chat.classList.remove("on"); btn.classList.remove("hide");
 });
+})();
+</script>
+
+<script>
+/* ---- Meta Pixel: what counts as intent on this page ---- */
+(function(){
+  if (typeof fbq !== "function") return;
+  function on(sel, fn){
+    document.addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target.closest(sel) : null;
+      if (t) fn(t);
+    }, true);
+  }
+  /* any CTA that goes to the offer or the deposit */
+  on('.cta, [data-checkout-label], .bar a', function(){
+    fbq('track','InitiateCheckout');
+  });
+  /* WhatsApp / Viber */
+  on('#walink, #walink2, #vblink, #vblink2', function(){
+    fbq('track','Contact');
+  });
+  /* free guide signup */
+  var gf = document.getElementById('gform');
+  if (gf) gf.addEventListener('submit', function(){ fbq('track','Lead'); });
 })();
 </script>
 </body>
