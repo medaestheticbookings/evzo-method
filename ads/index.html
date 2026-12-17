@@ -1080,7 +1080,10 @@ D.querySelectorAll("[data-lang]").forEach(function(b){
 try { if (localStorage.getItem("evzo_lang") === "en") setLang("en"); } catch(e){}
 
 /* ---------------- checkout ---------------- */
-var DEPOSIT_URL = "";
+/* Stripe deposit links, one per language. Leave a value empty and that
+   language falls back to the Greek link. */
+var DEPOSIT_EL = "https://book.stripe.com/5kQ00kahX1ps2i5g1S3ZK0k";
+var DEPOSIT_EN = "";
 
 /* Your number in full international form, digits only, no + and no spaces.
    Cyprus example: 35799123456. Leave it empty and both buttons stay hidden. */
@@ -1103,11 +1106,19 @@ var PHONE = "";
   wire();
   setLangHooks.push(wire);
 })();
+function depositUrl(){
+  return (lang === "en" && DEPOSIT_EN) ? DEPOSIT_EN : DEPOSIT_EL;
+}
 function paintCheckout(){
-  if (DEPOSIT_URL) {
+  var url = depositUrl();
+  if (url) {
     D.querySelectorAll("[data-checkout]").forEach(function(a){
-      a.href = DEPOSIT_URL; a.removeAttribute("aria-disabled");
+      a.href = url; a.removeAttribute("aria-disabled");
+      var t = a.getAttribute("data-checkout-label");
+      if (t) a.textContent = t;
     });
+    var b = D.querySelector("[data-bar]");
+    if (b) b.textContent = b.getAttribute("data-bar-label") || b.textContent;
     return;
   }
   D.querySelectorAll("[data-checkout]").forEach(function(a){
