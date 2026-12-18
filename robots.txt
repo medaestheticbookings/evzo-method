@@ -2,6 +2,13 @@ User-agent: *
 Allow: /
 Disallow: /thanks/
 Disallow: /mentor/
+Disallow: /renew/
+Disallow: /hiking/
+Disallow: /uncover/
+Disallow: /growthlock/
+Disallow: /apk/
+Disallow: /ig/
 Disallow: /delivery/
+Disallow: /ads/
 
 Sitemap: https://evzomethod.com/sitemap.xml
