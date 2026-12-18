@@ -510,6 +510,7 @@ p,li,figcaption,.reassure,.paynote,.lfnote,.pricetag small,.guard span{text-wrap
   box-shadow:none}
 .cta2nd:hover{background:rgba(31,209,135,.1);border-color:var(--acc)}
 .cta2nd[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.lfmsg a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 
 <!-- Meta Pixel -->
@@ -1172,23 +1173,22 @@ function tick(){ bar.classList.toggle("on", window.scrollY > innerHeight*0.75 &&
 addEventListener("scroll", tick, {passive:true}); tick();
 
 /* ---------------- free guide ---------------- */
-/* Set FORM_ENDPOINT to a form service (Formspree, Getform, your own) and it posts
-   silently. Left empty, it opens the visitor's mail app with the request written. */
+/* Google Apps Script web app URL. It writes the email into the sheet.
+   Left empty, the form still hands over the PDF, it just records nothing. */
 var FORM_ENDPOINT = "";
+var GUIDE_PDF = "/odigos/ta-7-lathi.pdf";
 var GUIDE_MAIL = "evzomethod@outlook.com";
 var gf = D.getElementById("guideform");
 if (gf) {
   var gi = D.getElementById("gmail"), gm = D.getElementById("gmsg");
   var T = {
     el: { bad:"Γράψε ένα σωστό email.",
-          ok:"Έγινε. Έλεγξε το email σου σε λίγα λεπτά.",
-          sent:"Άνοιξε το email σου και πάτα αποστολή, και σου τον στέλνω.",
-          err:"Κάτι πήγε στραβά. Δοκίμασε ξανά ή γράψε μου στο " + GUIDE_MAIL + ".",
+          ok:"Έγινε. Ο οδηγός κατεβαίνει τώρα.",
+          again:"Δεν ξεκίνησε; Κατέβασέ τον από εδώ.",
           ph:"Το email σου" },
     en: { bad:"Enter a valid email.",
-          ok:"Done. Check your inbox in a few minutes.",
-          sent:"Open your email app and press send, and I will send it over.",
-          err:"Something went wrong. Try again or write to " + GUIDE_MAIL + ".",
+          ok:"Done. The guide is downloading now.",
+          again:"Did it not start? Download it here.",
           ph:"Your email" }
   };
   gf.addEventListener("submit", function (ev) {
@@ -1200,22 +1200,33 @@ if (gf) {
       gm.textContent = t.bad; gm.classList.add("err"); gi.focus(); return;
     }
     gi.removeAttribute("aria-invalid");
-    if (!FORM_ENDPOINT) {
-      location.href = "mailto:" + GUIDE_MAIL +
-        "?subject=" + encodeURIComponent(lang === "en" ? "Send me the free guide" : "Στείλε μου τον δωρεάν οδηγό") +
-        "&body=" + encodeURIComponent(v);
-      gm.textContent = t.sent; gm.classList.add("ok"); return;
+
+    /* record it, best effort: the sheet must never hold up the download */
+    if (FORM_ENDPOINT) {
+      try {
+        fetch(FORM_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            email: v, lang: lang, source: "guide",
+            page: location.pathname,
+            ref: document.referrer || "",
+            ts: new Date().toISOString()
+          }).toString()
+        });
+      } catch (e) {}
     }
-    fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Accept": "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify({ email: v, source: "guide", lang: lang })
-    }).then(function (r) {
-      if (!r.ok) throw 0;
-      gm.textContent = t.ok; gm.classList.add("ok"); gf.reset();
-    }).catch(function () {
-      gm.textContent = t.err; gm.classList.add("err");
-    });
+
+    /* hand over the PDF straight away */
+    if (typeof fbq === "function") fbq("track", "Lead");
+    var a = D.createElement("a");
+    a.href = GUIDE_PDF; a.setAttribute("download", "");
+    D.body.appendChild(a); a.click(); D.body.removeChild(a);
+
+    gm.innerHTML = t.ok + ' <a href="' + GUIDE_PDF + '" download>' + t.again + '</a>';
+    gm.classList.add("ok");
+    gf.reset();
   });
   setLangHooks.push(function (l) { gi.setAttribute("placeholder", (T[l] || T.el).ph); });
 }
