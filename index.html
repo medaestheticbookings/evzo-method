@@ -38,7 +38,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://evzomethod.com/#org","name":"EVZO","url":"https://evzomethod.com/","areaServed":{"@type":"Country","name":"Cyprus"},"sameAs":["https://www.instagram.com/evzo_method/"],"logo":"https://evzomethod.com/img/icon-512.png","email":"evzomethod@outlook.com","description":"Εκπαίδευση στη δημιουργία υπηρεσίας lead generation για επιχειρήσεις στην Κύπρο."},
 {"@type":"WebSite","@id":"https://evzomethod.com/#site","url":"https://evzomethod.com/","name":"EVZO","inLanguage":["el","en"],"publisher":{"@id":"https://evzomethod.com/#org"}},
-{"@type":"Course","@id":"https://evzomethod.com/#course","name":"EVZO: lead generation για επιχειρήσεις","description":"Πρόγραμμα επτά ημερών: διαφημίσεις Facebook και Instagram για leads, εύρεση επιχειρήσεων, προσφορά και διαχείριση της υπηρεσίας. Τέσσερις προσωπικές κλήσεις 30 λεπτών και γραπτή υποστήριξη κάθε μέρα.","inLanguage":"el","provider":{"@id":"https://evzomethod.com/#org"},"instructor":{"@type":"Person","name":"Μάρκο Χριστοδούλου","jobTitle":"Media Buyer","image":"https://evzomethod.com/img/instructor.jpg"},"educationalLevel":"Beginner","numberOfLessons":4,"timeRequired":"P7D","teaches":["Διαφημίσεις Facebook και Instagram","Lead generation","Εύρεση επιχειρήσεων","Τιμολόγηση υπηρεσιών","Διαχείριση συνεργασίας"],
+{"@type":"Course","@id":"https://evzomethod.com/#course","name":"EVZO: lead generation για επιχειρήσεις","description":"Πρόγραμμα επτά ημερών: διαφημίσεις Facebook και Instagram για leads, εύρεση επιχειρήσεων, προσφορά και διαχείριση της υπηρεσίας. Τέσσερις προσωπικές κλήσεις 30 λεπτών και γραπτή υποστήριξη κάθε μέρα.","inLanguage":"el","provider":{"@id":"https://evzomethod.com/#org"},"instructor":{"@type":"Person","name":"Μάρκο Χριστοδούλου","alternateName":"Marco Christodoulou","jobTitle":"Media Buyer","image":"https://evzomethod.com/img/instructor.jpg","address":{"@type":"PostalAddress","addressLocality":"Πάφος","addressCountry":"CY"},"knowsLanguage":["el","en"],"knowsAbout":["Meta lead generation advertising","Facebook Ads","Instagram Ads","Marketing strategy","Social media management","Content strategy","Shopify","Video editing","Graphic design"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Shopify Partner"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Shopify Expert Approved"}]},"educationalLevel":"Beginner","numberOfLessons":4,"timeRequired":"P7D","teaches":["Διαφημίσεις Facebook και Instagram","Lead generation","Εύρεση επιχειρήσεων","Τιμολόγηση υπηρεσιών","Διαχείριση συνεργασίας"],
 "hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"P7D","inLanguage":"el","location":{"@type":"VirtualLocation","url":"https://evzomethod.com/"},"maximumAttendeeCapacity":10},
 "offers":{"@type":"Offer","price":"497","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","url":"https://evzomethod.com/#offer","category":"Paid","priceValidUntil":"2027-12-31"}},
 {"@type":"FAQPage","@id":"https://evzomethod.com/#faq","mainEntity":[
@@ -251,7 +251,17 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 @media(min-width:900px){.sgrid{grid-template-columns:.82fr 1.18fr;gap:48px}}
 .sphoto{background:var(--paper2);border:1px solid var(--line);border-left:3px solid var(--green);
   border-radius:var(--r);padding:24px 24px 26px;max-width:360px}
-.sphoto b{display:block;font-size:15px;letter-spacing:.01em;color:var(--ink);margin-bottom:10px}
+.sphoto b{display:block;font-size:16px;letter-spacing:.01em;color:var(--ink);margin-bottom:3px}
+.sphoto .role{display:block;font-size:12.5px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--green-l);margin-bottom:12px}
+.creds{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0;list-style:none}
+.creds li{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--green2);
+  background:rgba(20,84,61,.08);border:1px solid rgba(20,84,61,.18);
+  border-radius:99px;padding:5px 11px}
+.skills{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.skills li{font-size:13.5px;color:var(--ink2);padding-left:15px;position:relative;line-height:1.45}
+.skills li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;
+  border-radius:50%;background:var(--green-l)}
 .sphoto p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.62}
 .deliver{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .deliver li{position:relative;padding:0 0 0 32px;font-size:15.5px;line-height:1.55}
@@ -600,9 +610,20 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <div class="sgrid">
       <div class="sphoto">
         <b>Μάρκο Χριστοδούλου</b>
+        <span class="role" data-t="merole">Media Buyer · Πάφος, Κύπρος</span>
         <p data-t="mecap">Πάνω από 10 χρόνια στο marketing. Τρέχω διαφημίσεις για
         πραγματικές επιχειρήσεις, κάθε μέρα, με δικά τους λεφτά. Σου μαθαίνω αυτό
         ακριβώς που κάνω.</p>
+        <ul class="creds">
+          <li>Shopify Partner</li>
+          <li>Shopify Expert Approved</li>
+        </ul>
+        <ul class="skills">
+          <li data-t="sk1">Meta lead generation advertising</li>
+          <li data-t="sk2">Στρατηγική marketing και διεύθυνση ομάδας</li>
+          <li data-t="sk3">Social media management και content strategy</li>
+          <li data-t="sk4">Shopify, video editing, graphic design</li>
+        </ul>
       </div>
       <div>
         <h3 data-t="callh">Τι γίνεται στις τέσσερις κλήσεις</h3>
@@ -818,7 +839,12 @@ aiscope:"<strong>AI goes where it actually helps:<\/strong> ad copy, creatives, 
 
 e4:"The support",
 h2c:"I do not leave you alone with a video",
+merole:"Media Buyer &middot; Paphos, Cyprus",
 mecap:"Over 10 years in marketing. I run ads for real businesses, every day, with their money. I teach you exactly what I do.",
+sk1:"Meta lead generation advertising",
+sk2:"Marketing strategy and team direction",
+sk3:"Social media management and content strategy",
+sk4:"Shopify, video editing, graphic design",
 callh:"What happens on the four calls",
 callp:"Four 30 minute calls, one at the end of each module: <strong>Day 2, 4, 6 and 7<\/strong>. You share your screen, I look at the account, the ad or the message you prepared, and I tell you specifically what to change before you move on.",
 g1:"<b>4 calls of 30 minutes, one to one<\/b>, at a time that suits us both.",
