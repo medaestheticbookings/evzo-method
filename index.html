@@ -648,6 +648,206 @@ main>section+section::before{content:"";position:absolute;top:0;left:50%;transfo
 }
 </style>
 
+<style id="evzo-cro">
+/* ---------------- hero: copy beside the product ---------------- */
+.herogrid{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){
+  .herogrid{grid-template-columns:1.08fr .92fr;gap:48px;text-align:left}
+  .herogrid .herocopy{text-align:left}
+  .herogrid h1,.herogrid .lede,.herogrid .sums{margin-left:0;margin-right:0;max-width:none}
+  .herogrid .pill{margin-left:0}
+  .herogrid .heroCta{margin-left:0;margin-right:0}
+  .herogrid .sums{text-align:left}
+}
+.heroart{position:relative;display:flex;justify-content:center;align-items:center;
+  min-height:300px;perspective:1200px}
+.stack{position:relative;width:min(100%,330px);height:330px;transform-style:preserve-3d}
+.bk{position:absolute;inset:0;border-radius:14px;padding:22px 20px;
+  background:linear-gradient(155deg,#16243c,#0d1526 70%);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 26px 60px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.1) inset;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .5s cubic-bezier(.2,.8,.3,1),box-shadow .5s}
+.bk b{font-size:19px;line-height:1.22;letter-spacing:-.02em;display:block;max-width:12ch}
+.bk .bno{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--acc);font-weight:800}
+.bk .bwm{font-size:11px;letter-spacing:.26em;font-weight:900;color:rgba(255,255,255,.4)}
+.bk::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:14px 0 0 14px;
+  background:linear-gradient(180deg,var(--acc),rgba(31,209,135,.15))}
+.bk.b1{transform:rotate(-9deg) translate(-30px,20px) scale(.9)}
+.bk.b2{transform:rotate(-3.5deg) translate(-12px,8px) scale(.95)}
+.bk.b3{transform:rotate(2.5deg) translate(8px,-4px)}
+.bk.b4{transform:rotate(8deg) translate(26px,-18px);
+  background:radial-gradient(130% 100% at 20% 0%,rgba(31,209,135,.22),transparent 62%),
+             linear-gradient(155deg,#16243c,#0d1526 70%)}
+.heroart:hover .bk.b1{transform:rotate(-13deg) translate(-44px,26px) scale(.9)}
+.heroart:hover .bk.b2{transform:rotate(-6deg) translate(-20px,11px) scale(.95)}
+.heroart:hover .bk.b3{transform:rotate(4deg) translate(14px,-7px)}
+.heroart:hover .bk.b4{transform:rotate(12deg) translate(40px,-26px)}
+.heroart .seal{position:absolute;right:-6px;bottom:4px;z-index:3;
+  background:linear-gradient(180deg,#27e095,var(--acc-d));color:#04170e;
+  font-weight:900;font-size:13px;letter-spacing:-.01em;border-radius:12px;
+  padding:11px 15px;line-height:1.15;text-align:center;
+  box-shadow:0 14px 34px rgba(31,209,135,.45)}
+.heroart .seal small{display:block;font-weight:700;font-size:10.5px;opacity:.8}
+@media(max-width:899px){.heroart{min-height:260px;margin-top:6px}.stack{height:270px;width:min(100%,290px)}
+  .bk{padding:18px 16px}.bk b{font-size:17px}}
+
+/* ---------------- trust strip ---------------- */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  margin:34px auto 0;max-width:900px}
+.trust div{background:rgba(255,255,255,.028);border:1px solid var(--line);
+  border-radius:12px;padding:13px 10px;text-align:center}
+.trust b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--fg)}
+.trust small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px;line-height:1.3}
+@media(max-width:700px){.trust{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------------- value anchor ---------------- */
+.anchor2{max-width:620px;margin:26px auto 0;padding:20px 22px;border-radius:var(--r);
+  background:linear-gradient(170deg,rgba(31,209,135,.1),rgba(31,209,135,.02));
+  border:1px solid rgba(31,209,135,.3);text-align:left}
+.anchor2 p{margin:0;font-size:16px;line-height:1.62;color:#d8e2f0}
+.anchor2 p+p{margin-top:9px}
+
+/* ---------------- guarantee ---------------- */
+.gtee{display:flex;gap:18px;align-items:flex-start;max-width:620px;
+  margin:24px auto 0;padding:22px 24px;border-radius:var(--r);
+  background:linear-gradient(170deg,var(--card2),var(--card) 65%);
+  border:1px solid rgba(31,209,135,.3);text-align:left;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 46px rgba(0,0,0,.38)}
+.gtee .shield{flex:none;width:54px;height:54px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(31,209,135,.2),rgba(31,209,135,.05));
+  border:1px solid rgba(31,209,135,.45);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(31,209,135,.22)}
+.gtee .shield svg{width:26px;height:26px;stroke:var(--acc);fill:none;stroke-width:2.1}
+.gtee h3{margin:0 0 6px;font-size:17.5px;letter-spacing:-.02em}
+.gtee p{margin:0;font-size:14.8px;line-height:1.6;color:var(--mut)}
+@media(max-width:520px){.gtee{flex-direction:column;gap:13px;padding:20px}}
+
+/* ---------------- mid-page close ---------------- */
+.midclose{max-width:620px;margin:26px auto 0;text-align:center}
+.midclose .cta{max-width:460px;margin:0 auto 10px}
+.midclose small{display:block;color:var(--dim);font-size:13px}
+
+/* numbers that count in */
+.mrow b{transition:none}
+</style>
+
+<style id="evzo-cro2">
+/* ---- hero: left-aligned column, readable deck ---- */
+@media(min-width:900px){
+  .herogrid .herocopy>*{text-align:left!important;margin-left:0;margin-right:0;max-width:none}
+  .herogrid .herocopy .lede{max-width:46ch}
+  .herogrid .heroCta{width:auto;min-width:300px;display:inline-flex}
+}
+.hero h1 em{display:block}
+.hero h1{letter-spacing:-.035em}
+
+/* the deck: four guides, each title legible */
+.heroart{min-height:360px;perspective:none}
+.stack{width:min(100%,340px);height:362px}
+.bk{position:absolute;left:0;right:0;top:auto;height:172px;padding:18px 20px;
+  justify-content:flex-start;gap:7px;transform-origin:50% 0}
+.bk b{max-width:14ch;font-size:18px}
+.bk .bwm{position:absolute;left:20px;bottom:15px}
+.bk.b1{top:0;transform:rotate(-2.6deg) scale(.93)}
+.bk.b2{top:56px;transform:rotate(-.8deg) scale(.953)}
+.bk.b3{top:112px;transform:rotate(.9deg) scale(.977)}
+.bk.b4{top:168px;transform:rotate(2.6deg)}
+.heroart:hover .bk.b1{transform:rotate(-3.4deg) scale(.93) translateY(-10px)}
+.heroart:hover .bk.b2{transform:rotate(-1deg) scale(.953) translateY(-3px)}
+.heroart:hover .bk.b3{transform:rotate(1.2deg) scale(.977) translateY(4px)}
+.heroart:hover .bk.b4{transform:rotate(3.4deg) translateY(11px)}
+.heroart .seal{right:4px;bottom:-14px;padding:12px 16px;font-size:15px;border-radius:14px}
+@media(max-width:899px){
+  .heroart{min-height:330px}.stack{height:336px;width:min(100%,320px)}
+  .bk{height:158px}.bk.b1{top:0}.bk.b2{top:52px}.bk.b3{top:104px}.bk.b4{top:156px}
+}
+
+/* ---- trust strip reads as one bar ---- */
+.trust{gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:linear-gradient(170deg,rgba(255,255,255,.04),rgba(255,255,255,.012))}
+.trust div{background:none;border:0;border-right:1px solid var(--line);
+  border-radius:0;padding:16px 12px}
+.trust div:last-child{border-right:0}
+.trust b{font-size:17px;color:var(--acc)}
+.trust small{font-size:12px;color:var(--mut)}
+@media(max-width:700px){
+  .trust div:nth-child(2n){border-right:0}
+  .trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+
+/* ---- headings: a touch more presence ---- */
+h2{letter-spacing:-.034em}
+.eyebrow{font-weight:800}
+
+/* ---- vignette so the page has edges ---- */
+body{background:
+  radial-gradient(120% 70% at 50% 0%,#0b1322 0%,var(--bg) 60%),
+  var(--bg)}
+footer{position:relative;z-index:1}
+</style>
+
+<style id="evzo-cro3">
+/* ---- tighten the fold: the button must be visible without scrolling ---- */
+.hero{padding-top:clamp(24px,4.5vh,52px);padding-bottom:clamp(30px,5vh,46px)}
+.topbar{padding-top:10px;padding-bottom:10px}
+.hero .pill{margin-bottom:16px}
+.hero .lede{margin-top:14px}
+.heroCta{margin-top:22px;margin-bottom:9px}
+.trust{margin-top:26px}
+
+@media(min-width:900px){
+  .herogrid{grid-template-columns:1.16fr .84fr;gap:40px}
+  .hero h1{font-size:clamp(27px,2.75vw,34px);line-height:1.17}
+  .hero h1 em{text-wrap:balance}
+  .herogrid .herocopy .lede{font-size:16.5px;line-height:1.55;max-width:44ch}
+}
+
+/* ---- the deck: full title on every cover, nothing clipped ---- */
+.heroart{min-height:0;align-items:flex-start;overflow:visible}
+.stack{height:312px;width:min(100%,336px)}
+.bk{height:154px;padding:15px 19px 14px;gap:5px}
+.bk b{font-size:17px;line-height:1.2;max-width:15ch}
+.bk .bno{font-size:10px;letter-spacing:.18em}
+.bk .bwm{left:19px;bottom:12px;font-size:10px}
+.bk.b1{top:0}      .bk.b2{top:53px}
+.bk.b3{top:106px}  .bk.b4{top:159px}
+.heroart:hover .bk.b1{transform:rotate(-3.4deg) scale(.93) translateY(-9px)}
+.heroart:hover .bk.b4{transform:rotate(3.4deg) translateY(9px)}
+.heroart .seal{right:-8px;bottom:12px;padding:11px 15px;font-size:15px}
+
+@media(max-width:899px){
+  .heroart{justify-content:center;margin-top:4px}
+  .stack{height:296px;width:min(100%,316px)}
+  .bk{height:146px}
+  .bk.b1{top:0}.bk.b2{top:50px}.bk.b3{top:100px}.bk.b4{top:150px}
+  .heroart .seal{right:-4px;bottom:8px}
+}
+@media(max-width:620px){
+  .hero h1{font-size:clamp(26px,6.6vw,32px)}
+  .trust{margin-top:22px}
+}
+</style>
+
+<style id="evzo-cro4">
+.nw{white-space:nowrap}
+.bk{height:160px;padding-top:13px}
+.bk.b1{top:0}.bk.b2{top:56px}.bk.b3{top:112px}.bk.b4{top:168px}
+.stack{height:328px}
+@media(max-width:899px){
+  .bk{height:152px}
+  .bk.b1{top:0}.bk.b2{top:53px}.bk.b3{top:106px}.bk.b4{top:159px}
+  .stack{height:311px}
+}
+</style>
+
+<style id="evzo-cro5">
+.anchor2,.anchor2 p,.gtee,.gtee h3,.gtee p{text-align:left!important}
+.gtee>div{flex:1}
+.packnote,.packnote strong{text-align:center}
+</style>
+
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -677,15 +877,36 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 
 <!-- HERO -->
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap herogrid">
+    <div class="herocopy">
     <div class="pill"><i></i> <span data-t="pill">Σε PDF · Στο email σου αμέσως</span></div>
     <h1 data-t="h1">Φέρνεις πελάτες σε επιχειρήσεις της Κύπρου.
-    <em>Σε πληρώνουν €400–800 τον μήνα. Η κάθε μία.</em></h1>
+    <em>Σε πληρώνουν <span class="nw">€400–800</span> τον μήνα. Η κάθε μία.</em></h1>
     <p class="lede" data-t="lede"><strong>Δεν ψάχνεις δουλειά. Φτιάχνεις τη δική σου.</strong>
     Η δουλειά που κάνω 10 χρόνια, γραμμένη βήμα βήμα, σε τέσσερα PDF.
     <strong>€47, μία πληρωμή.</strong> Φτάνουν στο email σου σε δύο λεπτά.</p>
     <a class="cta heroCta" href="#offer" data-t="cta1">Πάρ' το τώρα · €47</a>
-    <p class="sums" data-t="sums">Μία πληρωμή, χωρίς συνδρομή. Δικό σου για πάντα.</p>
+    <p class="sums" data-t="sums">Μία πληρωμή, χωρίς συνδρομή. Εγγύηση 30 ημερών.</p>
+    </div>
+
+    <div class="heroart" aria-hidden="true">
+      <div class="stack">
+        <div class="bk b1"><span class="bno">PDF 1</span><b data-t="bk1">Έρευνα και στήσιμο</b><span class="bwm">EVZO</span></div>
+        <div class="bk b2"><span class="bno">PDF 2</span><b data-t="bk2">Διαφημίσεις με AI</b><span class="bwm">EVZO</span></div>
+        <div class="bk b3"><span class="bno">PDF 3</span><b data-t="bk3">Οι πελάτες</b><span class="bwm">EVZO</span></div>
+        <div class="bk b4"><span class="bno">PDF 4</span><b data-t="bk4">Η χρέωση</b><span class="bwm">EVZO</span></div>
+      </div>
+      <div class="seal">€47<small data-t="seal">μία πληρωμή</small></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="trust">
+      <div><b>10+</b><small data-t="t1">χρόνια στο marketing</small></div>
+      <div><b>4 PDF</b><small data-t="t2">όλα με τη σειρά</small></div>
+      <div><b data-t="t3b">2 λεπτά</b><small data-t="t3">και τα έχεις στο email</small></div>
+      <div><b data-t="t4b">30 μέρες</b><small data-t="t4">εγγύηση επιστροφής</small></div>
+    </div>
   </div>
 </section>
 
@@ -776,7 +997,10 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <div class="legal"><p data-t="disc">Τα ποσά είναι εύρη τιμών της αγοράς, όχι υπόσχεση
     εισοδήματος. Ο οδηγός διδάσκει τη μέθοδο· το αν και πόσους πελάτες θα βρεις
     εξαρτάται από εσένα και την προσπάθεια που θα βάλεις. Κανένα κέρδος δεν είναι
-    εγγυημένο.</p></div>
+    $1    <div class="midclose">
+      <a class="cta" href="#offer" data-t="cta4">Δες τι περιέχει · €47</a>
+      <small data-t="cta4s">Μία πληρωμή · Εγγύηση 30 ημερών</small>
+    </div>
   </div>
 </section>
 
@@ -856,6 +1080,23 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 
     </div>
 
+    <div class="anchor2">
+      <p data-t="anc1"><strong>Μία ώρα μαζί μου κοστίζει €95.</strong>
+      Ο οδηγός, που τα λέει όλα και τον έχεις για πάντα, κοστίζει €47.</p>
+      <p data-t="anc2">Όσο μια πίτσα για δύο. Και ένας πελάτης στα €400 τον μήνα
+      σου τα γυρίζει πίσω <strong>οκτώ φορές, τον πρώτο μήνα</strong>.</p>
+    </div>
+
+    <div class="gtee">
+      <div class="shield"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M9 12.2l2.2 2.2L15.4 10"/></svg></div>
+      <div>
+        <h3 data-t="gh">Εγγύηση 30 ημερών</h3>
+        <p data-t="gp">Διάβασέ τα όλα. Αν μέσα σε 30 μέρες θεωρείς ότι δεν άξιζαν,
+        μου στέλνεις ένα email και σου επιστρέφω τα €47. Χωρίς ερωτήσεις,
+        και κρατάς τα PDF.</p>
+      </div>
+    </div>
+
     <p class="packnote" data-t="packnote">Τα PDF είναι <strong>μία πληρωμή</strong>, χωρίς
     συνδρομή. Η κλήση είναι ξεχωριστή και την κλείνεις μόνο αν τη θες.
     <span class="paynote" style="display:block;margin-top:10px">Πληρωμή με κάρτα μέσω Stripe ·
@@ -867,8 +1108,9 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 
     <div class="legal">
       <p data-t="terms">Ψηφιακό προϊόν. Με την πληρωμή ζητείται η ρητή συγκατάθεσή σου ώστε
-      να ξεκινήσει αμέσως η παράδοση του υλικού· με αυτήν, το δικαίωμα υπαναχώρησης 14
-      ημερών παύει να ισχύει ως προς το υλικό αυτό, σύμφωνα με την κυπριακή νομοθεσία.
+      να ξεκινήσει αμέσως η παράδοση του υλικού. Πέρα από ό,τι ορίζει ο νόμος,
+      σου δίνω <strong>δική μου εγγύηση 30 ημερών</strong>: ζητάς επιστροφή με ένα
+      email και την παίρνεις. Η κλήση των €95 είναι ξεχωριστή υπηρεσία.
       <a href="/legal/" style="color:var(--acc)">Αναλυτικά οι όροι</a>.</p>
     </div>
   </div>
@@ -948,7 +1190,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 </footer>
 
 <div class="bar" id="bar">
-  <div class="bp"><b>€47</b><small data-t="barsm">μία πληρωμή</small></div>
+  <div class="bp"><b>€47</b><small data-t="barsm">μία πληρωμή · εγγύηση 30 ημ.</small></div>
   <a class="cta" href="#offer" data-t="barcta">Πάρ' το</a>
 </div>
 
@@ -979,10 +1221,10 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 /* ---------------- copy ---------------- */
 var EN = {
 pill:"In PDF &middot; In your inbox right away",
-h1:"You bring customers to businesses in Cyprus. <em>They pay you &euro;400&ndash;800 a month. Each one.<\/em>",
+h1:"You bring customers to businesses in Cyprus. <em>They pay you <span class=\"nw\">&euro;400&ndash;800<\/span> a month. Each one.<\/em>",
 lede:"<strong>You are not looking for a job. You are building your own.<\/strong> The work I have done for 10 years, written out step by step, in four PDFs. <strong>&euro;47, one payment.<\/strong> They land in your inbox in two minutes.",
 cta1:"Get it now &middot; &euro;47",
-sums:"One payment, no subscription. Yours to keep.",
+sums:"One payment, no subscription. 30 day guarantee.",
 
 eq:"Why it has not worked so far",
 h2q:"You have looked before. And ended up back in the same office.",
@@ -1050,7 +1292,7 @@ p2d:"Book as many as you like, or none",
 p2c2:"Book a call &middot; &euro;95",
 packnote:"The PDFs are <strong>one payment<\/strong>, no subscription. The call is separate and you book it only if you want it. <span class=\"paynote\" style=\"display:block;margin-top:10px\">Card payment via Stripe &middot; The PDFs arrive immediately<\/span>",
 first:"<strong style=\"color:var(--fg)\">It is new.<\/strong> I have no buyer testimonials yet, and I will not serve you fake ones. That is why it costs &euro;47 and not &euro;497: you judge it yourself, risking the price of a full shopping basket.",
-terms:"A digital product. At payment you are asked for your express consent for delivery to begin immediately; with it, the 14 day right of withdrawal ceases to apply to that material, under Cypriot law. <a href=\"/legal/\" style=\"color:var(--acc)\">Full terms<\/a>.",
+terms:"A digital product. At payment you are asked for your express consent for delivery to begin immediately. Over and above what the law requires, I give you <strong>my own 30 day guarantee<\/strong>: you ask for a refund with one email and you get it. The &euro;95 call is a separate service. <a href=\"/legal/\" style=\"color:var(--acc)\">Full terms<\/a>.",
 
 e8:"Before you ask", h2h:"The questions I always get",
 q1:"How much is it?",
@@ -1077,7 +1319,17 @@ lg2:"No spam. Unsubscribe whenever you want.",
 
 f1:"Educational material. Not an income promise, nor professional or tax advice.",
 f2:"Terms, privacy and refunds",
-barsm:"one payment", barcta:"Get it",
+barsm:"one payment &middot; 30 day guarantee", barcta:"Get it",
+bk1:"Research and setup", bk2:"Ads with AI", bk3:"The clients", bk4:"Getting paid",
+seal:"one payment",
+t1:"years in marketing", t2:"all of it in order",
+t3b:"2 minutes", t3:"and it is in your inbox",
+t4b:"30 days", t4:"money-back guarantee",
+anc1:"<strong>One hour with me costs &euro;95.<\/strong> The guide, which says all of it and is yours forever, costs &euro;47.",
+anc2:"The price of a pizza for two. And one client at &euro;400 a month gives it back to you <strong>eight times over, in the first month<\/strong>.",
+gh:"30 day guarantee",
+gp:"Read all of it. If within 30 days you think it was not worth it, you send me an email and I refund the &euro;47. No questions, and you keep the PDFs.",
+cta4:"See what is inside &middot; &euro;47", cta4s:"One payment &middot; 30 day guarantee",
 cht:"Questions", chs:"Answers instantly",
 chf:"Automatic answers to common questions. For anything else, write to <a href=\"mailto:evzomethod@outlook.com\">evzomethod@outlook.com<\/a>."
 };
@@ -1344,6 +1596,34 @@ D.getElementById("chatx").addEventListener("click", function(){
   if (gf) gf.addEventListener('submit', function(){ fbq('track','Lead'); });
 })();
 </script>
+<script id="evzo-count">
+/* money rows count up the first time they are seen */
+(function(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  var rows = document.querySelectorAll(".math .mrow b");
+  if (!rows.length) return;
+  function run(el){
+    var txt = el.textContent, m = txt.match(/([\d.]+)/);
+    if (!m) return;
+    var target = parseInt(m[1].replace(/\./g, ""), 10);
+    if (!target) return;
+    var t0 = null, dur = 900;
+    function step(t){
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      var v = Math.round(target * e).toLocaleString("el-GR");
+      el.textContent = txt.replace(m[1], v);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ run(e.target); io.unobserve(e.target); } });
+  }, { threshold: .6 });
+  rows.forEach(function(r){ io.observe(r); });
+})();
+<\/script>
 <script id="evzo-reveal">
 /* scroll reveal: each section's children rise in, in order */
 (function(){
