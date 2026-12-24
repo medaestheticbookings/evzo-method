@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="el-cy" href="https://evzomethod.com/">
 <link rel="alternate" hreflang="en-cy" href="https://evzomethod.com/">
 <link rel="alternate" hreflang="x-default" href="https://evzomethod.com/">
+<link rel="icon" href="/img/evzo-mark.svg" type="image/svg+xml">
 <link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/icon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
@@ -92,7 +93,8 @@ header.site{position:sticky;top:0;z-index:60;background:rgba(247,245,239,.9);
 header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .mark{font-weight:800;letter-spacing:.16em;font-size:15px;text-decoration:none;
   display:inline-flex;align-items:center;gap:9px}
-.mark i{width:9px;height:9px;border-radius:50%;background:var(--green);display:block}
+.mark img{width:30px;height:30px;border-radius:7px;display:block;
+  box-shadow:0 2px 8px -3px rgba(23,32,28,.5)}
 .hspace{flex:1}
 .navlink{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink2);
   border-bottom:1px solid var(--line2);padding-bottom:2px;transition:color .18s,border-color .18s}
@@ -102,6 +104,25 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
   font-weight:700;letter-spacing:.06em;color:var(--mut);padding:5px 11px;cursor:pointer;
   transition:background .18s,color .18s}
 .lang button[aria-pressed="true"]{background:var(--green);color:var(--paper)}
+
+/* ---------- client logos ---------- */
+.clients{background:var(--paper2);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:26px 0 28px}
+.clients h2{font-size:11.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--dim);margin:0 0 20px;text-align:center}
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:26px 40px;margin:0;padding:0;list-style:none}
+.logos li{display:flex;align-items:center}
+.logos img{display:block;width:auto;opacity:.62;filter:saturate(0);
+  transition:opacity .22s ease}
+.logos li:hover img{opacity:.92}
+.logos .lw img{height:21px}
+.logos .lt img{height:40px}
+@media(max-width:640px){
+  .logos{gap:20px 26px}
+  .logos .lw img{height:17px}
+  .logos .lt img{height:32px}
+}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
@@ -217,9 +238,10 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 /* ---------- support ---------- */
 .sgrid{display:grid;gap:30px;align-items:start}
 @media(min-width:900px){.sgrid{grid-template-columns:.82fr 1.18fr;gap:48px}}
-.sphoto img{width:100%;max-width:300px;aspect-ratio:1/1;object-fit:cover;object-position:50% 15%;border-radius:var(--r);border:1px solid var(--line2);
-  box-shadow:0 20px 44px -28px rgba(23,32,28,.45)}
-.sphoto p{margin:14px 0 0;font-size:14px;color:var(--mut);line-height:1.55;max-width:300px}
+.sphoto{background:var(--paper2);border:1px solid var(--line);border-left:3px solid var(--green);
+  border-radius:var(--r);padding:24px 24px 26px;max-width:360px}
+.sphoto b{display:block;font-size:15px;letter-spacing:.01em;color:var(--ink);margin-bottom:10px}
+.sphoto p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.62}
 .deliver{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .deliver li{position:relative;padding:0 0 0 32px;font-size:15.5px;line-height:1.55}
 .deliver li::before{content:"";position:absolute;left:0;top:4px;width:19px;height:19px;
@@ -294,7 +316,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 /* ---------- footer ---------- */
 footer{background:var(--paper3);border-top:1px solid var(--line);
   padding:38px 0 calc(38px + env(safe-area-inset-bottom));font-size:14px;color:var(--mut)}
-footer b{display:block;color:var(--ink);font-weight:800;letter-spacing:.16em;
+footer b{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;letter-spacing:.16em;
   font-size:14px;margin:0 0 10px}
 footer p{margin:0 0 9px;max-width:66ch}
 footer a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
@@ -390,7 +412,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 
 <header class="site">
   <div class="wrap">
-    <a class="mark" href="#top"><i></i>EVZO</a>
+    <a class="mark" href="#top"><img src="/img/evzo-mark.svg" width="30" height="30" alt="EVZO">EVZO</a>
     <div class="hspace"></div>
     <a class="navlink" href="#program" data-t="nav1">Δες το πρόγραμμα</a>
     <div class="lang" role="group" aria-label="Γλώσσα / Language">
@@ -429,15 +451,32 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
   </div>
 </section>
 
+<!-- 1b. CLIENTS -->
+<section class="clients">
+  <div class="wrap">
+    <h2 data-t="clih">Επιχειρήσεις που έχω τρέξει διαφημίσεις</h2>
+    <ul class="logos">
+      <li class="lw"><img src="/img/clients/dermlux.png" alt="DermLux" loading="lazy" decoding="async" width="597" height="120"></li>
+      <li class="lt"><img src="/img/clients/beanhaus.png" alt="Beanhaus Coffee Roasters" loading="lazy" decoding="async" width="152" height="180"></li>
+      <li class="lt"><img src="/img/clients/coffeesir.png" alt="Coffee Sir" loading="lazy" decoding="async" width="180" height="180"></li>
+      <li class="lt"><img src="/img/clients/aquory.png" alt="Aquory Lifestyle" loading="lazy" decoding="async" width="155" height="180"></li>
+      <li class="lw"><img src="/img/clients/cyprushomegrass.png" alt="Cyprus Home Grass" loading="lazy" decoding="async" width="697" height="120"></li>
+    </ul>
+  </div>
+</section>
+
 <!-- 2. HOW THE BUSINESS WORKS -->
 <section class="alt" id="how">
   <div class="wrap">
     <span class="eyebrow" data-t="e2">Η υπηρεσία</span>
     <h2 data-t="h2a">Πώς πληρώνεσαι για να φέρνεις leads</h2>
-    <p class="lede read" data-t="howp">Ένα κέντρο αισθητικής θέλει περισσότερα αιτήματα για
-    laser. Στήνεις μια διαφήμιση. Όσοι ενδιαφέρονται αφήνουν τα στοιχεία τους. Στέλνεις τα
-    αιτήματα στο κέντρο, εκείνο επικοινωνεί μαζί τους για ραντεβού και εσύ πληρώνεσαι με
-    βάση όσα συμφωνήσατε.</p>
+    <p class="lede read" data-t="howp">Μια επιχείρηση που τοποθετεί κλιματιστικά θέλει
+    περισσότερα αιτήματα για προσφορά. Στήνεις μια διαφήμιση. Όσοι ενδιαφέρονται αφήνουν τα
+    στοιχεία τους. Στέλνεις τα αιτήματα στην επιχείρηση, εκείνη τηλεφωνεί και κλείνει τη
+    δουλειά, και εσύ πληρώνεσαι με βάση όσα συμφωνήσατε.</p>
+    <p class="lede read" data-t="howany">Το ίδιο ακριβώς δουλεύει για γυμναστήρια, συνεργεία,
+    φωτοβολταϊκά, σχολές οδηγών, δικηγόρους, καφεκοπτεία, κουζίνες, ταξιδιωτικά γραφεία —
+    <strong>για κάθε επιχείρηση που χρειάζεται πελάτες</strong>. Δεν δένεσαι με έναν κλάδο.</p>
     <p class="read sm mut" data-t="howp2"><strong>Lead είναι κάποιος που αφήνει τα στοιχεία
     του επειδή τον ενδιαφέρει μια υπηρεσία.</strong> Εσύ τον φέρνεις. Η επιχείρηση είναι
     αυτή που τον καλεί και κλείνει το ραντεβού.</p>
@@ -455,21 +494,21 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
           <span class="jcap" data-t="j1">1 · Η διαφήμιση</span>
           <div class="fbad">
             <div class="fbtop">
-              <span class="fbav">Α</span>
-              <span><b>Κέντρο Αισθητικής Αθηνά</b><span data-t="jspon">Χορηγούμενο</span></span>
+              <span class="fbav">Κ</span>
+              <span><b data-t="jbiz">Κλιματισμός Λεμεσού</b><span data-t="jspon">Χορηγούμενο</span></span>
             </div>
-            <p class="fbtxt" data-t="jadtxt">Laser αποτρίχωση στη Λεμεσό. Κλείσε δωρεάν
-            αξιολόγηση και μάθε πόσες συνεδρίες χρειάζεσαι.</p>
-            <div class="fbimg"><b data-t="jadimg">Δωρεάν αξιολόγηση laser</b></div>
-            <div class="fbbar"><span data-t="jaddom">athina-aesthetics.cy</span><i data-t="jadcta">Κλείσε ραντεβού</i></div>
+            <p class="fbtxt" data-t="jadtxt">Τοποθέτηση κλιματιστικού στη Λεμεσό. Άφησε τα
+            στοιχεία σου και σου στέλνουμε δωρεάν προσφορά την ίδια μέρα.</p>
+            <div class="fbimg"><b data-t="jadimg">Δωρεάν προσφορά</b></div>
+            <div class="fbbar"><span data-t="jaddom">klimatismos-lemesou.cy</span><i data-t="jadcta">Ζήτα προσφορά</i></div>
           </div>
         </div>
 
         <div class="jcol">
           <span class="jcap" data-t="j2">2 · Τα αιτήματα</span>
           <div class="leadlist">
-            <div><em>ΜΚ</em><span><b>Μαρία Κ.</b><span data-t="jl1">99 00 00 01 · Laser πόδια, απόγευμα</span></span></div>
-            <div><em>ΓΠ</em><span><b>Γιώργος Π.</b><span data-t="jl2">99 00 00 02 · Laser πλάτη, Σάββατο</span></span></div>
+            <div><em>ΜΚ</em><span><b>Μαρία Κ.</b><span data-t="jl1">99 00 00 01 · Διαμέρισμα, 2 δωμάτια</span></span></div>
+            <div><em>ΓΠ</em><span><b>Γιώργος Π.</b><span data-t="jl2">99 00 00 02 · Κατάστημα, 3 μονάδες</span></span></div>
             <div><em>ΕΔ</em><span><b>Ελένη Δ.</b><span data-t="jl3">99 00 00 03 · Ρωτά για τιμές</span></span></div>
           </div>
         </div>
@@ -477,8 +516,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
         <div class="jcol">
           <span class="jcap" data-t="j3">3 · Η παράδοση</span>
           <div class="handoff">
-            <p data-t="jh1">Τα στέλνεις στο κέντρο την ίδια μέρα.</p>
-            <p data-t="jh2">Το κέντρο τηλεφωνεί, κλείνει τα ραντεβού και κάνει τη θεραπεία.</p>
+            <p data-t="jh1">Τα στέλνεις στην επιχείρηση την ίδια μέρα.</p>
+            <p data-t="jh2">Η επιχείρηση τηλεφωνεί, δίνει προσφορά και κλείνει τη δουλειά.</p>
             <p class="pay" data-t="jh3">Εσύ πληρώνεσαι για την υπηρεσία, με βάση όσα συμφωνήσατε.</p>
           </div>
         </div>
@@ -548,11 +587,10 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <h2 data-t="h2c">Δεν σε αφήνω μόνο σου με ένα βίντεο</h2>
     <div class="sgrid">
       <div class="sphoto">
-        <img src="/img/instructor.jpg" width="512" height="512" alt="Μάρκο Χριστοδούλου"
-             loading="lazy" decoding="async">
-        <p data-t="mecap"><strong>Μάρκο Χριστοδούλου</strong> — πάνω από 10 χρόνια στο
-        marketing. Τρέχω διαφημίσεις για πραγματικές επιχειρήσεις, κάθε μέρα, με δικά τους
-        λεφτά. Σου μαθαίνω αυτό ακριβώς που κάνω.</p>
+        <b>Μάρκο Χριστοδούλου</b>
+        <p data-t="mecap">Πάνω από 10 χρόνια στο marketing. Τρέχω διαφημίσεις για
+        πραγματικές επιχειρήσεις, κάθε μέρα, με δικά τους λεφτά. Σου μαθαίνω αυτό
+        ακριβώς που κάνω.</p>
       </div>
       <div>
         <h3 data-t="callh">Τι γίνεται στις τέσσερις κλήσεις</h3>
@@ -687,7 +725,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 
 <footer>
   <div class="wrap">
-    <b>EVZO</b>
+    <b><img src="/img/evzo-mark.svg" width="28" height="28" alt="" style="border-radius:6px;display:block">EVZO</b>
     <p data-t="foot1">Εκπαιδευτικό πρόγραμμα. Δεν αποτελεί υπόσχεση εισοδήματος ούτε
     επαγγελματική ή φορολογική συμβουλή. Το αν και πόσους πελάτες θα βρεις εξαρτάται από
     εσένα και τη δουλειά που θα βάλεις.</p>
@@ -728,9 +766,11 @@ cta1:"Hold your place for &euro;50",
 sums:"&euro;497 in total. The &euro;50 comes off the price and is refunded if you change your mind before your group starts.",
 ptitle:"Media Buyer &middot; Cyprus",
 
+clih:"Businesses I have run ads for",
 e2:"The service",
 h2a:"How you get paid to bring leads",
-howp:"An aesthetics clinic wants more laser enquiries. You set up an ad. The people interested leave their details. You send the enquiries to the clinic, the clinic calls them to book an appointment, and you are paid on what the two of you agreed.",
+howp:"A business that installs air conditioning wants more quote requests. You set up an ad. The people interested leave their details. You send the enquiries to the business, it calls them and closes the job, and you are paid on what the two of you agreed.",
+howany:"The same thing works for gyms, garages, solar installers, driving schools, lawyers, coffee roasters, kitchen fitters, travel agents &mdash; <strong>for any business that needs customers<\/strong>. You are not tied to one industry.",
 howp2:"<strong>A lead is someone who leaves their details because a service interests them.<\/strong> You bring them in. The business is the one that calls and books the appointment.",
 s1b:"You set up the ad", s1s:"On Facebook and Instagram, with a form that collects details.",
 s2b:"You collect enquiries", s2s:"Name, phone, and exactly what each person is asking for.",
@@ -738,13 +778,14 @@ s3b:"You send them to the business", s3s:"Daily, so they can call while the enqu
 s4b:"You charge for the service", s4s:"You agree the charge with the business and get paid every month.",
 j1:"1 &middot; The ad", j2:"2 &middot; The enquiries", j3:"3 &middot; The handover",
 jspon:"Sponsored",
-jadtxt:"Laser hair removal in Limassol. Book a free assessment and find out how many sessions you need.",
-jadimg:"Free laser assessment", jaddom:"athina-aesthetics.cy", jadcta:"Book now",
-jl1:"99 00 00 01 &middot; Laser legs, afternoons",
-jl2:"99 00 00 02 &middot; Laser back, Saturday",
+jbiz:"Limassol Air Conditioning",
+jadtxt:"Air conditioning fitted in Limassol. Leave your details and we send you a free quote the same day.",
+jadimg:"Free quote", jaddom:"klimatismos-lemesou.cy", jadcta:"Get a quote",
+jl1:"99 00 00 01 &middot; Flat, 2 rooms",
+jl2:"99 00 00 02 &middot; Shop, 3 units",
 jl3:"99 00 00 03 &middot; Asking about prices",
-jh1:"You send them to the clinic the same day.",
-jh2:"The clinic calls, books the appointments and does the treatment.",
+jh1:"You send them to the business the same day.",
+jh2:"The business calls, quotes and closes the job.",
 jh3:"You are paid for the service, on what the two of you agreed.",
 jnote:"<strong>Example.<\/strong> The business, the names and the phone numbers are fictional and only show how the flow works.",
 
@@ -765,7 +806,7 @@ aiscope:"<strong>AI goes where it actually helps:<\/strong> ad copy, creatives, 
 
 e4:"The support",
 h2c:"I do not leave you alone with a video",
-mecap:"<strong>Marco Christodoulou<\/strong> &mdash; over 10 years in marketing. I run ads for real businesses, every day, with their money. I teach you exactly what I do.",
+mecap:"Over 10 years in marketing. I run ads for real businesses, every day, with their money. I teach you exactly what I do.",
 callh:"What happens on the four calls",
 callp:"Four 30 minute calls, one at the end of each module: <strong>Day 2, 4, 6 and 7<\/strong>. You share your screen, I look at the account, the ad or the message you prepared, and I tell you specifically what to change before you move on.",
 g1:"<b>4 calls of 30 minutes, one to one<\/b>, at a time that suits us both.",
