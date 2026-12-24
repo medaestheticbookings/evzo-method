@@ -64,7 +64,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);
   font-size:17.5px;line-height:1.68;font-weight:450;-webkit-font-smoothing:antialiased;
   overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;display:block;height:auto}
 a{color:inherit}
 :focus-visible{outline:2.5px solid var(--green);outline-offset:3px;border-radius:4px}
 
@@ -134,7 +134,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .heroact .btn{width:100%;max-width:360px}
 .undercta{font-size:14px;line-height:1.55;color:var(--mut);margin:0;max-width:44ch}
 .portrait{position:relative;justify-self:center;width:100%;max-width:400px}
-.portrait img{width:100%;border-radius:var(--r);border:1px solid var(--line2);
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:var(--r);border:1px solid var(--line2);
   box-shadow:0 26px 56px -30px rgba(23,32,28,.5)}
 .portrait figcaption{position:absolute;left:14px;bottom:14px;right:14px;
   background:rgba(247,245,239,.94);backdrop-filter:blur(6px);
@@ -217,7 +217,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 /* ---------- support ---------- */
 .sgrid{display:grid;gap:30px;align-items:start}
 @media(min-width:900px){.sgrid{grid-template-columns:.82fr 1.18fr;gap:48px}}
-.sphoto img{width:100%;max-width:300px;border-radius:var(--r);border:1px solid var(--line2);
+.sphoto img{width:100%;max-width:300px;aspect-ratio:1/1;object-fit:cover;object-position:50% 15%;border-radius:var(--r);border:1px solid var(--line2);
   box-shadow:0 20px 44px -28px rgba(23,32,28,.45)}
 .sphoto p{margin:14px 0 0;font-size:14px;color:var(--mut);line-height:1.55;max-width:300px}
 .deliver{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
