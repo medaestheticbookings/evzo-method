@@ -107,7 +107,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
   transition:background .18s,color .18s}
 .lang button[aria-pressed="true"]{background:var(--green);color:var(--paper)}
 @media(max-width:620px){
-  .navlink{display:none}
+  .navlink,.hcta{display:none}
   header.site .wrap{height:58px;gap:12px}
   .mark{font-size:14px;gap:8px}
 }
@@ -157,6 +157,44 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .hero{padding-top:clamp(40px,5.5vw,70px);padding-bottom:clamp(44px,6vw,80px)}
 .herogrid{display:grid;gap:34px;align-items:center}
 .herogrid h1{margin-bottom:18px}
+
+/* eyebrow pill above the headline */
+.hpill{display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;
+  font-size:13.5px;font-weight:700;letter-spacing:.01em;color:var(--green2);
+  background:rgba(20,84,61,.07);border:1px solid rgba(20,84,61,.2);
+  border-radius:99px;padding:8px 16px}
+.hpill i{width:8px;height:8px;border-radius:50%;background:var(--green-l);flex:none;
+  box-shadow:0 0 0 0 rgba(42,122,91,.55);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(42,122,91,.5)}
+  70%{box-shadow:0 0 0 9px rgba(42,122,91,0)}100%{box-shadow:0 0 0 0 rgba(42,122,91,0)}}
+
+/* hand-drawn underline under the last words of the headline */
+.ul{position:relative;display:inline;background-repeat:no-repeat;
+  background-position:0 100%;background-size:100% .22em;padding-bottom:.08em;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10.2C58 5.4 132 3.4 205 4.6c33 .6 62 2 92 4.2' fill='none' stroke='%2314543D' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* value pill under the main button */
+.sweet{display:inline-flex;align-items:center;gap:9px;margin:2px 0 0;
+  font-size:14px;font-weight:600;color:var(--ink2);
+  background:var(--paper2);border:1px solid var(--line2);border-radius:99px;padding:9px 16px}
+.sweet svg{flex:none;color:var(--green-l)}
+
+/* header call to action */
+.hcta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  background:var(--green);color:#F7F5EF;font-weight:700;font-size:14.5px;
+  letter-spacing:-.005em;padding:0 18px;min-height:42px;border-radius:99px;
+  border:1px solid var(--green);transition:background .18s,transform .18s}
+.hcta:hover{background:var(--green2);transform:translateY(-1px)}
+.hcta svg{transition:transform .2s}
+.hcta:hover svg{transform:translateX(3px)}
+.btn svg{flex:none;transition:transform .2s}
+.btn:hover svg{transform:translateX(4px)}
+@media(max-width:620px){.hcta{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .hpill i{animation:none}
+  .hcta,.hcta svg,.btn svg{transition:none}
+  .hcta:hover{transform:none}
+}
 .herosub{font-size:clamp(17px,1.85vw,19.5px);line-height:1.62;color:var(--ink2);
   max-width:46ch;margin:0 0 22px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
@@ -437,6 +475,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <a class="mark" href="#top"><img src="/img/evzo-mark.svg" width="30" height="30" alt="EVZO">EVZO</a>
     <div class="hspace"></div>
     <a class="navlink" href="#program" data-t="nav1">Δες το πρόγραμμα</a>
+    <a class="hcta" href="#offer"><span data-t="hcta">Κράτα θέση</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
     <div class="lang" role="group" aria-label="Γλώσσα / Language">
       <button type="button" data-lang="el" aria-pressed="true">ΕΛ</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -450,7 +489,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <section class="hero">
   <div class="wrap herogrid">
     <div>
-      <h1 data-t="h1">Μάθε να φέρνεις leads σε επιχειρήσεις και να πληρώνεσαι γι' αυτό.</h1>
+      <p class="hpill"><i></i><span data-t="hp">Πρόγραμμα 7 ημερών · 100% online · Κύπρος</span></p>
+      <h1 data-t="h1">Μάθε να φέρνεις leads σε επιχειρήσεις και να πληρώνεσαι <span class="ul">γι' αυτό.</span></h1>
       <p class="herosub" data-t="hsub">Σε 7 μέρες μαθαίνεις να τρέχεις διαφημίσεις σε
       Facebook και Instagram, να βρίσκεις επιχειρήσεις που χρειάζονται leads και να τους
       προσφέρεις αυτή την υπηρεσία.</p>
@@ -460,9 +500,9 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
         <li data-t="f3">Έως 10 άτομα ανά ομάδα</li>
       </ul>
       <div class="heroact">
-        <a class="btn" href="#offer" data-t="cta1">Κράτα τη θέση σου με €50</a>
-        <p class="undercta" data-t="sums">€497 συνολικά. Τα €50 αφαιρούνται από την τιμή και
-        επιστρέφονται αν αλλάξεις γνώμη πριν ξεκινήσει η ομάδα σου.</p>
+        <a class="btn" href="#offer"><span data-t="cta1">Κράτα τη θέση σου με €50</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <p class="sweet"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg><span data-t="sweet">Η προκαταβολή επιστρέφεται</span></p>
+        <p class="undercta" data-t="sums">€497 συνολικά. Τα €50 αφαιρούνται από την τιμή.</p>
       </div>
     </div>
     <figure class="portrait">
@@ -792,11 +832,14 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 /* ---------------- english copy ---------------- */
 var EN = {
 nav1:"See the programme",
-h1:"Learn to bring businesses leads, and get paid for it.",
+h1:"Learn to bring leads to businesses and get <span class=\"ul\">paid for it.<\/span>",
 hsub:"In 7 days you learn to run Facebook and Instagram ads, to find businesses that need leads, and to offer them that service.",
 f1:"100% online", f2:"4 one-to-one calls with Marco", f3:"Up to 10 people per group",
+hcta:"Reserve a place",
+hp:"7-day programme &middot; 100% online &middot; Cyprus",
+sweet:"The deposit is refundable",
 cta1:"Hold your place for &euro;50",
-sums:"&euro;497 in total. The &euro;50 comes off the price and is refunded if you change your mind before your group starts.",
+sums:"&euro;497 in total. The &euro;50 comes off the price.",
 ptitle:"Media Buyer &middot; Cyprus",
 
 clih:"Businesses I have run ads for",
