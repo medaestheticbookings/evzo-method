@@ -336,12 +336,17 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .journey{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r-xl);
   padding:clamp(20px,2.6vw,30px);box-shadow:var(--e3)}
 .jgrid{display:grid;gap:16px;align-items:start}
-@media(min-width:860px){.jgrid{grid-template-columns:1fr 1fr 1fr;gap:18px}}
+.jright{display:grid;gap:16px}
+@media(min-width:860px){
+  .jgrid{grid-template-columns:300px 1fr;gap:22px;align-items:stretch}
+  .jright{grid-template-columns:1fr 1fr;gap:18px;align-content:start}
+  .jright .res{grid-column:1 / -1}
+}
 .jcol{display:flex;flex-direction:column;gap:10px}
 .jcap{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
   color:var(--green-l)}
 .phone{position:relative;background:#121A17;border-radius:30px;padding:9px 9px 14px;
-  box-shadow:0 2px 0 rgba(255,255,255,.1) inset, var(--e3);max-width:272px;margin:0 auto;width:100%}
+  box-shadow:0 2px 0 rgba(255,255,255,.1) inset, var(--e3);max-width:252px;margin:0 auto;width:100%}
 .pstatus{display:flex;align-items:center;justify-content:space-between;
   padding:4px 14px 6px;font-size:10px;font-weight:800;color:#F2EFE6;letter-spacing:.02em}
 .pico{display:flex;gap:2.5px;align-items:flex-end}
@@ -363,7 +368,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .fbtop b{font-size:13px;display:block;line-height:1.25}
 .fbtop span{font-size:11px;color:var(--dim);display:block}
 .fbtxt{padding:0 13px 11px;font-size:13.5px;line-height:1.5;color:var(--ink2)}
-.fbimg{background:linear-gradient(140deg,#17332A,#0E251D);aspect-ratio:1.5;
+.fbimg{background:linear-gradient(140deg,#17332A,#0E251D);aspect-ratio:1.82;
   display:flex;align-items:center;justify-content:center;padding:18px;text-align:center}
 .fbimg b{color:#F7F5EF;font-size:17px;line-height:1.25;letter-spacing:-.02em;max-width:16ch}
 .fbbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -385,6 +390,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .handoff p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
 .handoff .pay{font-size:14.5px;font-weight:700;color:var(--green);line-height:1.45}
 .res{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+@media(min-width:860px){.jright .res{margin-top:4px;padding-top:0;border-top:0}}
 .reshead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .restag{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
   color:var(--green);background:rgba(20,84,61,.09);border:1px solid rgba(20,84,61,.17);
@@ -946,6 +952,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
           </div></div>
         </div>
 
+        <div class="jright">
         <div class="jcol">
           <span class="jcap" data-t="j2">2 &middot; The enquiries</span>
           <div class="leadlist">
@@ -963,7 +970,6 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
             <p class="pay" data-t="jh3">You are paid for the service, on what the two of you agreed.</p>
           </div>
         </div>
-      </div>
       <div class="res">
         <div class="reshead">
           <span class="jcap" data-t="j4">4 &middot; The account</span>
@@ -987,6 +993,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
             <li><b>€4,21</b><span data-t="t2">cost per enquiry</span></li>
             <li><b>€160</b><span data-t="t3">the business's budget</span></li>
           </ul>
+        </div>
+      </div>
         </div>
       </div>
       <p class="jnote" data-t="jnote"><strong>Example.</strong> The business, the names and the phone numbers are fictional and only show how the flow works.</p>
