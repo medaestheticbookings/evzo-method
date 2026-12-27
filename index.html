@@ -298,6 +298,8 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .facts li::before{content:"";position:absolute;left:12px;top:12px;width:8px;height:4.5px;
   border-left:1.9px solid var(--green-l);border-bottom:1.9px solid var(--green-l);
   transform:rotate(-45deg)}
+.herolead{margin:0 0 12px;font-size:clamp(17px,2vw,20px);font-weight:700;
+  line-height:1.45;color:var(--ink);max-width:30ch}
 .heroact{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .heroact .btn{width:100%;max-width:360px}
 .undercta{font-size:14px;line-height:1.55;color:var(--mut);margin:0;max-width:44ch}
@@ -798,7 +800,7 @@ body.barup .chat{bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(max-width:620px){
   body{font-size:16.5px}
   .wrap{padding:0 20px}
-  h1{font-size:clamp(29px,7.6vw,36px)}
+  h1{font-size:clamp(34px,9.4vw,44px)}
   h2{font-size:clamp(24px,6.4vw,29px)}
   .heroact .btn,.close .btn{max-width:none;width:100%;min-width:0}
   .hero{padding-top:26px;padding-bottom:36px}
@@ -859,10 +861,12 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
   <div class="wrap herogrid">
     <div>
       <p class="hpill"><i></i><span data-t="hp">Πρόγραμμα 7 ημερών · 100% online · Κύπρος</span></p>
-      <h1 data-t="h1">Μάθε να φέρνεις leads σε επιχειρήσεις και να πληρώνεσαι <span class="ul">γι' αυτό.</span></h1>
-      <p class="herosub" data-t="hsub">Σε 7 μέρες μαθαίνεις να τρέχεις διαφημίσεις σε
-      Facebook και Instagram, να βρίσκεις επιχειρήσεις που χρειάζονται leads και να τους
-      προσφέρεις αυτή την υπηρεσία.</p>
+      <h1 data-t="h1">Βαρέθηκες το <span class="ul">9 με 5;</span></h1>
+      <p class="herolead" data-t="hlead">Κάθε μέρα το ίδιο γραφείο, ο ίδιος μισθός,
+      τα ίδια αφεντικά.</p>
+      <p class="herosub" data-t="hsub">Μάθε να φέρνεις leads σε επιχειρήσεις της Κύπρου.
+      Μια επιχείρηση πληρώνει <strong>€400–800 τον μήνα</strong> για αυτή την υπηρεσία.
+      Σε 7 μέρες στήνεις την πρώτη σου καμπάνια.</p>
       <ul class="facts">
         <li data-t="f1">100% online</li>
         <li data-t="f2">4 ζωντανές κλήσεις σε Google Meet</li>
@@ -906,7 +910,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <section class="rv">
   <div class="wrap">
     <span class="eyebrow" data-n="01" data-t="e1c">Σε αφορά</span>
-    <h2 data-t="h2ps">Το 9 με 5 δεν είναι το πρόβλημα. Το πρόβλημα είναι ότι
+    <h2 data-t="h2ps">Δεν φταίει ο μισθός σου. Φταίει ότι
     <span class="ul">δεν έχεις άλλη επιλογή.</span></h2>
     <div class="ps">
       <div class="pscol">
@@ -1407,8 +1411,9 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 /* ---------------- english copy ---------------- */
 var EN = {
 nav1:"See the programme",
-h1:"Learn to bring leads to businesses and get <span class=\"ul\">paid for it.<\/span>",
-hsub:"In 7 days you learn to run Facebook and Instagram ads, to find businesses that need leads, and to offer them that service.",
+h1:"Tired of the <span class=\"ul\">9 to 5?<\/span>",
+hlead:"Same office every day, same salary, same bosses.",
+hsub:"Learn to bring leads to businesses in Cyprus. A business pays <strong>&euro;400&ndash;800 a month<\/strong> for that service. In 7 days you set up your first campaign.",
 f1:"100% online", f2:"4 live calls on Google Meet", f3:"Up to 10 people per group",
 hcta:"Reserve a place",
 hp:"7-day programme &middot; 100% online &middot; Cyprus",
@@ -1433,7 +1438,7 @@ mlive:"Live", mshare:"Your screen &middot; Ads Manager", mpill:"SHARING",
 mc1:"Campaign", mc2:"Enquiries", mc3:"Cost", myouin:"YOU", myou:"You",
 mcap:"<strong>Example.<\/strong> The campaigns and the numbers are illustrative and show what a call looks like.",
 e1c:"This is for you",
-h2ps:"The 9 to 5 is not the problem. The problem is that <span class=\"ul\">you have no other option.<\/span>",
+h2ps:"Your salary is not the problem. The problem is that <span class=\"ul\">you have no other option.<\/span>",
 psh1:"The problem",
 p1:"You work 9 to 5 and there is nothing left at the end of the month?",
 p2:"You tried dropshipping and crypto and got nowhere?",
