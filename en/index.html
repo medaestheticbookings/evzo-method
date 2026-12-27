@@ -99,14 +99,8 @@ a:hover,a:focus,button:hover,button:focus,li:hover,img:hover,
 .sm{font-size:14.5px;line-height:1.6}
 .eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:11.5px;font-weight:800;
   letter-spacing:.18em;text-transform:uppercase;color:var(--green-l);margin:0 0 18px}
-.eyebrow::before{content:attr(data-n);font-variant-numeric:tabular-nums;
-  color:var(--green);background:rgba(20,84,61,.09);border:1px solid rgba(20,84,61,.16);
-  border-radius:6px;padding:3px 7px;font-size:10.5px;letter-spacing:.06em}
-.eyebrow:not([data-n])::before{display:none}
 .eyebrow::after{content:"";width:40px;height:1px;
   background:linear-gradient(90deg,var(--line2),transparent)}
-.offer .eyebrow::before{color:#BFE6D3;background:rgba(247,245,239,.12);
-  border-color:rgba(247,245,239,.26)}
 
 /* ---------- header ---------- */
 header.site{position:sticky;top:0;z-index:60;background:var(--paper);
@@ -151,7 +145,6 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .steps4 .ico svg{width:26px;height:26px;flex:none;stroke:var(--green-l);fill:none;
   stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .steps4 li{transition:border-color .22s,box-shadow .22s}
-.steps4 li:hover{border-color:var(--line2);box-shadow:var(--e2)}
 
 /* ============ 3. the timeline gets a spine ============ */
 @media(min-width:720px){
@@ -192,7 +185,6 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
   gap:30px 54px;margin:0;padding:0;list-style:none}
 .logos li{display:flex;align-items:center}
 .logos img{display:block;width:auto;opacity:.86;transition:opacity .22s ease}
-.logos li:hover img{opacity:1}
 .logos .lw img{height:38px}
 .logos .lt img{height:72px}
 @media(max-width:860px){
@@ -644,16 +636,12 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 @media(max-width:760px){.tiers{grid-template-columns:1fr}}
 
 /* ---------- faq ---------- */
-.qs{counter-reset:q}
-.q{border-bottom:1px solid var(--line);padding:0;counter-increment:q;
+.q{border-bottom:1px solid var(--line);padding:0;
   transition:background .2s}
 .q[open]{background:linear-gradient(90deg,rgba(20,84,61,.035),transparent 70%)}
 .q summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;
   font-size:17.5px;letter-spacing:-.02em;position:relative;min-height:60px;
   display:flex;align-items:center;gap:13px}
-.q summary::before{content:counter(q,decimal-leading-zero);flex:none;
-  font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--green-l);
-  font-variant-numeric:tabular-nums;opacity:.75}
 .q summary::-webkit-details-marker{display:none}
 .q summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;
   border-right:2px solid var(--green);border-bottom:2px solid var(--green);
@@ -894,7 +882,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 1c. PROBLEM / SOLUTION -->
 <section class="rv">
   <div class="wrap">
-    <span class="eyebrow" data-n="01" data-t="e1c">This is for you</span>
+    <span class="eyebrow" data-t="e1c">This is for you</span>
     <h2 data-t="h2ps">Your salary is not the problem. The problem is that <span class="ul">you have no other option.</span></h2>
     <div class="ps">
       <div class="pscol">
@@ -922,7 +910,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 2. HOW THE BUSINESS WORKS -->
 <section class="alt" id="how">
   <div class="wrap">
-    <span class="eyebrow" data-n="02" data-t="e2">The service</span>
+    <span class="eyebrow" data-t="e2">The service</span>
     <h2 data-t="h2a">How you get paid to bring leads</h2>
     <p class="lede read" data-t="howp">You set up an ad. The people interested leave their details. You send them to the business, it calls and closes the job, you get paid every month.</p>
     <p class="read sm mut" data-t="howany">It works for any business that needs customers: gyms, garages, solar installers, lawyers, kitchen fitters. <strong>You are not tied to one industry.</strong></p>
@@ -1009,7 +997,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 3. WHAT YOU LEARN -->
 <section id="program">
   <div class="wrap">
-    <span class="eyebrow" data-n="03" data-t="e3">The programme</span>
+    <span class="eyebrow" data-t="e3">The programme</span>
     <h2 data-t="h2b">Seven days, two things that matter equally</h2>
     <p class="lede read" data-t="progp">Half the programme is the advertising. Half is the business: how you find the company, what you say, what you agree.</p>
 
@@ -1082,7 +1070,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 4. SUPPORT -->
 <section class="alt">
   <div class="wrap">
-    <span class="eyebrow" data-n="04" data-t="e4">The support</span>
+    <span class="eyebrow" data-t="e4">The support</span>
     <h2 data-t="h2c">I do not leave you alone with a video</h2>
     <div class="sgrid">
       <div class="sphoto">
@@ -1155,7 +1143,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 5. OFFER -->
 <section class="offer" id="offer">
   <div class="wrap">
-    <span class="eyebrow" data-n="05" data-t="e5">Your place</span>
+    <span class="eyebrow" data-t="e5">Your place</span>
     <h2 data-t="h2d">Hold a place for &euro;50. The balance before your group starts.</h2>
     <p class="lede read" data-t="offp">Places are capped at ten, because I get on a call with you and answer you myself, every day.</p>
 
@@ -1205,7 +1193,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 5b. CLUB -->
 <section class="club rv">
   <div class="wrap">
-    <span class="eyebrow" data-n="06" data-t="e5b">After the 7 days</span>
+    <span class="eyebrow" data-t="e5b">After the 7 days</span>
     <h2 data-t="h2cl">The group does not close when the program ends.</h2>
     <p class="lede read" data-t="clp">The real questions show up once you start working with real clients. You join the group for a small monthly fee and keep getting answers, tips and whatever is working in the market right now.</p>
 
@@ -1246,7 +1234,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 6. FAQ -->
 <section>
   <div class="wrap read">
-    <span class="eyebrow" data-n="07" data-t="e6">Questions</span>
+    <span class="eyebrow" data-t="e6">Questions</span>
     <h2 data-t="h2e">Before you hold a place</h2>
     <div class="qs">
     <details class="q"><summary data-t="q1">Can I start without knowing anything about ads?</summary>

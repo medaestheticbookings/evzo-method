@@ -111,14 +111,8 @@ a:hover,a:focus,button:hover,button:focus,li:hover,img:hover,
 .sm{font-size:14.5px;line-height:1.6}
 .eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:11.5px;font-weight:800;
   letter-spacing:.18em;text-transform:uppercase;color:var(--green-l);margin:0 0 18px}
-.eyebrow::before{content:attr(data-n);font-variant-numeric:tabular-nums;
-  color:var(--green);background:rgba(20,84,61,.09);border:1px solid rgba(20,84,61,.16);
-  border-radius:6px;padding:3px 7px;font-size:10.5px;letter-spacing:.06em}
-.eyebrow:not([data-n])::before{display:none}
 .eyebrow::after{content:"";width:40px;height:1px;
   background:linear-gradient(90deg,var(--line2),transparent)}
-.offer .eyebrow::before{color:#BFE6D3;background:rgba(247,245,239,.12);
-  border-color:rgba(247,245,239,.26)}
 
 /* ---------- header ---------- */
 header.site{position:sticky;top:0;z-index:60;background:var(--paper);
@@ -163,7 +157,6 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .steps4 .ico svg{width:26px;height:26px;flex:none;stroke:var(--green-l);fill:none;
   stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .steps4 li{transition:border-color .22s,box-shadow .22s}
-.steps4 li:hover{border-color:var(--line2);box-shadow:var(--e2)}
 
 /* ============ 3. the timeline gets a spine ============ */
 @media(min-width:720px){
@@ -204,7 +197,6 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
   gap:30px 54px;margin:0;padding:0;list-style:none}
 .logos li{display:flex;align-items:center}
 .logos img{display:block;width:auto;opacity:.86;transition:opacity .22s ease}
-.logos li:hover img{opacity:1}
 .logos .lw img{height:38px}
 .logos .lt img{height:72px}
 @media(max-width:860px){
@@ -656,16 +648,12 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 @media(max-width:760px){.tiers{grid-template-columns:1fr}}
 
 /* ---------- faq ---------- */
-.qs{counter-reset:q}
-.q{border-bottom:1px solid var(--line);padding:0;counter-increment:q;
+.q{border-bottom:1px solid var(--line);padding:0;
   transition:background .2s}
 .q[open]{background:linear-gradient(90deg,rgba(20,84,61,.035),transparent 70%)}
 .q summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;
   font-size:17.5px;letter-spacing:-.02em;position:relative;min-height:60px;
   display:flex;align-items:center;gap:13px}
-.q summary::before{content:counter(q,decimal-leading-zero);flex:none;
-  font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--green-l);
-  font-variant-numeric:tabular-nums;opacity:.75}
 .q summary::-webkit-details-marker{display:none}
 .q summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;
   border-right:2px solid var(--green);border-bottom:2px solid var(--green);
@@ -909,7 +897,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 1c. PROBLEM / SOLUTION -->
 <section class="rv">
   <div class="wrap">
-    <span class="eyebrow" data-n="01" data-t="e1c">Σε αφορά</span>
+    <span class="eyebrow" data-t="e1c">Σε αφορά</span>
     <h2 data-t="h2ps">Δεν φταίει ο μισθός σου. Φταίει ότι
     <span class="ul">δεν έχεις άλλη επιλογή.</span></h2>
     <div class="ps">
@@ -938,7 +926,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 2. HOW THE BUSINESS WORKS -->
 <section class="alt" id="how">
   <div class="wrap">
-    <span class="eyebrow" data-n="02" data-t="e2">Η υπηρεσία</span>
+    <span class="eyebrow" data-t="e2">Η υπηρεσία</span>
     <h2 data-t="h2a">Πώς πληρώνεσαι για να φέρνεις leads</h2>
     <p class="lede read" data-t="howp">Στήνεις μια διαφήμιση. Όσοι ενδιαφέρονται αφήνουν τα
     στοιχεία τους. Τα στέλνεις στην επιχείρηση, εκείνη τηλεφωνεί και κλείνει τη δουλειά,
@@ -1031,7 +1019,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 3. WHAT YOU LEARN -->
 <section id="program">
   <div class="wrap">
-    <span class="eyebrow" data-n="03" data-t="e3">Το πρόγραμμα</span>
+    <span class="eyebrow" data-t="e3">Το πρόγραμμα</span>
     <h2 data-t="h2b">Επτά μέρες, δύο πράγματα που μετράνε το ίδιο</h2>
     <p class="lede read" data-t="progp">Μισό πρόγραμμα η διαφήμιση. Μισό η δουλειά: πώς
     βρίσκεις την επιχείρηση, τι της λες και τι συμφωνείς.</p>
@@ -1112,7 +1100,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 4. SUPPORT -->
 <section class="alt">
   <div class="wrap">
-    <span class="eyebrow" data-n="04" data-t="e4">Η υποστήριξη</span>
+    <span class="eyebrow" data-t="e4">Η υποστήριξη</span>
     <h2 data-t="h2c">Δεν σε αφήνω μόνο σου με ένα βίντεο</h2>
     <div class="sgrid">
       <div class="sphoto">
@@ -1191,7 +1179,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 5. OFFER -->
 <section class="offer" id="offer">
   <div class="wrap">
-    <span class="eyebrow" data-n="05" data-t="e5">Η θέση σου</span>
+    <span class="eyebrow" data-t="e5">Η θέση σου</span>
     <h2 data-t="h2d">Κράτα θέση με €50. Το υπόλοιπο πριν ξεκινήσει η ομάδα σου.</h2>
     <p class="lede read" data-t="offp">Οι θέσεις είναι έως δέκα, γιατί μπαίνω σε κλήση μαζί
     σου και σου απαντάω ο ίδιος κάθε μέρα.</p>
@@ -1250,7 +1238,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 5b. CLUB -->
 <section class="club rv">
   <div class="wrap">
-    <span class="eyebrow" data-n="06" data-t="e5b">Μετά τις 7 μέρες</span>
+    <span class="eyebrow" data-t="e5b">Μετά τις 7 μέρες</span>
     <h2 data-t="h2cl">Η ομάδα δεν κλείνει όταν τελειώνει το πρόγραμμα.</h2>
     <p class="lede read" data-t="clp">Όταν αρχίζεις να δουλεύεις με πραγματικούς πελάτες,
     εκεί βγαίνουν οι πραγματικές ερωτήσεις. Μπαίνεις στην ομάδα με μικρή μηνιαία συνδρομή
@@ -1294,7 +1282,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 6. FAQ -->
 <section>
   <div class="wrap read">
-    <span class="eyebrow" data-n="07" data-t="e6">Ερωτήσεις</span>
+    <span class="eyebrow" data-t="e6">Ερωτήσεις</span>
     <h2 data-t="h2e">Πριν κρατήσεις θέση</h2>
     <div class="qs">
     <details class="q"><summary data-t="q1">Μπορώ να ξεκινήσω χωρίς να ξέρω από διαφημίσεις;</summary>
