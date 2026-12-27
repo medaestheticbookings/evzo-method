@@ -170,7 +170,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
   .half{position:relative;padding-left:30px}
   .half::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;
     background:linear-gradient(var(--green-l),rgba(42,122,91,.15))}
-  .half .halfhead::before{content:"";position:absolute;left:3px;width:12px;height:12px;
+  .half .halfhead::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;
     border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--paper)}
   .half .halfhead{position:relative}
 }
@@ -183,22 +183,21 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 /* ---------- client logos ---------- */
 .clients{background:var(--paper2);border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);padding:34px 0 42px}
-.stats{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
-  gap:14px 26px;margin:0 0 32px;padding:0 0 28px;border-bottom:1px solid var(--line);
-  text-align:center}
-.stats .n{display:inline-flex;align-items:baseline;gap:11px;white-space:nowrap}
-.stats b{font-size:clamp(31px,4.2vw,40px);font-weight:800;letter-spacing:-.03em;
-  color:var(--green);line-height:1}
-.stats .n span{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1;
-  white-space:nowrap}
-.stats .where{font-size:14.5px;font-weight:600;color:var(--mut);line-height:1;
-  border-left:1px solid var(--line2);padding-left:26px;white-space:nowrap}
+.band{list-style:none;margin:0 0 34px;padding:0 0 30px;display:grid;gap:22px 30px;
+  border-bottom:1px solid var(--line);
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.band li{position:relative;padding-left:22px}
+.band li::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;
+  border-radius:2px;background:linear-gradient(180deg,var(--green-l),rgba(20,84,61,.15))}
+.band b{display:block;font-size:clamp(36px,4.6vw,46px);font-weight:800;letter-spacing:-.035em;
+  color:var(--green);line-height:.95;font-variant-numeric:tabular-nums}
+.band b i{font-style:normal;font-size:.55em;vertical-align:.32em;margin-left:1px}
+.band span{display:block;margin-top:7px;font-size:13.5px;line-height:1.45;color:var(--mut);
+  max-width:21ch}
 @media(max-width:760px){
-  .stats{flex-direction:column;gap:9px;padding-bottom:24px;margin-bottom:26px}
-  .stats .n{gap:9px}
-  .stats .where{border-left:0;padding-left:0;font-size:13.5px;white-space:normal}
+  .band{grid-template-columns:1fr 1fr;gap:18px 18px;margin-bottom:26px;padding-bottom:24px}
+  .band span{font-size:12.5px}
 }
-@media(max-width:380px){.stats .n span{font-size:14px}}
 .clients h2{font-size:11.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
   color:var(--dim);margin:0 0 30px;text-align:center}
 .logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
@@ -354,11 +353,26 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 /* the lead journey card */
 .journey{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r-xl);
   padding:clamp(20px,2.6vw,30px);box-shadow:var(--e3)}
-.jgrid{display:grid;gap:16px;align-items:stretch}
+.jgrid{display:grid;gap:16px;align-items:start}
 @media(min-width:860px){.jgrid{grid-template-columns:1fr 1fr 1fr;gap:18px}}
 .jcol{display:flex;flex-direction:column;gap:10px}
 .jcap{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
   color:var(--green-l)}
+.phone{position:relative;background:#121A17;border-radius:30px;padding:9px 9px 14px;
+  box-shadow:0 2px 0 rgba(255,255,255,.1) inset, var(--e3);max-width:272px;margin:0 auto;width:100%}
+.pstatus{display:flex;align-items:center;justify-content:space-between;
+  padding:4px 14px 6px;font-size:10px;font-weight:800;color:#F2EFE6;letter-spacing:.02em}
+.pico{display:flex;gap:2.5px;align-items:flex-end}
+.pico i{display:block;width:3px;background:#F2EFE6;border-radius:1px}
+.pico i:nth-child(1){height:4px}.pico i:nth-child(2){height:7px}.pico i:nth-child(3){height:10px}
+.pfeed{background:#fff;border-radius:22px;overflow:hidden}
+.pfeed .fbad{border:0;border-radius:0;box-shadow:none}
+.fbform{border-top:1px solid var(--line);padding:11px 13px 13px;background:var(--paper2)}
+.fbform b{display:block;font-size:12px;margin-bottom:7px}
+.ff{display:block;height:9px;border-radius:4px;background:var(--line2);margin-bottom:6px}
+.ff.s{width:62%}
+.fbtn{display:block;margin-top:9px;background:var(--green);color:#fff;border-radius:7px;
+  text-align:center;font-size:11.5px;font-weight:800;padding:7px}
 .fbad{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
   box-shadow:0 10px 26px -20px rgba(23,32,28,.5);flex:1;display:flex;flex-direction:column}
 .fbtop{display:flex;align-items:center;gap:9px;padding:11px 13px}
@@ -375,7 +389,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .fbbar span{font-size:11.5px;color:var(--dim)}
 .fbbar i{font-style:normal;font-size:12px;font-weight:700;background:var(--green);
   color:#fff;border-radius:6px;padding:6px 11px}
-.leadlist{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 0;flex:1;display:flex;flex-direction:column;justify-content:flex-start;
+.leadlist{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 0;display:flex;flex-direction:column;justify-content:flex-start;
   box-shadow:0 10px 26px -20px rgba(23,32,28,.5)}
 .leadlist div{display:flex;gap:10px;align-items:flex-start;padding:11px 14px}
 .leadlist div+div{border-top:1px solid var(--line)}
@@ -388,6 +402,29 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
   padding:18px 17px;flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:11px}
 .handoff p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
 .handoff .pay{font-size:14.5px;font-weight:700;color:var(--green);line-height:1.45}
+.res{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.reshead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.restag{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--green);background:rgba(20,84,61,.09);border:1px solid rgba(20,84,61,.17);
+  border-radius:6px;padding:3px 8px}
+.resgrid{display:grid;gap:16px}
+@media(min-width:820px){.resgrid{grid-template-columns:1.45fr 1fr;align-items:stretch}}
+.chart{background:var(--paper3);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:132px}
+.bars span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:7px}
+.bars i{display:block;height:calc(var(--v) * 1%);border-radius:6px 6px 3px 3px;
+  background:linear-gradient(180deg,#2A7A5B,#14543D);opacity:.55;
+  box-shadow:0 6px 14px -8px rgba(20,84,61,.6)}
+.bars span.hi i{opacity:1}
+.bars em{font-style:normal;font-size:11px;font-weight:700;color:var(--dim);text-align:center;
+  font-variant-numeric:tabular-nums}
+.chcap{margin:12px 0 0;font-size:12px;color:var(--dim);line-height:1.5}
+.tiles{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:stretch}
+.tiles li{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--e1);display:flex;flex-direction:column;justify-content:center;gap:2px}
+.tiles b{font-size:clamp(24px,3vw,30px);line-height:1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;color:var(--green)}
+.tiles span{font-size:12.5px;color:var(--mut)}
 .jnote{margin:16px 0 0;font-size:12.5px;color:var(--dim);line-height:1.55}
 
 /* ---------- timeline ---------- */
@@ -443,6 +480,9 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
   border-radius:50%;background:radial-gradient(circle,rgba(126,209,172,.16),transparent 68%)}
 .gcov .gm{width:22px;height:22px;border-radius:6px;display:block;margin:0 0 auto;
   position:relative;z-index:1}
+.gcov .gbig{position:absolute;right:6px;bottom:86px;z-index:0;line-height:.72;
+  font-size:clamp(62px,7.4vw,92px);font-weight:800;letter-spacing:-.05em;
+  font-variant-numeric:tabular-nums;color:rgba(126,209,172,.13);pointer-events:none}
 .gcov .gn{position:relative;z-index:1;font-size:9.5px;font-weight:800;letter-spacing:.15em;
   text-transform:uppercase;color:#7FD1AC;margin:0 0 7px}
 .gcov .gt{position:relative;z-index:1;font-size:14.5px;font-weight:800;letter-spacing:-.02em;
@@ -765,7 +805,10 @@ body.barup .chat{bottom:calc(84px + env(safe-area-inset-bottom))}
   .portrait{max-width:none;order:2}
   .facts li{font-size:12.5px;padding:6px 13px 6px 27px}
   .facts li::before{left:11px;top:10.5px}
-  .fabs{right:12px;bottom:66px;gap:8px}
+  .fabs{right:68px;bottom:14px;gap:8px;flex-direction:row}
+  body.barup .fabs{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .tiles{grid-template-columns:1fr}
+  .jnote,.chcap{padding-right:0}
   .fab{width:44px;height:44px}
   .fab svg{width:22px;height:22px}
   .fab.tel svg{width:20px;height:20px}
@@ -842,10 +885,12 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 1b. CLIENTS -->
 <section class="clients">
   <div class="wrap">
-    <p class="stats">
-      <span class="n"><b>746+</b><span data-t="st1">μαθητές από το 2018</span></span>
-      <span class="where" data-t="st2">Ελλάδα · Κύπρος · ΗΠΑ · Ηνωμένο Βασίλειο</span>
-    </p>
+    <ul class="band">
+      <li><b>746<i>+</i></b><span data-t="st1">μαθητές από το 2018</span></li>
+      <li><b>4</b><span data-t="stc">χώρες: Ελλάδα, Κύπρος, ΗΠΑ, Ηνωμένο Βασίλειο</span></li>
+      <li><b>7</b><span data-t="std">μέρες από το μηδέν μέχρι την πρώτη καμπάνια</span></li>
+      <li><b>4</b><span data-t="ste">ζωντανές κλήσεις ένας προς έναν μαζί μου</span></li>
+    </ul>
     <h2 data-t="clih">Επιχειρήσεις που έχω τρέξει διαφημίσεις</h2>
     <ul class="logos">
       <li class="lw"><img src="/img/clients/dermlux.webp" alt="DermLux" loading="lazy" decoding="async" width="478" height="96"></li>
@@ -909,6 +954,9 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
       <div class="jgrid">
         <div class="jcol">
           <span class="jcap" data-t="j1">1 · Η διαφήμιση</span>
+          <div class="phone">
+          <div class="pstatus"><span>9:41</span><span class="pico"><i></i><i></i><i></i></span></div>
+          <div class="pfeed">
           <div class="fbad">
             <div class="fbtop">
               <span class="fbav">Κ</span>
@@ -919,6 +967,12 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
             <div class="fbimg"><b data-t="jadimg">Δωρεάν προσφορά</b></div>
             <div class="fbbar"><span data-t="jaddom">klimatismos-lemesou.cy</span><i data-t="jadcta">Ζήτα προσφορά</i></div>
           </div>
+          <div class="fbform">
+            <b data-t="jform">Στείλε τα στοιχεία σου</b>
+            <span class="ff"></span><span class="ff s"></span>
+            <span class="fbtn" data-t="jformb">Αποστολή</span>
+          </div>
+          </div></div>
         </div>
 
         <div class="jcol">
@@ -937,6 +991,31 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
             <p data-t="jh2">Η επιχείρηση τηλεφωνεί, δίνει προσφορά και κλείνει τη δουλειά.</p>
             <p class="pay" data-t="jh3">Εσύ πληρώνεσαι για την υπηρεσία, με βάση όσα συμφωνήσατε.</p>
           </div>
+        </div>
+      </div>
+      <div class="res">
+        <div class="reshead">
+          <span class="jcap" data-t="j4">4 · Ο λογαριασμός</span>
+          <span class="restag" data-t="restag">Παράδειγμα</span>
+        </div>
+        <div class="resgrid">
+          <div class="chart">
+            <div class="bars">
+              <span style="--v:22"><i></i><em>1</em></span>
+              <span style="--v:41"><i></i><em>2</em></span>
+              <span style="--v:34"><i></i><em>3</em></span>
+              <span style="--v:58"><i></i><em>4</em></span>
+              <span style="--v:71"><i></i><em>5</em></span>
+              <span style="--v:64"><i></i><em>6</em></span>
+              <span class="hi" style="--v:88"><i></i><em>7</em></span>
+            </div>
+            <p class="chcap" data-t="chcap">Αιτήματα ανά ημέρα, στις πρώτες 7 μέρες μιας καμπάνιας.</p>
+          </div>
+          <ul class="tiles">
+            <li><b>38</b><span data-t="t1">αιτήματα</span></li>
+            <li><b>€4,21</b><span data-t="t2">κόστος ανά αίτημα</span></li>
+            <li><b>€160</b><span data-t="t3">budget της επιχείρησης</span></li>
+          </ul>
         </div>
       </div>
       <p class="jnote" data-t="jnote"><strong>Παράδειγμα.</strong> Η επιχείρηση, τα ονόματα
@@ -990,24 +1069,28 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <div class="gpack">
       <div class="gcov">
         <img class="gm" src="/img/evzo-mark.svg" width="22" height="22" alt="" loading="lazy" decoding="async">
+        <span class="gbig" aria-hidden="true">01</span>
         <p class="gn" data-t="gn1">Ενότητα 01</p>
         <p class="gt" data-t="gt1">Κλάδος και λογαριασμός</p>
         <span class="gf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>PDF</span>
       </div>
       <div class="gcov">
         <img class="gm" src="/img/evzo-mark.svg" width="22" height="22" alt="" loading="lazy" decoding="async">
+        <span class="gbig" aria-hidden="true">02</span>
         <p class="gn" data-t="gn2">Ενότητα 02</p>
         <p class="gt" data-t="gt2">Διαφήμιση και φόρμα</p>
         <span class="gf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>PDF</span>
       </div>
       <div class="gcov">
         <img class="gm" src="/img/evzo-mark.svg" width="22" height="22" alt="" loading="lazy" decoding="async">
+        <span class="gbig" aria-hidden="true">03</span>
         <p class="gn" data-t="gn3">Ενότητα 03</p>
         <p class="gt" data-t="gt3">Εύρεση επιχειρήσεων</p>
         <span class="gf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>PDF</span>
       </div>
       <div class="gcov">
         <img class="gm" src="/img/evzo-mark.svg" width="22" height="22" alt="" loading="lazy" decoding="async">
+        <span class="gbig" aria-hidden="true">04</span>
         <p class="gn" data-t="gn4">Ενότητα 04</p>
         <p class="gt" data-t="gt4">Χρέωση και συνεργασία</p>
         <span class="gf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>PDF</span>
@@ -1335,7 +1418,9 @@ sums:"&euro;497 in total. The &euro;50 comes off the price.",
 ptitle:"Media Buyer &middot; Cyprus",
 
 st1:"students since 2018",
-st2:"Greece &middot; Cyprus &middot; USA &middot; United Kingdom",
+stc:"countries: Greece, Cyprus, USA, United Kingdom",
+std:"days from zero to your first campaign",
+ste:"live one to one calls with me",
 clih:"Businesses I have run ads for",
 e2:"The service",
 h2a:"How you get paid to bring leads",
@@ -1376,6 +1461,14 @@ jl3:"99 00 00 03 &middot; Asking about prices",
 jh1:"You send them to the business the same day.",
 jh2:"The business calls, quotes and closes the job.",
 jh3:"You are paid for the service, on what the two of you agreed.",
+j4:"4 &middot; The account",
+restag:"Example",
+jform:"Send your details",
+jformb:"Submit",
+chcap:"Enquiries per day, over the first 7 days of a campaign.",
+t1:"enquiries",
+t2:"cost per enquiry",
+t3:"the business's budget",
 jnote:"<strong>Example.<\/strong> The business, the names and the phone numbers are fictional and only show how the flow works.",
 
 e3:"The programme",
