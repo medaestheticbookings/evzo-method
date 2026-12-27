@@ -88,6 +88,8 @@ p,li{text-wrap:pretty}
 section{padding:clamp(54px,7.5vw,96px) 0;position:relative}
 .alt{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .lede{font-size:clamp(18px,1.9vw,20.5px);line-height:1.6;color:var(--ink2);font-weight:500}
+h1,h2,h3,.tprice,.bignum b{text-wrap:balance}
+p,li,figcaption,summary,dd,dt{text-wrap:pretty}
 .mut{color:var(--mut)}
 .sm{font-size:14.5px;line-height:1.6}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:800;
@@ -95,11 +97,18 @@ section{padding:clamp(54px,7.5vw,96px) 0;position:relative}
 .eyebrow::after{content:"";width:34px;height:1px;background:var(--line2)}
 
 /* ---------- header ---------- */
-header.site{position:sticky;top:0;z-index:60;background:rgba(247,245,239,.9);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:60;background:var(--paper);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s ease,box-shadow .25s ease}
+body.scrolled header.site{border-bottom-color:var(--line);
+  box-shadow:0 10px 30px -22px rgba(23,32,28,.45)}
 header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .mark{font-weight:800;letter-spacing:.16em;font-size:15px;text-decoration:none;
-  display:inline-flex;align-items:center;gap:9px;min-height:44px}
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  /* the mark never moves: no transform, no scale, on any state */
+  transform:none!important;transition:none}
+.mark:hover,.mark:focus,.mark:active{transform:none!important}
+.mark img{transform:none!important;transition:none}
 .mark img{width:30px;height:30px;border-radius:7px;display:block;
   box-shadow:0 2px 8px -3px rgba(23,32,28,.5)}
 .hspace{flex:1}
@@ -120,23 +129,33 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
   .mark{font-size:14px;gap:8px}
 }
 
+@media(min-width:901px){.sphoto{position:sticky;top:86px}}
+.portrait{position:relative;margin:0}
+.portrait::before{content:"";position:absolute;inset:14px -14px -14px 14px;
+  border-radius:calc(var(--r) + 4px);background:rgba(20,84,61,.08);z-index:0}
+.portrait img{position:relative;z-index:1;border-radius:calc(var(--r) + 4px);
+  box-shadow:0 30px 60px -38px rgba(23,32,28,.55)}
+.portrait figcaption{position:relative;z-index:1}
+
 /* ---------- client logos ---------- */
 .clients{background:var(--paper2);border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);padding:34px 0 42px}
 .stats{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
-  gap:10px 22px;margin:0 0 30px;padding:0 0 28px;border-bottom:1px solid var(--line);
+  gap:14px 26px;margin:0 0 32px;padding:0 0 28px;border-bottom:1px solid var(--line);
   text-align:center}
-.stats b{font-size:clamp(30px,4.4vw,40px);font-weight:800;letter-spacing:-.025em;
-  color:var(--green);line-height:1;display:block}
-.stats .n{display:flex;align-items:baseline;gap:10px}
-.stats .n span{font-size:15px;font-weight:600;color:var(--ink2);text-align:left;max-width:15ch;
-  line-height:1.3}
-.stats .where{font-size:14px;font-weight:600;color:var(--mut);
-  border-left:1px solid var(--line2);padding-left:22px}
-@media(max-width:620px){
-  .stats{gap:8px;padding-bottom:22px;margin-bottom:24px}
-  .stats .where{border-left:0;padding-left:0;font-size:13px}
+.stats .n{display:inline-flex;align-items:baseline;gap:11px;white-space:nowrap}
+.stats b{font-size:clamp(31px,4.2vw,40px);font-weight:800;letter-spacing:-.03em;
+  color:var(--green);line-height:1}
+.stats .n span{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1;
+  white-space:nowrap}
+.stats .where{font-size:14.5px;font-weight:600;color:var(--mut);line-height:1;
+  border-left:1px solid var(--line2);padding-left:26px;white-space:nowrap}
+@media(max-width:760px){
+  .stats{flex-direction:column;gap:9px;padding-bottom:24px;margin-bottom:26px}
+  .stats .n{gap:9px}
+  .stats .where{border-left:0;padding-left:0;font-size:13.5px;white-space:normal}
 }
+@media(max-width:380px){.stats .n span{font-size:14px}}
 .clients h2{font-size:11.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
   color:var(--dim);margin:0 0 30px;text-align:center}
 .logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
@@ -176,7 +195,15 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .btn.ghostdark:hover{background:rgba(247,245,239,.1);border-color:#F7F5EF;box-shadow:none}
 
 /* ---------- hero ---------- */
-.hero{padding-top:clamp(40px,5.5vw,70px);padding-bottom:clamp(44px,6vw,80px)}
+.hero{padding-top:clamp(40px,5.5vw,70px);padding-bottom:clamp(44px,6vw,80px);
+  position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-25% -10% auto -30%;height:120%;
+  z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(42% 46% at 18% 22%, rgba(42,122,91,.10), transparent 70%),
+    radial-gradient(38% 40% at 86% 8%, rgba(20,84,61,.07), transparent 72%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent,var(--line2) 22%,var(--line2) 78%,transparent)}
 .herogrid{display:grid;gap:34px;align-items:center}
 .herogrid h1{margin-bottom:18px}
 
@@ -244,7 +271,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 }
 
 /* ---------- problem / solution ---------- */
-.ps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 0}
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 0;align-items:stretch}
 .pscol{background:var(--paper2);border:1px solid var(--line2);border-radius:var(--r);
   padding:24px 22px}
 .pscol.sol{background:var(--green);border-color:var(--green2)}
@@ -642,15 +669,16 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <section class="rv">
   <div class="wrap">
     <span class="eyebrow" data-t="e1c">Σε αφορά</span>
-    <h2 data-t="h2ps">Αν κάτι από αυτά σου ακούγεται γνωστό, διάβασε παρακάτω.</h2>
+    <h2 data-t="h2ps">Το 9 με 5 δεν είναι το πρόβλημα. Το πρόβλημα είναι ότι
+    <span class="ul">δεν έχεις άλλη επιλογή.</span></h2>
     <div class="ps">
       <div class="pscol">
         <h3 data-t="psh1">Το πρόβλημα</h3>
         <ul>
-          <li data-t="p1">Δουλεύεις όλο τον μήνα και στο τέλος δεν μένει τίποτα;</li>
-          <li data-t="p2">Δοκίμασες dropshipping, crypto και «εύκολα λεφτά» χωρίς αποτέλεσμα;</li>
-          <li data-t="p3">Θέλεις δικό σου εισόδημα αλλά δεν έχεις κεφάλαιο για μαγαζί;</li>
-          <li data-t="p4">Βλέπεις κόσμο να βγάζει λεφτά online και δεν ξέρεις από πού να πιάσεις;</li>
+          <li data-t="p1">Δουλεύεις 9 με 5 και στο τέλος του μήνα δεν μένει τίποτα;</li>
+          <li data-t="p2">Δοκίμασες dropshipping και crypto χωρίς αποτέλεσμα;</li>
+          <li data-t="p3">Θέλεις δικό σου εισόδημα χωρίς κεφάλαιο;</li>
+          <li data-t="p4">Βλέπεις κόσμο να βγάζει λεφτά online και δεν ξέρεις πώς;</li>
         </ul>
       </div>
       <div class="pscol sol">
@@ -804,8 +832,6 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
         <ul class="deliver">
           <li data-t="g1"><b>4 κλήσεις 30 λεπτών, ένας προς έναν</b>, σε ώρα που βολεύει και τους δύο.</li>
           <li data-t="g2"><b>Γραπτή υποστήριξη κάθε μέρα</b> μέσα στις επτά μέρες. Δεν περιμένεις την επόμενη κλήση για να ρωτήσεις.</li>
-          <li data-t="g3"><b>4 PDF οδηγοί</b>, ένας ανά ενότητα, δικοί σου για πάντα.</li>
-          <li data-t="g4"><b>Έτοιμα πρότυπα:</b> μηνύματα πρώτης επαφής, πρόταση προς την επιχείρηση, συμφωνητικό και μηνιαία αναφορά.</li>
           <li data-t="g5"><b>Η ομάδα των 10.</b> Βλέπεις τι δουλεύει στους υπόλοιπους όσο τρέχει το πρόγραμμα.</li>
           <li data-t="g6"><b>Ένας προς έναν στην επιλογή κλάδου.</b> Μου λες τι σε ενδιαφέρει και σου λέω πού αξίζει να μπεις.</li>
           <li data-t="g7"><b>Σε βοηθάω να βρεις τον πρώτο σου πελάτη.</b> Βγάζουμε μαζί λίστα επιχειρήσεων, γράφουμε μαζί το μήνυμα και περνάω την πρότασή σου πριν τη στείλεις.</li>
@@ -972,9 +998,11 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 8. CLOSE -->
 <section class="close">
   <div class="wrap read">
-    <h2 data-t="h2g">Η επόμενη ομάδα είναι έως δέκα άτομα</h2>
-    <p class="lede" data-t="closep">Κρατάς τη θέση σου με €50, σου γράφω την ίδια μέρα, και
-    αποφασίζεις με την ησυχία σου πριν ξεκινήσουμε.</p>
+    <h2 data-t="h2g">Δεν χρειάζεται να παρατήσεις τη δουλειά σου. Χρειάζεται να μην την
+    <span class="ul">έχεις ανάγκη.</span></h2>
+    <p class="lede" data-t="closep">Ξεκινάς τα απογεύματα, με 1–2 ώρες τη μέρα. Η επόμενη
+    ομάδα είναι έως δέκα άτομα. Κρατάς τη θέση σου με €50 και αποφασίζεις με την ησυχία σου
+    πριν ξεκινήσουμε.</p>
     <a class="btn" href="#" data-checkout data-t="cta3">Κράτα τη θέση σου με €50</a>
     <p class="closenote" data-t="closen">€497 συνολικά. Τα €50 αφαιρούνται και επιστρέφονται
     αν αλλάξεις γνώμη πριν ξεκινήσει η ομάδα σου.</p>
@@ -1048,12 +1076,12 @@ clih:"Businesses I have run ads for",
 e2:"The service",
 h2a:"How you get paid to bring leads",
 e1c:"This is for you",
-h2ps:"If any of this sounds familiar, keep reading.",
+h2ps:"The 9 to 5 is not the problem. The problem is that <span class=\"ul\">you have no other option.<\/span>",
 psh1:"The problem",
-p1:"You work all month and there is nothing left at the end?",
-p2:"You tried dropshipping, crypto and &quot;easy money&quot; and got nowhere?",
-p3:"You want your own income but no capital for a shop?",
-p4:"You see people earning online and have no idea where to start?",
+p1:"You work 9 to 5 and there is nothing left at the end of the month?",
+p2:"You tried dropshipping and crypto and got nowhere?",
+p3:"You want your own income without putting up capital?",
+p4:"You see people earning online and have no idea how?",
 psh2:"The solution",
 v1:"A service businesses already want: customers",
 v2:"No product, no stock, no capital",
@@ -1105,8 +1133,6 @@ callh:"What happens on the four live calls",
 callp:"We get on <strong>Google Meet<\/strong> together, four times for 30 minutes &mdash; <strong>Day 2, 4, 6 and 7<\/strong>. You share your screen and I see exactly what is in front of you. I share mine too and show you step by step what to click. <b>You are not watching a video: we do it together, right then.<\/b>",
 g1:"<b>4 calls of 30 minutes, one to one<\/b>, at a time that suits us both.",
 g2:"<b>Written support every day<\/b> through the seven days. You do not wait for the next call to ask.",
-g3:"<b>4 PDF guides<\/b>, one per module, yours to keep.",
-g4:"<b>Ready-made templates:<\/b> first-contact messages, the proposal for the business, the agreement and the monthly report.",
 g5:"<b>The group of 10.<\/b> You see what is working for the others while the programme runs.",
 g6:"<b>One to one on choosing your niche.<\/b> You tell me what interests you and I tell you where it is worth going in.",
 g7:"<b>I help you land your first client.<\/b> We build the list of businesses together, write the message together, and I check your proposal before you send it.",
@@ -1147,8 +1173,8 @@ e7:"Free", h2f:"Not ready to hold a place?",
 lg1:"Take the guide <strong>'The 7 mistakes that burn the budget'<\/strong> first: the mistakes businesses make in their ads and how you fix them. It is the first thing you will show a business.",
 lgb:"Send me the guide", lg2:"No spam. Unsubscribe whenever you want.",
 
-h2g:"The next group is up to ten people",
-closep:"You hold your place for &euro;50, I write to you the same day, and you decide in your own time before we start.",
+h2g:"You do not have to quit your job. You have to stop <span class=\"ul\">needing it.<\/span>",
+closep:"You start in the evenings, 1&ndash;2 hours a day. The next group is up to ten people. You hold your place for &euro;50 and decide in your own time before we start.",
 cta3:"Hold your place for &euro;50",
 closen:"&euro;497 in total. The &euro;50 comes off and is refunded if you change your mind before your group starts.",
 
@@ -1254,6 +1280,7 @@ function tick(){
   var on = window.scrollY > innerHeight * 0.7 && !inOffer;
   bar.classList.toggle("on", on);
   D.body.classList.toggle("barup", on && innerWidth < 900);
+  D.body.classList.toggle("scrolled", window.scrollY > 8);
 }
 addEventListener("scroll", tick, {passive:true});
 addEventListener("resize", tick);
