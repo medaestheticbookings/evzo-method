@@ -115,7 +115,21 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 
 /* ---------- client logos ---------- */
 .clients{background:var(--paper2);border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);padding:38px 0 42px}
+  border-bottom:1px solid var(--line);padding:34px 0 42px}
+.stats{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:10px 22px;margin:0 0 30px;padding:0 0 28px;border-bottom:1px solid var(--line);
+  text-align:center}
+.stats b{font-size:clamp(30px,4.4vw,40px);font-weight:800;letter-spacing:-.025em;
+  color:var(--green);line-height:1;display:block}
+.stats .n{display:flex;align-items:baseline;gap:10px}
+.stats .n span{font-size:15px;font-weight:600;color:var(--ink2);text-align:left;max-width:15ch;
+  line-height:1.3}
+.stats .where{font-size:14px;font-weight:600;color:var(--mut);
+  border-left:1px solid var(--line2);padding-left:22px}
+@media(max-width:620px){
+  .stats{gap:8px;padding-bottom:22px;margin-bottom:24px}
+  .stats .where{border-left:0;padding-left:0;font-size:13px}
+}
 .clients h2{font-size:11.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
   color:var(--dim);margin:0 0 30px;text-align:center}
 .logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
@@ -351,6 +365,32 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .after ol{margin:0;padding:0 0 0 20px;color:#D8E6DE;font-size:15px;line-height:1.6}
 .after li{margin:0 0 7px}
 
+/* ---------- club ---------- */
+.club{background:var(--paper3);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 0}
+.tier{background:var(--paper2);border:1px solid var(--line2);border-radius:var(--r);
+  padding:26px 24px 24px;display:flex;flex-direction:column}
+.tier.vip{background:var(--green);border-color:var(--green2);color:#EFF4F1}
+.tier .tname{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--green);margin:0 0 10px}
+.tier.vip .tname{color:#9FD9BE}
+.tier .tprice{font-size:clamp(30px,4.2vw,38px);font-weight:800;letter-spacing:-.03em;
+  line-height:1;margin:0 0 4px;color:var(--ink)}
+.tier.vip .tprice{color:#fff}
+.tier .tper{font-size:13.5px;color:var(--mut);margin:0 0 18px}
+.tier.vip .tper{color:#AFC9BD}
+.tier ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:11px}
+.tier li{position:relative;padding-left:24px;font-size:15.5px;color:var(--ink2);line-height:1.5}
+.tier.vip li{color:#DCE8E2}
+.tier li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:5px;
+  border-left:2px solid var(--green-l);border-bottom:2px solid var(--green-l);
+  transform:rotate(-45deg)}
+.tier.vip li::before{border-color:#7FD1AC}
+.tier .btn{margin-top:auto;width:100%;justify-content:center}
+.clubnote{font-size:13.5px;color:var(--mut);margin:18px 0 0;max-width:68ch}
+@media(max-width:760px){.tiers{grid-template-columns:1fr}}
+
 /* ---------- faq ---------- */
 .q{border-bottom:1px solid var(--line);padding:0}
 .q summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;
@@ -524,7 +564,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
       προσφέρεις αυτή την υπηρεσία.</p>
       <ul class="facts">
         <li data-t="f1">100% online</li>
-        <li data-t="f2">4 προσωπικές κλήσεις με τον Μάρκο</li>
+        <li data-t="f2">4 ζωντανές κλήσεις σε Google Meet</li>
         <li data-t="f3">Έως 10 άτομα ανά ομάδα</li>
       </ul>
       <div class="heroact">
@@ -544,6 +584,10 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <!-- 1b. CLIENTS -->
 <section class="clients">
   <div class="wrap">
+    <p class="stats">
+      <span class="n"><b>746+</b><span data-t="st1">μαθητές από το 2018</span></span>
+      <span class="where" data-t="st2">Ελλάδα · Κύπρος · ΗΠΑ · Ηνωμένο Βασίλειο</span>
+    </p>
     <h2 data-t="clih">Επιχειρήσεις που έχω τρέξει διαφημίσεις</h2>
     <ul class="logos">
       <li class="lw"><img src="/img/clients/dermlux.webp" alt="DermLux" loading="lazy" decoding="async" width="478" height="96"></li>
@@ -694,11 +738,11 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
         </ul>
       </div>
       <div>
-        <h3 data-t="callh">Τι γίνεται στις τέσσερις κλήσεις</h3>
-        <p data-t="callp">Τέσσερις κλήσεις των 30 λεπτών, μία στο τέλος κάθε ενότητας:
-        <strong>Μέρα 2, 4, 6 και 7</strong>. Μοιράζεσαι την οθόνη σου, κοιτάζω τον
-        λογαριασμό, τη διαφήμιση ή το μήνυμα που ετοίμασες, και σου λέω συγκεκριμένα τι να
-        αλλάξεις πριν προχωρήσεις στην επόμενη ενότητα.</p>
+        <h3 data-t="callh">Τι γίνεται στις τέσσερις ζωντανές κλήσεις</h3>
+        <p data-t="callp">Μπαίνουμε μαζί σε <strong>Google Meet</strong>, τέσσερις φορές από 30
+        λεπτά — <strong>Μέρα 2, 4, 6 και 7</strong>. Μοιράζεσαι την οθόνη σου και βλέπω
+        ακριβώς τι έχεις μπροστά σου. Μοιράζομαι και τη δική μου και σου δείχνω βήμα-βήμα
+        τι να πατήσεις. <b>Δεν παρακολουθείς βίντεο: το κάνουμε μαζί, εκείνη τη στιγμή.</b></p>
         <ul class="deliver">
           <li data-t="g1"><b>4 κλήσεις 30 λεπτών, ένας προς έναν</b>, σε ώρα που βολεύει και τους δύο.</li>
           <li data-t="g2"><b>Γραπτή υποστήριξη κάθε μέρα</b> μέσα στις επτά μέρες. Δεν περιμένεις την επόμενη κλήση για να ρωτήσεις.</li>
@@ -706,6 +750,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
           <li data-t="g4"><b>Έτοιμα πρότυπα:</b> μηνύματα πρώτης επαφής, πρόταση προς την επιχείρηση, συμφωνητικό και μηνιαία αναφορά.</li>
           <li data-t="g5"><b>Η ομάδα των 10.</b> Βλέπεις τι δουλεύει στους υπόλοιπους όσο τρέχει το πρόγραμμα.</li>
           <li data-t="g6"><b>Ένας προς έναν στην επιλογή κλάδου.</b> Μου λες τι σε ενδιαφέρει και σου λέω πού αξίζει να μπεις.</li>
+          <li data-t="g7"><b>Σε βοηθάω να βρεις τον πρώτο σου πελάτη.</b> Βγάζουμε μαζί λίστα επιχειρήσεων, γράφουμε μαζί το μήνυμα και περνάω την πρότασή σου πριν τη στείλεις.</li>
+          <li data-t="g8"><b>Tips και κόλπα από τη δική μου δουλειά.</b> Ό,τι δουλεύει τώρα στην αγορά, χωρίς να το πληρώσεις σε λάθη.</li>
         </ul>
       </div>
     </div>
@@ -736,6 +782,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
           <li data-t="in3"><b>4 PDF οδηγοί</b>, ένας ανά ενότητα, δικοί σου για πάντα</li>
           <li data-t="in4"><b>Γραπτή υποστήριξη κάθε μέρα</b> και τις επτά μέρες</li>
           <li data-t="in5"><b>Έτοιμα πρότυπα:</b> μηνύματα, πρόταση, συμφωνητικό, μηνιαία αναφορά</li>
+          <li data-t="in6"><b>Βοήθεια για τον πρώτο σου πελάτη</b>, μέχρι να στείλεις την πρώτη σου πρόταση</li>
         </ul>
       </div>
 
@@ -767,6 +814,50 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
       Η προκαταβολή επιστρέφεται εξ ολοκλήρου όσο δεν έχει ξεκινήσει η ομάδα σου.
       <a href="/legal/">Αναλυτικά οι όροι</a>.</p>
     </div>
+  </div>
+</section>
+
+<!-- 5b. CLUB -->
+<section class="club rv">
+  <div class="wrap">
+    <span class="eyebrow" data-t="e5b">Μετά τις 7 μέρες</span>
+    <h2 data-t="h2cl">Η ομάδα δεν κλείνει όταν τελειώνει το πρόγραμμα.</h2>
+    <p class="lede read" data-t="clp">Όταν αρχίζεις να δουλεύεις με πραγματικούς πελάτες,
+    εκεί βγαίνουν οι πραγματικές ερωτήσεις. Μπαίνεις στην ομάδα με μικρή μηνιαία συνδρομή
+    και συνεχίζεις να παίρνεις απαντήσεις, tips και ό,τι δουλεύει αυτή τη στιγμή στην αγορά.</p>
+
+    <div class="tiers">
+      <div class="tier">
+        <p class="tname" data-t="t1n">Μέλος</p>
+        <p class="tprice">€19</p>
+        <p class="tper" data-t="t1p">τον μήνα · ακυρώνεις όποτε θες</p>
+        <ul>
+          <li data-t="t1a">Κλειστή ομάδα με τους υπόλοιπους μαθητές</li>
+          <li data-t="t1b">Tips και κόλπα από εμένα κάθε εβδομάδα</li>
+          <li data-t="t1c">Ρωτάς μέσα στην ομάδα και απαντάω εκεί</li>
+          <li data-t="t1d">Νέα PDF και πρότυπα μόλις βγαίνουν</li>
+          <li data-t="t1e">Αλλαγές του Meta πριν σε χτυπήσουν</li>
+        </ul>
+        <a class="btn" data-t="t1cta" href="https://wa.me/35799251181?text=%CE%98%CE%AD%CE%BB%CF%89%20%CE%BD%CE%B1%20%CE%BC%CF%80%CF%89%20%CF%83%CF%84%CE%B7%CE%BD%20%CE%BF%CE%BC%CE%AC%CE%B4%CE%B1%20%CE%9C%CE%AD%CE%BB%CE%BF%CF%82%20(%E2%82%AC19%2F%CE%BC%CE%AE%CE%BD%CE%B1)" target="_blank" rel="noopener">Μπες στην ομάδα <span class="ar">&rarr;</span></a>
+      </div>
+
+      <div class="tier vip">
+        <p class="tname" data-t="t2n">VIP</p>
+        <p class="tprice">€97</p>
+        <p class="tper" data-t="t2p">τον μήνα · περιορισμένες θέσεις</p>
+        <ul>
+          <li data-t="t2a"><b>Μιλάς απευθείας μαζί μου.</b> Μου γράφεις εσύ, απαντάω εγώ.</li>
+          <li data-t="t2b">Μία ζωντανή κλήση τον μήνα σε Google Meet</li>
+          <li data-t="t2c">Κοιτάζω τους λογαριασμούς των πελατών σου</li>
+          <li data-t="t2d">Περνάω τις προτάσεις σου πριν τις στείλεις</li>
+          <li data-t="t2e">Όλα όσα έχει το Μέλος</li>
+        </ul>
+        <a class="btn ondark" data-t="t2cta" href="https://wa.me/35799251181?text=%CE%98%CE%AD%CE%BB%CF%89%20VIP%20(%E2%82%AC97%2F%CE%BC%CE%AE%CE%BD%CE%B1)" target="_blank" rel="noopener">Ζήτα θέση VIP <span class="ar">&rarr;</span></a>
+      </div>
+    </div>
+
+    <p class="clubnote" data-t="clnote">Η συνδρομή είναι ξεχωριστή από τα €497 και ξεκινά
+    μόνο αν τη θέλεις. Σταματάς όποτε θες, χωρίς δέσμευση.</p>
   </div>
 </section>
 
@@ -885,7 +976,7 @@ var EN = {
 nav1:"See the programme",
 h1:"Learn to bring leads to businesses and get <span class=\"ul\">paid for it.<\/span>",
 hsub:"In 7 days you learn to run Facebook and Instagram ads, to find businesses that need leads, and to offer them that service.",
-f1:"100% online", f2:"4 one-to-one calls with Marco", f3:"Up to 10 people per group",
+f1:"100% online", f2:"4 live calls on Google Meet", f3:"Up to 10 people per group",
 hcta:"Reserve a place",
 hp:"7-day programme &middot; 100% online &middot; Cyprus",
 sweet:"The deposit is refundable",
@@ -893,6 +984,8 @@ cta1:"Hold your place for &euro;50",
 sums:"&euro;497 in total. The &euro;50 comes off the price.",
 ptitle:"Media Buyer &middot; Cyprus",
 
+st1:"students since 2018",
+st2:"Greece &middot; Cyprus &middot; USA &middot; United Kingdom",
 clih:"Businesses I have run ads for",
 e2:"The service",
 h2a:"How you get paid to bring leads",
@@ -939,14 +1032,16 @@ sk1:"Meta lead generation advertising",
 sk2:"Marketing strategy and team direction",
 sk3:"Social media management and content strategy",
 sk4:"Shopify, video editing, graphic design",
-callh:"What happens on the four calls",
-callp:"Four 30 minute calls, one at the end of each module: <strong>Day 2, 4, 6 and 7<\/strong>. You share your screen, I look at the account, the ad or the message you prepared, and I tell you specifically what to change before you move on.",
+callh:"What happens on the four live calls",
+callp:"We get on <strong>Google Meet<\/strong> together, four times for 30 minutes &mdash; <strong>Day 2, 4, 6 and 7<\/strong>. You share your screen and I see exactly what is in front of you. I share mine too and show you step by step what to click. <b>You are not watching a video: we do it together, right then.<\/b>",
 g1:"<b>4 calls of 30 minutes, one to one<\/b>, at a time that suits us both.",
 g2:"<b>Written support every day<\/b> through the seven days. You do not wait for the next call to ask.",
 g3:"<b>4 PDF guides<\/b>, one per module, yours to keep.",
 g4:"<b>Ready-made templates:<\/b> first-contact messages, the proposal for the business, the agreement and the monthly report.",
 g5:"<b>The group of 10.<\/b> You see what is working for the others while the programme runs.",
 g6:"<b>One to one on choosing your niche.<\/b> You tell me what interests you and I tell you where it is worth going in.",
+g7:"<b>I help you land your first client.<\/b> We build the list of businesses together, write the message together, and I check your proposal before you send it.",
+g8:"<b>Tips and tricks from my own work.<\/b> What is working in the market right now, without paying for it in mistakes.",
 
 e5:"Your place",
 h2d:"Hold a place for &euro;50. The balance before your group starts.",
@@ -998,6 +1093,25 @@ in2:"<b>4 one-to-one calls of 30 minutes<\/b> with me &mdash; days 2, 4, 6 and 7
 in3:"<b>4 PDF guides<\/b>, one per part, yours for good",
 in4:"<b>Written support every day<\/b>, all seven days",
 in5:"<b>Ready templates:<\/b> messages, proposal, agreement, monthly report",
+in6:"<b>Help landing your first client<\/b>, right up to sending your first proposal",
+e5b:"After the 7 days",
+h2cl:"The group does not close when the program ends.",
+clp:"The real questions show up once you start working with real clients. You join the group for a small monthly fee and keep getting answers, tips and whatever is working in the market right now.",
+t1n:"Member", t1p:"per month &middot; cancel any time",
+t1a:"Private group with the other students",
+t1b:"Tips and tricks from me every week",
+t1c:"You ask inside the group and I answer there",
+t1d:"New PDFs and templates as they come out",
+t1e:"Meta changes before they hit you",
+t1cta:"Join the group <span class=\"ar\">&rarr;<\/span>",
+t2n:"VIP", t2p:"per month &middot; limited places",
+t2a:"<b>You talk to me directly.<\/b> You write, I answer.",
+t2b:"One live call a month on Google Meet",
+t2c:"I look over your clients' accounts",
+t2d:"I check your proposals before you send them",
+t2e:"Everything in Member",
+t2cta:"Ask for a VIP place <span class=\"ar\">&rarr;<\/span>",
+clnote:"The membership is separate from the &euro;497 and only starts if you want it. Stop whenever you like, no commitment.",
 cht:"Questions", chs:"Answers instantly",
 chf:"Automatic answers to common questions. Talk to me straight away on WhatsApp, or for anything else write to <a href=\"mailto:evzomethod@outlook.com\">evzomethod@outlook.com<\/a>."
 };
