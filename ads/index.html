@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EVZO — Μάθε να φέρνεις leads σε επιχειρήσεις και να πληρώνεσαι γι' αυτό</title>
+<title>EVZO | Μάθε να φέρνεις leads σε επιχειρήσεις και να πληρώνεσαι γι' αυτό</title>
 <meta name="description" content="Πρόγραμμα 7 ημερών, 100% online: μαθαίνεις να τρέχεις διαφημίσεις σε Facebook και Instagram, να βρίσκεις επιχειρήσεις που χρειάζονται leads και να τους προσφέρεις την υπηρεσία. 4 ζωντανές κλήσεις σε Google Meet, ένας προς έναν, μόνο εσύ κι εγώ. €497 συνολικά, κράτηση θέσης με €50. 746+ μαθητές από το 2018.">
 <meta name="keywords" content="lead generation Κύπρος, lead generation Ελλάδα, διαφημίσεις Facebook Κύπρος, διαφημίσεις Instagram Ελλάδα, δουλειά από το σπίτι, digital marketing Κύπρος, εκπαίδευση διαφημίσεων, πώς να γίνω media buyer, δικό μου εισόδημα online">
 <meta name="author" content="EVZO">
@@ -37,7 +37,7 @@
 <meta property="og:image" content="https://evzomethod.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="EVZO — μάθε να φέρνεις leads σε επιχειρήσεις">
+<meta property="og:image:alt" content="EVZO: μάθε να φέρνεις leads σε επιχειρήσεις">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://evzomethod.com/img/og.jpg">
 <meta name="twitter:title" content="Μάθε να φέρνεις leads σε επιχειρήσεις και να πληρώνεσαι γι' αυτό">
@@ -822,6 +822,37 @@ body.barup .chat{bottom:calc(84px + env(safe-area-inset-bottom))}
   .rv{opacity:1!important;transform:none!important;transition:none!important}
   .btn,.bar{transition:none!important}
 }
+
+/* ---- the week, drawn: seven days on a rail, four of them calls ---- */
+.week{margin:34px auto 0;max-width:var(--maxw)}
+.weekhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;margin:0 0 16px}
+.weekhead b{font-size:17px;letter-spacing:-.01em}
+.weekkey{display:flex;gap:16px;font-size:13px;color:var(--mut)}
+.weekkey span{display:inline-flex;align-items:center;gap:7px}
+.weekkey i{width:11px;height:11px;border-radius:50%;background:var(--line2);flex:none}
+.weekkey i.on{background:var(--green-l);box-shadow:0 0 0 3px rgba(42,122,91,.18)}
+.rail{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;
+  padding:26px 0 0}
+.rail::before{content:"";position:absolute;left:6%;right:6%;top:32px;height:2px;
+  background:linear-gradient(90deg,var(--line2),var(--green-l));border-radius:2px}
+.day{position:relative;text-align:center;display:grid;gap:9px;justify-items:center}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--paper2);
+  border:2px solid var(--line2);position:relative;z-index:1}
+.day.call .dot{background:var(--green-l);border-color:var(--green-l);
+  box-shadow:0 0 0 4px rgba(42,122,91,.16)}
+.dnum{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim)}
+.day.call .dnum{color:var(--green)}
+.dwhat{font-size:12.5px;line-height:1.35;color:var(--mut);min-height:2.7em}
+.dcall{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;
+  color:#fff;background:var(--green);border-radius:999px;padding:3px 9px}
+.weekfoot{margin:18px 0 0;font-size:14px;color:var(--mut);text-align:center}
+@media(max-width:720px){
+  .rail{grid-template-columns:repeat(4,1fr);gap:14px 8px;padding-top:18px}
+  .rail::before{display:none}
+  .dwhat{min-height:0;font-size:12px}
+}
 </style>
 
 <!-- Meta Pixel -->
@@ -1048,7 +1079,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
           λογαριασμό από το μηδέν.</p></li>
         <li><span class="day" data-t="d34">Μέρες 3–4</span>
           <b data-t="d34b">Ετοιμάζεις τη διαφήμιση και τη φόρμα</b>
-          <p data-t="d34p">Κείμενο, creative, φόρμα, καμπάνια — και πώς διαβάζεις πόσο σου
+          <p data-t="d34p">Κείμενο, creative, φόρμα, καμπάνια, και πώς διαβάζεις πόσο σου
           κοστίζει κάθε αίτημα.</p></li>
       </ul>
     </div>
@@ -1135,9 +1166,9 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
       <div>
         <h3 data-t="callh">Τι γίνεται στις τέσσερις ζωντανές κλήσεις</h3>
         <p data-t="callp">Μπαίνουμε μαζί σε <strong>Google Meet</strong>, τέσσερις φορές από 30
-        λεπτά — <strong>Μέρα 2, 4, 6 και 7</strong>. Μοιράζεσαι την οθόνη σου και βλέπω
+        λεπτά, <strong>Μέρα 2, 4, 6 και 7</strong>. Μοιράζεσαι την οθόνη σου και βλέπω
         ακριβώς τι έχεις μπροστά σου. Μοιράζομαι και τη δική μου και σου δείχνω βήμα-βήμα
-        τι να πατήσεις. <b>Δεν παρακολουθείς βίντεο: το κάνουμε μαζί, εκείνη τη στιγμή.</b></p>
+        τι να πατήσεις. <b>Δεν παρακολουθείς βίντεο. Το κάνουμε μαζί, ζωντανά.</b></p>
         <figure class="meet">
           <div class="meetbar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1196,6 +1227,28 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <p class="lede read" data-t="offp">Οι θέσεις είναι έως δέκα, γιατί μπαίνω σε κλήση μαζί
     σου και σου απαντάω ο ίδιος κάθε μέρα.</p>
 
+
+    <div class="week">
+      <div class="weekhead">
+        <b data-t="wkh">Οι επτά μέρες, με τη μία ματιά</b>
+        <span class="weekkey">
+          <span><i class="on"></i><span data-t="wkk1">Μέρα με κλήση</span></span>
+          <span><i></i><span data-t="wkk2">Μέρα που δουλεύεις μόνος</span></span>
+        </span>
+      </div>
+      <div class="rail">
+        <div class="day"><span class="dot"></span><span class="dnum" data-t="wd1">Μέρα 1</span><span class="dwhat" data-t="wdt1">PDF 1 και έρευνα</span></div>
+        <div class="day call"><span class="dot"></span><span class="dnum" data-t="wd2">Μέρα 2</span><span class="dwhat" data-t="wdt2">Στήνουμε τον λογαριασμό</span><span class="dcall" data-t="wdc">Κλήση</span></div>
+        <div class="day"><span class="dot"></span><span class="dnum" data-t="wd3">Μέρα 3</span><span class="dwhat" data-t="wdt3">PDF 2, γράφεις το copy</span></div>
+        <div class="day call"><span class="dot"></span><span class="dnum" data-t="wd4">Μέρα 4</span><span class="dwhat" data-t="wdt4">Η καμπάνια βγαίνει live</span><span class="dcall" data-t="wdc2">Κλήση</span></div>
+        <div class="day"><span class="dot"></span><span class="dnum" data-t="wd5">Μέρα 5</span><span class="dwhat" data-t="wdt5">PDF 3, βρίσκεις επιχειρήσεις</span></div>
+        <div class="day call"><span class="dot"></span><span class="dnum" data-t="wd6">Μέρα 6</span><span class="dwhat" data-t="wdt6">Στέλνεις τα πρώτα μηνύματα</span><span class="dcall" data-t="wdc3">Κλήση</span></div>
+        <div class="day call"><span class="dot"></span><span class="dnum" data-t="wd7">Μέρα 7</span><span class="dwhat" data-t="wdt7">PDF 4, τιμή και πρόταση</span><span class="dcall" data-t="wdc4">Κλήση</span></div>
+      </div>
+      <p class="weekfoot" data-t="wkf">Τέσσερις από τις επτά μέρες κλείνουν με κλήση μαζί
+      μου. Τις υπόλοιπες δουλεύεις, και με έχεις γραπτώς όλη μέρα.</p>
+    </div>
+
     <div class="pricebox">
       <div class="bignum"><b>€497</b><span data-t="totlab">συνολικά, για όλο το πρόγραμμα</span></div>
       <ul class="plines">
@@ -1208,7 +1261,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
         <h3 data-t="inclh">Τι παίρνεις για τα €497</h3>
         <ul>
           <li data-t="in1"><b>7 μέρες πρόγραμμα</b>, σε 4 ενότητες</li>
-          <li data-t="in2"><b>4 ιδιαίτερες κλήσεις 30 λεπτών</b> μαζί μου — Μέρα 2, 4, 6 και 7</li>
+          <li data-t="in2"><b>4 ιδιαίτερες κλήσεις 30 λεπτών</b> μαζί μου, Μέρα 2, 4, 6 και 7</li>
           <li data-t="in3"><b>4 PDF οδηγοί</b>, ένας ανά ενότητα, δικοί σου για πάντα</li>
           <li data-t="in4"><b>Γραπτή υποστήριξη κάθε μέρα</b> και τις επτά μέρες</li>
           <li data-t="in5"><b>Έτοιμα πρότυπα:</b> μηνύματα, πρόταση, συμφωνητικό, μηνιαία αναφορά</li>
@@ -1411,6 +1464,17 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 (function(){
 /* ---------------- english copy ---------------- */
 var EN = {
+  wkh:"The seven days, at a glance",
+  wkk1:"Day with a call", wkk2:"Day you work alone",
+  wd1:"Day 1", wdt1:"PDF 1 and research",
+  wd2:"Day 2", wdt2:"We set up the account", wdc:"Call",
+  wd3:"Day 3", wdt3:"PDF 2, you write the copy",
+  wd4:"Day 4", wdt4:"The campaign goes live", wdc2:"Call",
+  wd5:"Day 5", wdt5:"PDF 3, you find businesses",
+  wd6:"Day 6", wdt6:"You send the first messages", wdc3:"Call",
+  wd7:"Day 7", wdt7:"PDF 4, price and proposal", wdc4:"Call",
+  wkf:"Four of the seven days end on a call with me. The rest you work, and you have me in writing all day.",
+
 nav1:"See the programme",
 h1:"Tired of the <span class=\"ul\">9 to 5?<\/span>",
 hlead:"Same office every day, same salary, same bosses.",
@@ -1484,7 +1548,7 @@ hh1:"You learn to bring leads", hh1d:"Days 1&ndash;4",
 d12:"Days 1&ndash;2", d12b:"You pick a niche and set up the account",
 d12p:"Pick the niche, see what the competition is running, build the ad account from scratch.",
 d34:"Days 3&ndash;4", d34b:"You build the ad and the form",
-d34p:"Copy, creative, form, campaign &mdash; and how to read what each enquiry costs you.",
+d34p:"Copy, creative, form, campaign, and how to read what each enquiry costs you.",
 hh2:"You learn to sell and run the service", hh2d:"Days 5&ndash;7",
 d56:"Days 5&ndash;6", d56b:"You find businesses and prepare your offer",
 d56p:"Where to find them, which one needs leads, exactly what to write in the first message.",
@@ -1501,7 +1565,7 @@ sk2:"Marketing strategy and team direction",
 sk3:"Social media management and content strategy",
 sk4:"Shopify, video editing, graphic design",
 callh:"What happens on the four live calls",
-callp:"We get on <strong>Google Meet<\/strong> together, four times for 30 minutes &mdash; <strong>Day 2, 4, 6 and 7<\/strong>. You share your screen and I see exactly what is in front of you. I share mine too and show you step by step what to click. <b>You are not watching a video: we do it together, right then.<\/b>",
+callp:"We get on <strong>Google Meet<\/strong> together, four times for 30 minutes, <strong>Day 2, 4, 6 and 7<\/strong>. You share your screen and I see exactly what is in front of you. I share mine too and show you step by step what to click. <b>You are not watching a video. We do it together, live.<\/b>",
 g1:"<b>4 calls of 30 minutes, one to one<\/b>, at a time that suits us both.",
 g2:"<b>Written support every day<\/b> through the seven days. You do not wait for the next call to ask.",
 g5:"<b>One to one.<\/b> You share my time with nobody: the calls and the chat are yours.",
@@ -1555,7 +1619,7 @@ barsm:"holds your place &middot; &euro;497 total", barcta:"Hold a place",
 rwa:"WhatsApp", rtel:"Call me",
 inclh:"What &euro;497 gets you",
 in1:"<b>A 7-day programme<\/b>, in 4 parts",
-in2:"<b>4 one-to-one calls of 30 minutes<\/b> with me &mdash; days 2, 4, 6 and 7",
+in2:"<b>4 one-to-one calls of 30 minutes<\/b> with me, days 2, 4, 6 and 7",
 in3:"<b>4 PDF guides<\/b>, one per part, yours for good",
 in4:"<b>Written support every day<\/b>, all seven days",
 in5:"<b>Ready templates:<\/b> messages, proposal, agreement, monthly report",
