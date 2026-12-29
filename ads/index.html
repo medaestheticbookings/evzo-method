@@ -960,6 +960,81 @@ section:not(.hero) > .wrap > .lede + .read{text-align:center}
 /* this heading is longer than the rest and broke to three lines inside
    the shared 22ch cap, so it gets its own width and a fixed break */
 section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
+
+/* ================== depth ==================
+   Transforms only, no library and no extra bytes over the wire. Everything
+   here is skipped when the visitor has asked for reduced motion. */
+
+/* the phone stands in space rather than lying flat on the page */
+.jcol .phone{
+  transform:perspective(1400px) rotateY(13deg) rotateX(4deg) rotateZ(-1.2deg);
+  transform-origin:60% 50%;
+  box-shadow:0 2px 0 rgba(255,255,255,.1) inset,
+    38px 48px 90px -44px rgba(10,26,20,.72),
+    14px 18px 34px -22px rgba(10,26,20,.4);
+  transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.jcol .phone:hover{
+  transform:perspective(1400px) rotateY(6deg) rotateX(2deg) rotateZ(0) translateY(-6px)}
+
+/* the call window leans the other way, so the two read as a pair */
+.meet{
+  transform:perspective(1600px) rotateY(-7deg) rotateX(3deg);
+  transform-origin:70% 50%;
+  box-shadow:-30px 44px 86px -46px rgba(10,26,20,.85),
+    -10px 16px 30px -20px rgba(10,26,20,.45);
+  transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.meet:hover{transform:perspective(1600px) rotateY(-3deg) rotateX(1deg) translateY(-5px)}
+
+/* the four guide covers fan out, then lift one at a time */
+.gpack{perspective:1500px}
+.gcov{transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.2,.7,.3,1), box-shadow .5s ease;
+  box-shadow:0 26px 48px -32px rgba(10,26,20,.7)}
+.gcov:nth-child(1){transform:rotateY(9deg) rotateX(2deg)}
+.gcov:nth-child(2){transform:rotateY(4deg) rotateX(2deg)}
+.gcov:nth-child(3){transform:rotateY(-4deg) rotateX(2deg)}
+.gcov:nth-child(4){transform:rotateY(-9deg) rotateX(2deg)}
+.gcov:hover{transform:rotateY(0) rotateX(0) translateY(-10px) scale(1.035);
+  box-shadow:0 44px 72px -34px rgba(10,26,20,.8)}
+
+/* cards press back a little under the cursor instead of only changing colour */
+.psol,.tl li,.steps4 li,.tier{
+  transition:transform .4s cubic-bezier(.2,.7,.3,1), box-shadow .4s ease;
+  will-change:transform}
+.tl li:hover,.steps4 li:hover{
+  transform:translateY(-5px) rotateX(2.5deg);
+  box-shadow:0 28px 46px -28px rgba(23,32,28,.3)}
+.tier:hover{transform:translateY(-6px) scale(1.012)}
+
+/* the portrait follows the pointer a little, which is what makes a flat
+   photo read as an object with a front and a side */
+.portrait{perspective:1200px}
+.portrait img{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+.portrait.tilt img{transform:translate(-3%,-3%)
+  rotateY(var(--ty,0deg)) rotateX(var(--tx,0deg))}
+
+/* the price panel and the guide box gain a lit edge, which is what reads
+   as a surface catching light rather than a rectangle of colour */
+.pricebox{position:relative}
+.pricebox::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),transparent 42%);
+  mix-blend-mode:screen}
+
+@media(prefers-reduced-motion:reduce){
+  .jcol .phone,.meet,.gcov,.gcov:nth-child(1),.gcov:nth-child(2),
+  .gcov:nth-child(3),.gcov:nth-child(4),.portrait.tilt img{transform:none}
+  .jcol .phone,.meet,.gcov,.psol,.tl li,.steps4 li,.tier,.portrait img{
+    transition:none}
+}
+@media(max-width:860px){
+  .jcol .phone,.meet{transform:none}
+  .gcov:nth-child(1),.gcov:nth-child(2),.gcov:nth-child(3),.gcov:nth-child(4){
+    transform:none}
+}
+@media(hover:none){
+  .portrait.tilt img{transform:translate(-3%,-3%)}
+}
 </style>
 
 <!-- Meta Pixel -->
@@ -1956,6 +2031,40 @@ D.getElementById("chatx").addEventListener("click", function(){
   }
   on('[data-checkout], [data-checkout-full], .bar a', function(){
     fbq('track','InitiateCheckout');
+  });
+})();
+</script>
+
+<script>
+/* The portrait leans toward the pointer. Pointer events only, so it never
+   runs on touch; one rAF per frame, and it stops entirely if the visitor
+   has asked for less motion. */
+(function(){
+  var fig = document.querySelector(".portrait");
+  if (!fig) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover: hover)").matches) return;
+
+  var MAX = 6, frame = 0, tx = 0, ty = 0;
+
+  function paint(){
+    frame = 0;
+    fig.style.setProperty("--tx", tx.toFixed(2) + "deg");
+    fig.style.setProperty("--ty", ty.toFixed(2) + "deg");
+  }
+  function queue(){ if (!frame) frame = requestAnimationFrame(paint); }
+
+  fig.addEventListener("pointermove", function(e){
+    var r = fig.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    ty = ((e.clientX - r.left) / r.width  - 0.5) *  (MAX * 2);
+    tx = ((e.clientY - r.top ) / r.height - 0.5) * -(MAX * 2);
+    fig.classList.add("tilt");
+    queue();
+  });
+  fig.addEventListener("pointerleave", function(){
+    tx = 0; ty = 0; queue();
+    setTimeout(function(){ fig.classList.remove("tilt"); }, 450);
   });
 })();
 </script>
