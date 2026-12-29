@@ -836,22 +836,22 @@ body.barup .chat{bottom:calc(84px + env(safe-area-inset-bottom))}
   padding:26px 0 0}
 .rail::before{content:"";position:absolute;left:6%;right:6%;top:32px;height:2px;
   background:linear-gradient(90deg,var(--line2),var(--green-l));border-radius:2px}
-.day{position:relative;text-align:center;display:grid;gap:9px;justify-items:center}
-.dot{width:13px;height:13px;border-radius:50%;background:var(--paper2);
+.rail .day{position:relative;text-align:center;display:grid;gap:9px;justify-items:center}
+.rail .dot{width:13px;height:13px;border-radius:50%;background:var(--paper2);
   border:2px solid var(--line2);position:relative;z-index:1}
-.day.call .dot{background:var(--green-l);border-color:var(--green-l);
+.rail .day.call .dot{background:var(--green-l);border-color:var(--green-l);
   box-shadow:0 0 0 4px rgba(42,122,91,.16)}
-.dnum{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+.rail .dnum{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   color:var(--dim)}
-.day.call .dnum{color:var(--green)}
-.dwhat{font-size:12.5px;line-height:1.35;color:var(--mut);min-height:2.7em}
-.dcall{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;
+.rail .day.call .dnum{color:var(--green)}
+.rail .dwhat{font-size:12.5px;line-height:1.35;color:var(--mut);min-height:2.7em}
+.rail .dcall{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;
   color:#fff;background:var(--green);border-radius:999px;padding:3px 9px}
 .weekfoot{margin:18px 0 0;font-size:14px;color:var(--mut);text-align:center}
 @media(max-width:720px){
   .rail{grid-template-columns:repeat(4,1fr);gap:14px 8px;padding-top:18px}
   .rail::before{display:none}
-  .dwhat{min-height:0;font-size:12px}
+  .rail .dwhat{min-height:0;font-size:12px}
 }
 
 /* the week rail sits on the dark offer panel, so it needs its own palette:
@@ -861,13 +861,13 @@ body.barup .chat{bottom:calc(84px + env(safe-area-inset-bottom))}
 .offer .weekkey i{background:rgba(247,245,239,.26)}
 .offer .weekkey i.on{background:#6FE3AF;box-shadow:0 0 0 3px rgba(111,227,175,.22)}
 .offer .rail::before{background:linear-gradient(90deg,rgba(247,245,239,.22),#6FE3AF)}
-.offer .dot{background:#14543D;border-color:rgba(247,245,239,.4)}
-.offer .day.call .dot{background:#6FE3AF;border-color:#6FE3AF;
+.offer .rail .dot{background:#14543D;border-color:rgba(247,245,239,.4)}
+.offer .rail .day.call .dot{background:#6FE3AF;border-color:#6FE3AF;
   box-shadow:0 0 0 4px rgba(111,227,175,.2)}
-.offer .dnum{color:#9FC4B4}
-.offer .day.call .dnum{color:#FDFBF5}
-.offer .dwhat{color:#CBDED5}
-.offer .dcall{background:#6FE3AF;color:#0D3527}
+.offer .rail .dnum{color:#9FC4B4}
+.offer .rail .day.call .dnum{color:#FDFBF5}
+.offer .rail .dwhat{color:#CBDED5}
+.offer .rail .dcall{background:#6FE3AF;color:#0D3527}
 .offer .weekfoot{color:#B9D3C7}
 
 /* ================= hero, rebuilt around one focal point =================
@@ -944,6 +944,8 @@ section:not(.hero) > .wrap > .eyebrow::before{content:"";width:40px;height:1px;
 .offer > .wrap > .eyebrow::before{
   background:linear-gradient(270deg,rgba(247,245,239,.3),transparent)}
 .weekhead{justify-content:center;text-align:center}
+
+section:not(.hero) > .wrap > .lede + .read{text-align:center}
 </style>
 
 <!-- Meta Pixel -->
