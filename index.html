@@ -965,16 +965,16 @@ section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
    Transforms only, no library and no extra bytes over the wire. Everything
    here is skipped when the visitor has asked for reduced motion. */
 
-/* the phone stands in space rather than lying flat on the page */
+/* the phone sits square, with depth coming from the shadow alone */
 .jcol .phone{
-  transform:perspective(1400px) rotateY(13deg) rotateX(4deg) rotateZ(-1.2deg);
-  transform-origin:60% 50%;
   box-shadow:0 2px 0 rgba(255,255,255,.1) inset,
-    38px 48px 90px -44px rgba(10,26,20,.72),
-    14px 18px 34px -22px rgba(10,26,20,.4);
-  transition:transform .55s cubic-bezier(.2,.7,.3,1)}
-.jcol .phone:hover{
-  transform:perspective(1400px) rotateY(6deg) rotateX(2deg) rotateZ(0) translateY(-6px)}
+    0 40px 72px -38px rgba(10,26,20,.6),
+    0 14px 26px -18px rgba(10,26,20,.34);
+  transition:transform .4s cubic-bezier(.2,.7,.3,1), box-shadow .4s ease}
+.jcol .phone:hover{transform:translateY(-6px);
+  box-shadow:0 2px 0 rgba(255,255,255,.1) inset,
+    0 52px 84px -38px rgba(10,26,20,.66),
+    0 18px 30px -18px rgba(10,26,20,.38)}
 
 /* the call window leans the other way, so the two read as a pair */
 .meet{
@@ -1028,7 +1028,7 @@ section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
     transition:none}
 }
 @media(max-width:860px){
-  .jcol .phone,.meet{transform:none}
+  .meet{transform:none}
   .gcov:nth-child(1),.gcov:nth-child(2),.gcov:nth-child(3),.gcov:nth-child(4){
     transform:none}
 }
