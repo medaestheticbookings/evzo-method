@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="en-ie" href="https://evzomethod.com/en/">
 <link rel="alternate" hreflang="en-cy" href="https://evzomethod.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://evzomethod.com/">
-<link rel="icon" href="/img/evzo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/icon-512.png" sizes="512x512" type="image/png">
@@ -320,19 +320,12 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .pscol ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
 .pscol li{position:relative;padding-left:30px;font-size:16px;line-height:1.5;color:var(--ink2)}
 .pscol.sol li{color:#E4EDE8}
-.pscol li::before{content:"";position:absolute;left:0;top:3px;width:19px;height:19px;
-  border-radius:50%;background:#F2DEDB}
-.pscol.sol li::before{background:rgba(255,255,255,.14)}
-.pscol li::after{content:"";position:absolute;left:5.5px;top:8.5px;width:8px;height:8px;
-  border-top:2px solid #B4342A;border-right:2px solid #B4342A;
-  transform:rotate(45deg) skew(-8deg,-8deg);border-radius:1px}
-.pscol:not(.sol) li::after{width:9px;height:9px;left:5px;top:8px;border:0;
-  background:
-    linear-gradient(#B4342A,#B4342A) center/100% 2px no-repeat,
-    linear-gradient(#B4342A,#B4342A) center/2px 100% no-repeat;
-  transform:rotate(45deg)}
-.pscol.sol li::after{left:6px;top:7.5px;width:8px;height:4.5px;border:0;
-  border-left:2px solid #7FD1AC;border-bottom:2px solid #7FD1AC;transform:rotate(-45deg)}
+.pscol li::before{content:"";position:absolute;left:1px;top:9px;width:11px;height:2px;
+  border-radius:2px;background:#C2554A}
+.pscol.sol li::before{left:0;top:6px;width:9px;height:5px;height:5px;border-radius:0;
+  background:none;border-left:2.2px solid #7FD1AC;border-bottom:2.2px solid #7FD1AC;
+  transform:rotate(-45deg)}
+.pscol li::after{content:none}
 @media(max-width:760px){.ps{grid-template-columns:1fr;gap:14px}}
 
 /* ---------- flow ---------- */
