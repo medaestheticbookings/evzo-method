@@ -956,6 +956,10 @@ section:not(.hero) > .wrap > .lede + .read{text-align:center}
 .incl h3,.after h3{text-align:center}
 .bignum{text-align:center}
 .weekfoot{max-width:var(--read);margin-left:auto;margin-right:auto}
+
+/* this heading is longer than the rest and broke to three lines inside
+   the shared 22ch cap, so it gets its own width and a fixed break */
+section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
 </style>
 
 <!-- Meta Pixel -->
