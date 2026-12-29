@@ -1035,6 +1035,28 @@ section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
 @media(hover:none){
   .portrait.tilt img{transform:translate(-3%,-3%)}
 }
+
+/* ============== motion on scroll ==============
+   Content settles into place as it comes into view, and a few pieces drift
+   at their own speed while the page moves. No library: one observer and one
+   rAF-throttled scroll handler, both skipped for reduced motion. */
+.rv-in{opacity:0;transform:translate3d(0,26px,0);
+  transition:opacity .72s cubic-bezier(.2,.7,.25,1),
+             transform .72s cubic-bezier(.2,.7,.25,1)}
+.rv-in.seen{opacity:1;transform:none}
+.rv-in.d1{transition-delay:.07s}
+.rv-in.d2{transition-delay:.14s}
+.rv-in.d3{transition-delay:.21s}
+.rv-in.d4{transition-delay:.28s}
+
+/* pieces that drift as the page scrolls past them */
+.drift{will-change:transform;transform:translate3d(0,var(--drift,0px),0)}
+.portrait{will-change:transform}
+
+@media(prefers-reduced-motion:reduce){
+  .rv-in{opacity:1;transform:none;transition:none}
+  .drift{transform:none}
+}
 </style>
 
 <!-- Meta Pixel -->
@@ -2066,6 +2088,80 @@ D.getElementById("chatx").addEventListener("click", function(){
     tx = 0; ty = 0; queue();
     setTimeout(function(){ fig.classList.remove("tilt"); }, 450);
   });
+})();
+</script>
+
+<script>
+/* Reveal on enter, and a small parallax drift, in one rAF loop.
+   Everything below is a no-op when the visitor asks for reduced motion. */
+(function(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  /* --- what moves --- */
+  var reveal = [
+    ".hero .hpill", ".hero h1", ".herolead", ".herosub", ".facts", ".heroact",
+    ".portrait", ".band li", ".ps > *", ".steps4 li", ".journey",
+    ".half", ".gpack > *", ".bio", ".sup > *", ".pricebox", ".week",
+    ".tier", ".q", ".guidebox", ".close > .wrap > *"
+  ];
+  var seen = [];
+  reveal.forEach(function(sel){
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++){
+      var el = list[i];
+      if (el.classList.contains("rv-in")) continue;
+      el.classList.add("rv-in");
+      if (i && i < 5) el.classList.add("d" + i);
+      seen.push(el);
+    }
+  });
+
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add("seen");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    seen.forEach(function(el){ io.observe(el); });
+  } else {
+    seen.forEach(function(el){ el.classList.add("seen"); });
+  }
+
+  /* --- drift: a few pieces move at their own speed --- */
+  var drifters = [];
+  function addDrift(sel, rate){
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++){
+      list[i].classList.add("drift");
+      drifters.push({ el: list[i], rate: rate });
+    }
+  }
+  addDrift(".portrait figcaption", -0.045);
+  addDrift(".jcol .phone", -0.035);
+  addDrift(".meet", 0.03);
+  addDrift(".gpack .gcov:nth-child(odd)", -0.028);
+  addDrift(".gpack .gcov:nth-child(even)", 0.028);
+
+  var ticking = false, vh = window.innerHeight;
+  function frame(){
+    ticking = false;
+    for (var i = 0; i < drifters.length; i++){
+      var d = drifters[i];
+      var r = d.el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) continue;
+      var mid = r.top + r.height / 2;
+      var off = (mid - vh / 2) * d.rate;
+      d.el.style.setProperty("--drift", off.toFixed(1) + "px");
+    }
+  }
+  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function(){ vh = window.innerHeight; onScroll(); },
+    { passive: true });
+  frame();
 })();
 </script>
 </body>
