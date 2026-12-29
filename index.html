@@ -879,9 +879,9 @@ body.barup .chat{bottom:calc(84px + env(safe-area-inset-bottom))}
   .herogrid{grid-template-columns:1.05fr .95fr;gap:clamp(36px,4.6vw,72px);
     align-items:center}
 }
-.hero h1{font-size:clamp(46px,7.4vw,92px);line-height:.96;letter-spacing:-.045em;
-  margin:0 0 20px}
-@media(max-width:560px){.hero h1{font-size:clamp(40px,12.4vw,56px);line-height:1}}
+.hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.02;letter-spacing:-.04em;
+  margin:0 0 18px}
+@media(max-width:560px){.hero h1{font-size:clamp(33px,9.6vw,42px);line-height:1.04}}
 .herolead{font-size:clamp(18px,2.1vw,22px);max-width:26ch;color:var(--ink2)}
 .herosub{max-width:46ch;font-size:clamp(15px,1.6vw,17px);color:var(--mut);
   line-height:1.62}
@@ -927,6 +927,23 @@ body.barup .chat{bottom:calc(84px + env(safe-area-inset-bottom))}
   font-size:13.5px;color:var(--mut);display:inline-flex;align-items:center;gap:8px}
 .facts li::before{position:static;width:5px;height:5px;border:0;border-radius:50%;
   background:var(--green-l);transform:none;flex:none}
+
+/* ---- a section opens as one centred block, not a left heading over a
+        centred paragraph ---- */
+section:not(.hero) > .wrap > .eyebrow,
+section:not(.hero) > .wrap > h2,
+section:not(.hero) > .wrap > .lede,
+section:not(.hero) > .wrap > h2 + p{text-align:center}
+section:not(.hero) > .wrap > h2,
+section:not(.hero) > .wrap > .lede,
+section:not(.hero) > .wrap > h2 + p{margin-left:auto;margin-right:auto}
+section:not(.hero) > .wrap > h2{max-width:22ch}
+section:not(.hero) > .wrap > .eyebrow{display:flex;justify-content:center}
+section:not(.hero) > .wrap > .eyebrow::before{content:"";width:40px;height:1px;
+  background:linear-gradient(270deg,var(--line2),transparent)}
+.offer > .wrap > .eyebrow::before{
+  background:linear-gradient(270deg,rgba(247,245,239,.3),transparent)}
+.weekhead{justify-content:center;text-align:center}
 </style>
 
 <!-- Meta Pixel -->
@@ -984,8 +1001,6 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <figure class="portrait">
       <img src="/img/instructor.jpg" width="512" height="512" alt="Μάρκο Χριστοδούλου"
            fetchpriority="high" decoding="async">
-      <div class="hproof"><i></i><b data-t="hpb">€400–2.000+</b>
-        <span data-t="hps">τον μήνα, από μία επιχείρηση</span></div>
       <figcaption><b>Μάρκο Χριστοδούλου</b><span data-t="ptitle">Media Buyer · Κύπρος</span></figcaption>
     </figure>
   </div>
