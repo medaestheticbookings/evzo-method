@@ -853,6 +853,22 @@ body.barup .chat{bottom:calc(84px + env(safe-area-inset-bottom))}
   .rail::before{display:none}
   .dwhat{min-height:0;font-size:12px}
 }
+
+/* the week rail sits on the dark offer panel, so it needs its own palette:
+   on the paper tones it was dark ink on dark green, and vanished */
+.offer .weekhead b{color:#FDFBF5}
+.offer .weekkey{color:#B9D3C7}
+.offer .weekkey i{background:rgba(247,245,239,.26)}
+.offer .weekkey i.on{background:#6FE3AF;box-shadow:0 0 0 3px rgba(111,227,175,.22)}
+.offer .rail::before{background:linear-gradient(90deg,rgba(247,245,239,.22),#6FE3AF)}
+.offer .dot{background:#14543D;border-color:rgba(247,245,239,.4)}
+.offer .day.call .dot{background:#6FE3AF;border-color:#6FE3AF;
+  box-shadow:0 0 0 4px rgba(111,227,175,.2)}
+.offer .dnum{color:#9FC4B4}
+.offer .day.call .dnum{color:#FDFBF5}
+.offer .dwhat{color:#CBDED5}
+.offer .dcall{background:#6FE3AF;color:#0D3527}
+.offer .weekfoot{color:#B9D3C7}
 </style>
 
 <!-- Meta Pixel -->
