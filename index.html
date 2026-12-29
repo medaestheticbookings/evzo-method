@@ -869,6 +869,64 @@ body.barup .chat{bottom:calc(84px + env(safe-area-inset-bottom))}
 .offer .dwhat{color:#CBDED5}
 .offer .dcall{background:#6FE3AF;color:#0D3527}
 .offer .weekfoot{color:#B9D3C7}
+
+/* ================= hero, rebuilt around one focal point =================
+   The old one stacked six blocks of text beside a neat rounded photo, so
+   nothing led. Now: oversized headline, the portrait cut into a shape and
+   layered over a green slab, and one card of proof floating on top of it. */
+.herogrid{grid-template-columns:1fr;gap:38px}
+@media(min-width:900px){
+  .herogrid{grid-template-columns:1.05fr .95fr;gap:clamp(36px,4.6vw,72px);
+    align-items:center}
+}
+.hero h1{font-size:clamp(46px,7.4vw,92px);line-height:.96;letter-spacing:-.045em;
+  margin:0 0 20px}
+@media(max-width:560px){.hero h1{font-size:clamp(40px,12.4vw,56px);line-height:1}}
+.herolead{font-size:clamp(18px,2.1vw,22px);max-width:26ch;color:var(--ink2)}
+.herosub{max-width:46ch;font-size:clamp(15px,1.6vw,17px);color:var(--mut);
+  line-height:1.62}
+
+/* the portrait: a slab behind, the photo over it, both cut to the same shape */
+.portrait{position:relative;margin:0;isolation:isolate}
+.portrait::before{content:"";position:absolute;inset:auto -4% -5% 10%;height:88%;
+  z-index:0;border-radius:var(--r-xl) var(--r-xl) var(--r-xl) 72px;
+  background:linear-gradient(162deg,#1B6B4D,#0D3527);
+  box-shadow:0 44px 80px -46px rgba(13,53,39,.72)}
+.portrait::after{content:"";position:absolute;left:-7%;top:-6%;width:132px;height:132px;
+  z-index:0;border-radius:50%;background:rgba(42,122,91,.14);filter:blur(2px)}
+.portrait img{position:relative;z-index:1;width:100%;height:auto;display:block;
+  border-radius:var(--r-xl) var(--r-xl) var(--r-xl) 72px;
+  box-shadow:0 34px 64px -34px rgba(23,32,28,.6);transform:translate(-3%,-3%)}
+.portrait figcaption{position:relative;z-index:2;display:flex;flex-direction:column;
+  gap:2px;margin:-46px 0 0 6%;width:max-content;max-width:88%;
+  background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);
+  padding:12px 18px;box-shadow:var(--e2)}
+.portrait figcaption b{font-size:15.5px;letter-spacing:-.01em}
+.portrait figcaption span{font-size:12.5px;color:var(--mut);font-weight:600;
+  letter-spacing:.04em;text-transform:uppercase}
+
+/* the one piece of proof, floating over the picture */
+.hproof{position:absolute;z-index:3;right:-2%;top:12%;width:min(228px,62%);
+  background:var(--paper2);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:16px 18px;box-shadow:var(--e3)}
+.hproof b{display:block;font-size:clamp(23px,2.6vw,30px);letter-spacing:-.035em;
+  line-height:1.05;color:var(--green)}
+.hproof span{display:block;margin:5px 0 0;font-size:12.5px;line-height:1.45;
+  color:var(--mut);font-weight:600}
+.hproof i{display:block;width:30px;height:3px;border-radius:3px;margin:0 0 11px;
+  background:var(--green-l)}
+@media(max-width:560px){
+  .hproof{position:static;width:auto;margin:14px 0 0;box-shadow:var(--e2)}
+  .portrait img{transform:none}
+  .portrait::before{inset:auto -3% -4% 8%}
+}
+
+/* the three facts read as one quiet line, not three competing pills */
+.facts{gap:0;margin:22px 0 26px;align-items:center}
+.facts li{background:none;border:0;box-shadow:none;padding:0 16px 0 0;
+  font-size:13.5px;color:var(--mut);display:inline-flex;align-items:center;gap:8px}
+.facts li::before{position:static;width:5px;height:5px;border:0;border-radius:50%;
+  background:var(--green-l);transform:none;flex:none}
 </style>
 
 <!-- Meta Pixel -->
@@ -926,6 +984,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <figure class="portrait">
       <img src="/img/instructor.jpg" width="512" height="512" alt="Μάρκο Χριστοδούλου"
            fetchpriority="high" decoding="async">
+      <div class="hproof"><i></i><b data-t="hpb">€400–2.000+</b>
+        <span data-t="hps">τον μήνα, από μία επιχείρηση</span></div>
       <figcaption><b>Μάρκο Χριστοδούλου</b><span data-t="ptitle">Media Buyer · Κύπρος</span></figcaption>
     </figure>
   </div>
@@ -1478,7 +1538,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 <script>
 (function(){
 /* ---------------- english copy ---------------- */
-var EN = {
+var EN = { hpb:"&euro;400&ndash;2,000+", hps:"a month, from one business",
   wkh:"The seven days, at a glance",
   wkk1:"Day with a call", wkk2:"Day you work alone",
   wd1:"Day 1", wdt1:"PDF 1 and research",
