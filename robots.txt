@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /thanks/
 Disallow: /ads/
+Disallow: /video/
 Disallow: /delivery/
 
 Sitemap: https://evzomethod.com/sitemap.xml
