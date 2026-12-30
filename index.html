@@ -1001,6 +1001,24 @@ section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
   object-position:50% 18%;border-radius:12px;border:1px solid var(--line2);
   margin:0 0 16px}
 
+/* ---------- who your clients are ---------- */
+.who{background:var(--paper2)}
+.wgrid{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:14px;
+  grid-template-columns:1fr}
+@media(min-width:720px){.wgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.wgrid{grid-template-columns:1fr 1fr 1fr}}
+.wgrid li{display:grid;grid-template-columns:46px 1fr;align-items:center;
+  column-gap:14px;text-align:left;
+  padding:18px 20px;border-radius:14px;background:var(--paper);
+  border:1px solid var(--line);box-shadow:0 18px 30px -28px rgba(13,53,39,.45)}
+.wgrid .wi{grid-row:1/3;width:46px;height:46px;border-radius:12px;font-size:21px;
+  display:grid;place-items:center;background:rgba(20,84,61,.07);
+  border:1px solid rgba(20,84,61,.16)}
+.wgrid b{font-size:15.5px;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.wgrid i{font-style:normal;font-size:13px;color:var(--mut);line-height:1.4;margin-top:2px}
+.wnote{margin:26px auto 0;max-width:44ch;text-align:center;font-size:16px;
+  font-weight:700;color:var(--green2)}
+
 /* ---------- the explainer ---------- */
 .vid{background:var(--paper);padding:26px 0 0}
 .vcap{margin:16px auto 0;max-width:52ch;text-align:center;font-size:15.5px;
@@ -1317,6 +1335,26 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
       <p class="jnote" data-t="jnote"><strong>Παράδειγμα.</strong> Η επιχείρηση, τα ονόματα
       και τα τηλέφωνα είναι φανταστικά και δείχνουν μόνο πώς δουλεύει η ροή.</p>
     </div>
+  </div>
+</section>
+
+<!-- 2b. WHO YOU WORK WITH -->
+<section class="who">
+  <div class="wrap">
+    <span class="eyebrow" data-t="e2b">Οι πελάτες σου</span>
+    <h2 data-t="h2w">Με ποιον θα δουλέψεις</h2>
+    <p class="lede read" data-t="wp">Μικρές τοπικές επιχειρήσεις που ζουν από ραντεβού
+    και τηλέφωνα. Δεν χρειάζεται να ξέρεις τον κλάδο. Χρειάζεται να τους φέρνεις κόσμο.</p>
+    <ul class="wgrid">
+      <li><span class="wi">&#9986;</span><b data-t="w1">Κομμωτήρια &amp; barber</b><i data-t="w1s">ζουν από ραντεβού</i></li>
+      <li><span class="wi">&#128295;</span><b data-t="w2">Συνεργεία &amp; τεχνικοί</b><i data-t="w2s">κλιματισμός, υδραυλικοί, ηλεκτρολόγοι</i></li>
+      <li><span class="wi">&#127947;</span><b data-t="w3">Γυμναστήρια &amp; personal trainers</b><i data-t="w3s">θέλουν νέες εγγραφές κάθε μήνα</i></li>
+      <li><span class="wi">&#129701;</span><b data-t="w4">Ινστιτούτα &amp; αισθητική</b><i data-t="w4s">υψηλή αξία ανά πελάτη</i></li>
+      <li><span class="wi">&#127860;</span><b data-t="w5">Εστιατόρια &amp; καφετέριες</b><i data-t="w5s">κρατήσεις και delivery</i></li>
+      <li><span class="wi">&#127968;</span><b data-t="w6">Κτηματομεσίτες &amp; κατασκευές</b><i data-t="w6s">λίγα leads, μεγάλα ποσά</i></li>
+    </ul>
+    <p class="wnote" data-t="wn">Στην Κύπρο υπάρχουν χιλιάδες τέτοιες επιχειρήσεις.
+    Χρειάζεσαι δύο ή τρεις.</p>
   </div>
 </section>
 
@@ -1757,6 +1795,16 @@ st1:"years running ads",
 stc:"businesses I run ads for right now",
 std:"days from zero to your first campaign",
 ste:"live one to one calls with me",
+e2b:"Your clients",
+h2w:"Who you will be working with",
+wp:"Small local businesses that live on bookings and phone calls. You do not need to know their trade. You need to bring them people.",
+w1:"Hair and barber shops", w1s:"they live on bookings",
+w2:"Trades and technicians", w2s:"air conditioning, plumbers, electricians",
+w3:"Gyms and personal trainers", w3s:"they need new sign-ups every month",
+w4:"Beauty and aesthetics", w4s:"high value per client",
+w5:"Restaurants and cafes", w5s:"bookings and delivery",
+w6:"Estate agents and builders", w6s:"few leads, large amounts",
+wn:"Cyprus has thousands of businesses like these. You need two or three.",
 clih:"Businesses I have run ads for",
 e2:"The service",
 h2a:"How you get paid to bring leads",
