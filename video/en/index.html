@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVZO · How it works</title>
+<meta name="robots" content="noindex, follow">
+<style>
+:root{
+  --paper:#F7F5EF; --paper2:#FFFDF8; --paper3:#EFEBE0;
+  --ink:#17201C; --ink2:#3C4642; --mut:#5A6460;
+  --green:#14543D; --green2:#0E3D2C; --greenl:#2A7A5B;
+  --mint:#6FE3AF; --navy:#06101B;
+  --line:#E3DED1; --line2:#D3CCBB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);overflow:hidden;
+  font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+
+#fit{position:fixed;inset:0;overflow:hidden}
+#stage{width:1280px;height:720px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(58% 60% at 82% 10%, #E7F2EB 0%, transparent 60%),
+    radial-gradient(46% 50% at 6% 94%, #E4EFE7 0%, transparent 58%),
+    linear-gradient(168deg,#FBFAF5 0%, var(--paper) 55%, #F1EEE5 100%);
+  position:absolute;left:50%;top:50%;translate:-50% -50%;transform-origin:center}
+
+/* ---- 5. businesses ---- */
+.biz{display:grid;gap:16px;width:430px}
+.bcard{display:grid;grid-template-columns:54px 1fr;align-items:center;
+  column-gap:16px;row-gap:0;padding:18px 22px;border-radius:18px;
+  background:var(--paper2);border:1px solid var(--line);
+  box-shadow:0 28px 44px -30px rgba(13,53,39,.5);opacity:0}
+.bcard .bi{grid-row:1/3;width:54px;height:54px;border-radius:14px;
+  display:grid;place-items:center;font-size:25px;
+  background:rgba(20,84,61,.08);border:1px solid rgba(20,84,61,.16)}
+.bcard b{font:800 20px/1.2 "Segoe UI";color:var(--ink);letter-spacing:-.015em}
+.bcard i{font:600 14px/1.4 "Segoe UI";font-style:normal;color:var(--green2)}
+.sc.on .b1{animation:pop .7s cubic-bezier(.2,.8,.25,1) .25s forwards}
+.sc.on .b2{animation:pop .7s cubic-bezier(.2,.8,.25,1) .65s forwards}
+.sc.on .b3{animation:pop .7s cubic-bezier(.2,.8,.25,1) 1.05s forwards}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.95)}
+  to{opacity:1;transform:none}}
+
+/* ---- 6. the shop badge ---- */
+.loc{position:absolute;right:-18px;top:74px;z-index:4;
+  font:800 13px/1 "Segoe UI";letter-spacing:.08em;color:var(--navy);
+  background:var(--mint);border-radius:99px;padding:9px 15px;
+  box-shadow:0 16px 26px -16px rgba(13,53,39,.7);opacity:0}
+.sc.on .loc{animation:pop .6s cubic-bezier(.2,.8,.25,1) .7s forwards}
+
+/* ---- 7. the money ---- */
+.pay{width:470px;text-align:center;padding:34px 30px 28px;border-radius:24px;
+  background:linear-gradient(165deg,#15543E,#0D3527);
+  border:1px solid rgba(111,227,175,.28);
+  box-shadow:0 44px 64px -32px rgba(13,53,39,.9), inset 0 1px 0 rgba(255,255,255,.12)}
+.pk{display:block;font:800 12px/1 "Segoe UI";letter-spacing:.2em;color:var(--mint)}
+.pnum{display:block;margin:14px 0 4px;font:800 46px/1 "Segoe UI";
+  letter-spacing:-.035em;color:#fff}
+.psub{display:block;font:600 15px/1.5 "Segoe UI";font-style:normal;color:#A9CCBB}
+.chips{display:flex;justify-content:center;gap:9px;margin-top:22px}
+.chips span{font:700 13px/1 "Segoe UI";color:#0C2B1F;background:var(--mint);
+  border-radius:99px;padding:9px 14px;opacity:0}
+.sc.on .chips .c1{animation:pop .55s cubic-bezier(.2,.8,.25,1) 1.5s forwards}
+.sc.on .chips .c2{animation:pop .55s cubic-bezier(.2,.8,.25,1) 1.85s forwards}
+.sc.on .chips .c3{animation:pop .55s cubic-bezier(.2,.8,.25,1) 2.2s forwards}
+
+/* ---- 8. the week ---- */
+.week{width:490px}
+.rail{display:flex;justify-content:space-between;align-items:flex-end;
+  padding:0 4px 20px;position:relative}
+.rail::before{content:"";position:absolute;left:14px;right:14px;top:11px;height:2px;
+  background:var(--line2)}
+.rail .d{position:relative;display:grid;justify-items:center;gap:9px;
+  font:700 13px/1 "Segoe UI";color:var(--mut)}
+.rail .d i{width:24px;height:24px;border-radius:50%;background:#F7F5EF;
+  border:2px solid var(--line2);position:relative;z-index:2}
+.rail .d.on i{background:var(--green);border-color:var(--green)}
+.rail .d.on{color:var(--green2)}
+.mods{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mods li{padding:14px 18px;border-radius:14px;background:var(--paper2);
+  border:1px solid var(--line);font:700 16px/1.3 "Segoe UI";color:var(--ink);
+  box-shadow:0 20px 34px -28px rgba(13,53,39,.5);opacity:0;
+  position:relative;padding-left:44px}
+.mods li::before{content:"";position:absolute;left:19px;top:19px;width:9px;height:5px;
+  border-left:2.4px solid var(--green);border-bottom:2.4px solid var(--green);
+  transform:rotate(-45deg)}
+.sc.on .mods li:nth-child(1){animation:pop .6s cubic-bezier(.2,.8,.25,1) .4s forwards}
+.sc.on .mods li:nth-child(2){animation:pop .6s cubic-bezier(.2,.8,.25,1) .8s forwards}
+.sc.on .mods li:nth-child(3){animation:pop .6s cubic-bezier(.2,.8,.25,1) 1.2s forwards}
+.sc.on .mods li:nth-child(4){animation:pop .6s cubic-bezier(.2,.8,.25,1) 1.6s forwards}
+
+/* ---- 9. one to one ---- */
+.meet{width:480px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{aspect-ratio:4/3;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(165deg,#20362C,#14241D);
+  border:1px solid rgba(111,227,175,.22);position:relative;
+  box-shadow:0 34px 52px -32px rgba(13,53,39,.8)}
+.tile.me{border-color:var(--mint)}
+.av{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+  font:800 20px/1 "Segoe UI";letter-spacing:.04em}
+.av1{background:#3B5A4B;color:#CFE8DB}
+.av2{background:var(--mint);color:#0C2B1F;font-size:30px}
+.tile em{position:absolute;left:12px;bottom:11px;font-style:normal;
+  font:700 13px/1 "Segoe UI";color:#CFE8DB}
+.meetbar{margin-top:14px;display:flex;align-items:center;justify-content:center;
+  gap:10px;font:700 15px/1 "Segoe UI";color:var(--green2);
+  background:var(--paper2);border:1px solid var(--line);border-radius:99px;
+  padding:13px 20px;box-shadow:0 20px 34px -28px rgba(13,53,39,.5)}
+.dotlive{width:9px;height:9px;border-radius:50%;background:#C2554A}
+.sc.on .dotlive{animation:live 1.4s ease-in-out infinite}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* The drawings were built small and left a wide margin of blank paper on
+   every side. Each scene is scaled up to what its own height allows: the
+   phone is the tall one, so it takes the least. */
+#bot{scale:1.16}
+#sc5,#sc7,#sc8,#sc9{scale:1.26}
+#sc2,#sc6{scale:1.22}
+#sc3{scale:1.12}
+#sc4{scale:1.18}
+#sc1{scale:1.04}
+
+/* paper grain */
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(23,32,28,.022) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(23,32,28,.022) 0 1px,transparent 1px 3px)}
+
+/* ---------------- robot ---------------- */
+#bot{position:absolute;left:84px;bottom:214px;width:300px;height:360px;
+  perspective:1000px;z-index:5;
+  transition:transform 1.1s cubic-bezier(.22,.75,.25,1)}
+#botin{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  animation:bob 3.4s ease-in-out infinite;
+  transform:rotateY(14deg) rotateX(3deg);
+  transition:transform 1.1s cubic-bezier(.22,.75,.25,1)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+/* hover pad, so it floats instead of standing */
+.pad{position:absolute;left:50%;bottom:-18px;width:168px;height:34px;translate:-50% 0;
+  border-radius:50%;transform:rotateX(68deg);
+  background:radial-gradient(closest-side,rgba(111,227,175,.55),rgba(42,122,91,.12) 62%,transparent 78%);
+  animation:padp 3.4s ease-in-out infinite}
+@keyframes padp{0%,100%{scale:1;opacity:.9}50%{scale:.86;opacity:.55}}
+.shadow{position:absolute;left:50%;bottom:-34px;width:206px;height:28px;
+  translate:-50% 0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(20,84,61,.3),transparent 72%);
+  filter:blur(3px);animation:sh 3.4s ease-in-out infinite}
+@keyframes sh{0%,100%{scale:1 1;opacity:.8}50%{scale:.88 .84;opacity:.55}}
+
+/* antenna */
+.ant{position:absolute;left:50%;top:-4px;width:6px;height:48px;translate:-50% 0;
+  border-radius:4px;transform:translateZ(24px);
+  background:linear-gradient(90deg,#8B9C94,#D3DCD7 38%,#6E7F77)}
+.ant::after{content:"";position:absolute;left:-5px;bottom:-4px;width:16px;height:8px;
+  border-radius:4px;background:linear-gradient(180deg,#C9D2CD,#93A09A)}
+.antball{position:absolute;left:50%;top:-22px;width:28px;height:28px;translate:-50% 0;
+  border-radius:50%;transform:translateZ(28px);
+  background:radial-gradient(circle at 34% 28%,#EAFFF5,var(--mint) 44%,#1E9E73 100%);
+  box-shadow:0 0 22px rgba(111,227,175,.85), inset -4px -5px 9px rgba(0,60,40,.4);
+  animation:pulse 1.9s ease-in-out infinite}
+.antring{position:absolute;left:50%;top:-30px;width:44px;height:44px;translate:-50% 0;
+  border-radius:50%;border:2px solid rgba(111,227,175,.55);transform:translateZ(26px);
+  animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{scale:.4;opacity:.9}100%{scale:1.5;opacity:0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 16px rgba(111,227,175,.6),
+  inset -4px -5px 9px rgba(0,60,40,.4)}
+ 50%{box-shadow:0 0 36px rgba(111,227,175,1),inset -4px -5px 9px rgba(0,60,40,.4)}}
+
+/* head */
+.head{position:absolute;left:50%;top:40px;width:204px;height:164px;translate:-50% 0;
+  border-radius:48px;transform:translateZ(20px);
+  background:
+    radial-gradient(70% 55% at 28% 18%, rgba(255,255,255,.95), transparent 60%),
+    linear-gradient(152deg,#FFFFFF 0%,#F1F4F1 34%,#D4DBD7 72%,#BCC5C0 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255,255,255,.95),
+    inset -12px -16px 30px rgba(23,32,28,.18),
+    inset 12px 14px 22px rgba(255,255,255,.8),
+    0 30px 48px -22px rgba(13,53,39,.5)}
+.head::after{content:"";position:absolute;right:-14px;top:18px;width:24px;height:128px;
+  border-radius:0 28px 28px 0;transform:rotateY(44deg);transform-origin:left center;
+  background:linear-gradient(180deg,#BFC8C3,#9FAAA4)}
+/* panel seam and two bolts, so it reads as built */
+.seam{position:absolute;left:18px;right:18px;top:30px;height:2px;border-radius:2px;
+  transform:translateZ(22px);
+  background:linear-gradient(90deg,transparent,rgba(23,32,28,.16) 20%,rgba(23,32,28,.16) 80%,transparent)}
+.bolt{position:absolute;top:24px;width:11px;height:11px;border-radius:50%;
+  transform:translateZ(23px);
+  background:radial-gradient(circle at 34% 30%,#FFF,#AEB8B2 60%,#8B9690);
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.3)}
+.bolt.l{left:26px}.bolt.r{right:26px}
+
+/* ears */
+.ear{position:absolute;top:96px;width:26px;height:56px;border-radius:10px;
+  transform:translateZ(6px);
+  background:linear-gradient(160deg,#E7ECE9,#B8C2BC);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 8px 14px -8px rgba(13,53,39,.6)}
+.ear::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:12px;height:12px;border-radius:50%;background:var(--mint);
+  box-shadow:0 0 10px rgba(111,227,175,.9)}
+.ear.l{left:30px}.ear.r{right:30px}
+
+/* visor */
+.visor{position:absolute;left:50%;top:88px;width:156px;height:80px;translate:-50% 0;
+  border-radius:40px;transform:translateZ(30px);
+  background:linear-gradient(160deg,#17241E,var(--navy) 58%,#0A141C);
+  box-shadow:inset 0 3px 10px rgba(255,255,255,.16),
+    inset 0 -7px 16px rgba(0,0,0,.7), 0 5px 12px rgba(0,0,0,.25);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;gap:28px}
+/* scan lines inside the glass */
+.visor::after{content:"";position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(111,227,175,.09) 0 1px,transparent 1px 4px)}
+.visor::before{content:"";position:absolute;left:-30%;top:-70%;width:80%;height:220%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  transform:rotate(18deg);animation:sweep 5s ease-in-out infinite;z-index:2}
+@keyframes sweep{0%,62%{left:-40%}100%{left:120%}}
+.eye{width:28px;height:28px;border-radius:50%;position:relative;z-index:1;
+  background:radial-gradient(circle at 36% 30%,#F0FFF8,var(--mint) 48%,#20A478);
+  box-shadow:0 0 18px rgba(111,227,175,.95);
+  animation:blink 4.6s infinite}
+.eye::after{content:"";position:absolute;left:6px;top:5px;width:8px;height:8px;
+  border-radius:50%;background:rgba(255,255,255,.9)}
+@keyframes blink{0%,92%,100%{height:28px;opacity:1}95%{height:4px;opacity:.75}}
+
+/* neck */
+.neck{position:absolute;left:50%;top:196px;width:58px;height:24px;translate:-50% 0;
+  border-radius:8px;transform:translateZ(12px);
+  background:linear-gradient(180deg,#9EA9A4,#7E8A85);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+.neck i{position:absolute;left:4px;right:4px;height:3px;border-radius:3px;
+  background:rgba(23,32,28,.22)}
+.neck i:nth-child(1){top:7px}.neck i:nth-child(2){top:14px}
+
+/* body */
+.torso{position:absolute;left:50%;top:214px;width:182px;height:134px;translate:-50% 0;
+  border-radius:40px 40px 34px 34px;transform:translateZ(12px);
+  background:
+    radial-gradient(70% 50% at 28% 14%, rgba(255,255,255,.9), transparent 62%),
+    linear-gradient(152deg,#FFFFFF,#E8ECE9 42%,#C6CFCA);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.9),
+    inset -10px -14px 26px rgba(23,32,28,.18),
+    0 26px 40px -22px rgba(13,53,39,.45)}
+/* chest display, with a signal that keeps moving */
+.chest{position:absolute;left:50%;top:26px;width:98px;height:64px;translate:-50% 0;
+  border-radius:18px;background:linear-gradient(160deg,#143F30,var(--navy));
+  box-shadow:inset 0 2px 7px rgba(255,255,255,.14),0 4px 10px rgba(0,0,0,.25);
+  display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:12px 14px}
+.chest span{width:11px;border-radius:3px;background:var(--mint);
+  box-shadow:0 0 8px rgba(111,227,175,.8);animation:bars 1.3s ease-in-out infinite}
+.chest span:nth-child(1){height:14px;animation-delay:0s}
+.chest span:nth-child(2){height:24px;animation-delay:.16s}
+.chest span:nth-child(3){height:34px;animation-delay:.32s}
+.chest span:nth-child(4){height:20px;animation-delay:.48s}
+@keyframes bars{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.chest span{transform-origin:bottom}
+/* vents down the side of the body */
+.vent{position:absolute;top:104px;width:46px;height:3px;border-radius:3px;
+  background:rgba(23,32,28,.16)}
+.vent.a{left:26px}.vent.b{right:26px}
+
+/* arms, with a shoulder ball and an elbow */
+.sh{position:absolute;top:224px;width:36px;height:36px;border-radius:50%;
+  transform:translateZ(8px);
+  background:radial-gradient(circle at 34% 30%,#FFF,#C8D1CC 62%,#A4AEA9);
+  box-shadow:0 8px 14px -8px rgba(13,53,39,.6)}
+.sh.l{left:24px}.sh.r{right:24px}
+.arm{position:absolute;top:238px;width:30px;height:60px;border-radius:15px;
+  background:linear-gradient(160deg,#FFFFFF,#DCE2DE 55%,#B9C2BD);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 10px 16px -10px rgba(13,53,39,.5);
+  transform:translateZ(6px)}
+.armL{left:27px;transform-origin:50% 8px;rotate:12deg}
+.armR{right:27px;transform-origin:50% 8px;rotate:-10deg;
+  transition:rotate .9s cubic-bezier(.3,.8,.3,1)}
+.fore{position:absolute;left:50%;bottom:-54px;translate:-50% 0;
+  width:26px;height:58px;border-radius:13px;
+  background:linear-gradient(160deg,#F6F8F7,#CBD3CE 60%,#AEB8B3);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.85)}
+.elbow{position:absolute;left:50%;bottom:-6px;translate:-50% 0;width:22px;height:22px;
+  border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF,#BDC6C1)}
+.hand{position:absolute;left:50%;bottom:-18px;translate:-50% 0;width:34px;height:34px;
+  border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFF,#C4CDC8 64%,#A2ACA7);
+  box-shadow:inset -2px -3px 6px rgba(23,32,28,.22),0 6px 12px -6px rgba(13,53,39,.5)}
+.hand::after{content:"";position:absolute;left:50%;top:-7px;translate:-50% 0;
+  width:9px;height:16px;border-radius:5px;background:#D7DEDA}
+#bot.point .armR{rotate:-128deg}
+#bot.point2 .armR{rotate:-106deg}
+
+/* ---------------- scene area ---------------- */
+#scenes{position:absolute;right:76px;top:0;bottom:152px;width:720px;
+  display:grid;place-items:center;perspective:1200px}
+.sc{position:absolute;inset:0;display:grid;place-items:center;
+  opacity:0;transform:translateY(26px) scale(.96);
+  transition:opacity .62s ease, transform .62s cubic-bezier(.22,.75,.25,1)}
+.sc.on{opacity:1;transform:none}
+
+/* phone */
+.phone{width:286px;height:524px;border-radius:40px;position:relative;
+  background:linear-gradient(160deg,#20302A,var(--navy));
+  padding:14px 12px;
+  box-shadow:0 46px 70px -34px rgba(13,53,39,.65),
+    inset 0 2px 0 rgba(255,255,255,.14), 0 0 0 2px rgba(23,32,28,.1);
+  transform:rotateY(-11deg) rotateX(4deg)}
+.notch{position:absolute;left:50%;top:16px;translate:-50% 0;width:92px;height:9px;
+  border-radius:9px;background:#0A1218}
+.screen{width:100%;height:100%;border-radius:32px;background:var(--paper2);
+  overflow:hidden;position:relative;padding-top:30px}
+.fbbar{display:flex;align-items:center;gap:8px;padding:10px 14px;
+  border-bottom:1px solid var(--line)}
+.av{width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(150deg,var(--greenl),var(--green2))}
+.fbname{font:700 13px/1.2 "Segoe UI";color:var(--ink)}
+.fbspon{font:600 11px/1.2 "Segoe UI";color:var(--mut)}
+.adimg{height:166px;margin:10px 12px 0;border-radius:14px;position:relative;
+  background:linear-gradient(170deg,#D9E8E0,#BFD8CC);overflow:hidden}
+.ac{position:absolute;left:50%;top:48px;translate:-50% 0;width:168px;height:62px;
+  border-radius:10px;background:linear-gradient(170deg,#FFFFFF,#E6EBE8);
+  box-shadow:0 12px 20px -10px rgba(13,53,39,.5), inset 0 2px 0 #fff}
+.ac i{position:absolute;left:12px;right:12px;height:3px;border-radius:3px;
+  background:#D5DEDA}
+.ac i:nth-child(1){top:22px}.ac i:nth-child(2){top:31px}.ac i:nth-child(3){top:40px}
+.ac b{position:absolute;right:12px;top:8px;width:7px;height:7px;border-radius:50%;
+  background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.flow{position:absolute;left:50%;top:116px;translate:-50% 0;width:120px;height:52px}
+.flow span{position:absolute;left:50%;top:0;translate:-50% 0;
+  width:60px;height:60px;border:3px solid rgba(42,122,91,.5);
+  border-radius:50%;border-bottom-color:transparent;border-left-color:transparent;
+  rotate:135deg;animation:puff 2.1s ease-out infinite}
+.flow span:nth-child(2){animation-delay:.7s}
+.flow span:nth-child(3){animation-delay:1.4s}
+@keyframes puff{0%{scale:.4;opacity:0}25%{opacity:.9}100%{scale:1.5;opacity:0}}
+.adtxt{padding:12px 14px 0}
+.adtxt h4{font:800 17px/1.25 "Segoe UI";color:var(--ink);letter-spacing:-.01em}
+.adtxt p{font:400 13px/1.45 "Segoe UI";color:var(--mut);margin-top:5px}
+.adbtn{margin:12px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(170deg,var(--green),var(--green2));
+  font:800 14px/1 "Segoe UI";color:#EAF7F0;
+  box-shadow:0 10px 18px -10px rgba(13,53,39,.8)}
+.tap{position:absolute;left:142px;top:408px;width:40px;height:40px;border-radius:50%;
+  border:3px solid var(--mint);opacity:0}
+.sc.on .tap{animation:tap 1.6s ease-out .9s 2}
+@keyframes tap{0%{opacity:0;scale:.3}30%{opacity:1}100%{opacity:0;scale:1.9}}
+
+/* form card */
+.card{width:430px;border-radius:24px;background:var(--paper2);padding:28px 28px 24px;
+  border:1px solid var(--line);
+  box-shadow:0 40px 64px -34px rgba(13,53,39,.55), inset 0 2px 0 #fff;
+  transform:rotateY(-7deg) rotateX(3deg)}
+.card h4{font:800 22px/1.25 "Segoe UI";color:var(--ink);letter-spacing:-.015em}
+.card p.s{font:400 14px/1.5 "Segoe UI";color:var(--mut);margin:6px 0 18px}
+.fld{height:50px;border-radius:12px;border:1.5px solid var(--line2);
+  background:#fff;margin-bottom:11px;display:flex;align-items:center;padding:0 14px;
+  font:600 15px/1 "Segoe UI";color:var(--ink);overflow:hidden;white-space:nowrap}
+.fld em{font-style:normal;color:#A8B2AC;font-weight:500}
+.fld .typed{overflow:hidden;display:inline-block;width:0;vertical-align:bottom;
+  border-right:2px solid var(--greenl)}
+.sc.on .f1 .typed{animation:type1 1.1s steps(18) .5s forwards, caret .7s step-end 6}
+.sc.on .f2 .typed{animation:type2 1.0s steps(12) 1.9s forwards, caret .7s step-end 6}
+@keyframes type1{to{width:142px}}
+@keyframes type2{to{width:116px}}
+@keyframes caret{50%{border-color:transparent}}
+.sub{height:52px;border-radius:12px;display:grid;place-items:center;margin-top:6px;
+  background:linear-gradient(170deg,var(--green),var(--green2));
+  font:800 16px/1 "Segoe UI";color:#EAF7F0;
+  box-shadow:0 12px 20px -12px rgba(13,53,39,.9)}
+.sc.on .sub{animation:press .5s ease 3.2s}
+@keyframes press{40%{scale:.95;filter:brightness(1.15)}}
+
+/* lead card */
+.lead{position:absolute;width:360px;border-radius:20px;padding:20px 22px;
+  background:linear-gradient(165deg,#15543E,#0D3527);color:#EAF7F0;
+  border:1px solid rgba(111,227,175,.28);
+  box-shadow:0 36px 56px -28px rgba(13,53,39,.9), inset 0 1px 0 rgba(255,255,255,.12);
+  opacity:0}
+.lead .tag{display:inline-flex;align-items:center;gap:7px;
+  font:800 12px/1 "Segoe UI";letter-spacing:.1em;color:var(--navy);
+  background:var(--mint);border-radius:99px;padding:7px 12px}
+.lead h5{font:800 21px/1.3 "Segoe UI";margin:13px 0 3px;letter-spacing:-.01em}
+.lead span{font:600 15px/1.5 "Segoe UI";color:#A9CCBB;display:block}
+#lead2{z-index:9;left:34px;top:246px}
+.sc.on #lead2{animation:rise .9s cubic-bezier(.2,.8,.25,1) 3.6s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.94)}
+  to{opacity:1;transform:translateY(74px) scale(1)}}
+
+/* shop */
+.shop{width:360px;position:relative}
+.sign{height:56px;border-radius:14px 14px 0 0;display:grid;place-items:center;
+  background:linear-gradient(170deg,var(--green),var(--green2));
+  font:800 15px/1 "Segoe UI";letter-spacing:.12em;color:var(--mint)}
+.awn{height:30px;background:repeating-linear-gradient(90deg,
+  var(--mint) 0 26px,#F7F5EF 26px 52px);
+  clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.front{height:190px;border-radius:0 0 16px 16px;background:linear-gradient(170deg,#FFFDF8,#E9EDEA);
+  border:1px solid var(--line);border-top:0;position:relative;
+  box-shadow:0 36px 56px -32px rgba(13,53,39,.5)}
+.win{position:absolute;left:24px;top:28px;width:140px;height:98px;border-radius:10px;
+  background:linear-gradient(150deg,#CFE2D8,#AFCCBE);box-shadow:inset 0 3px 8px rgba(0,0,0,.14)}
+.door{position:absolute;right:30px;top:28px;width:84px;height:134px;border-radius:8px 8px 0 0;
+  background:linear-gradient(170deg,#DDE4E0,#C3CCC7);box-shadow:inset 0 3px 8px rgba(0,0,0,.12)}
+.door::after{content:"";position:absolute;left:11px;top:50%;width:8px;height:8px;
+  border-radius:50%;background:var(--greenl)}
+.buzz{position:absolute;right:-78px;top:36px;width:116px;height:206px;border-radius:22px;
+  background:linear-gradient(160deg,#20302A,var(--navy));padding:8px 7px;
+  box-shadow:0 26px 40px -22px rgba(13,53,39,.75);
+  transform:rotate(7deg)}
+.buzz .bs{width:100%;height:100%;border-radius:16px;background:var(--paper2);
+  display:grid;place-items:center;padding:8px;text-align:center}
+.buzz b{font:800 11px/1.3 "Segoe UI";color:var(--green)}
+.sc.on .buzz{animation:buzz .5s ease 4.2s 3}
+@keyframes buzz{25%{transform:rotate(3deg) translateX(-4px)}
+  75%{transform:rotate(11deg) translateX(4px)}}
+.fly{position:absolute;left:-230px;top:60px;width:230px;border-radius:16px;padding:14px 16px;
+  background:linear-gradient(165deg,#15543E,#0D3527);color:#EAF7F0;opacity:0;
+  border:1px solid rgba(111,227,175,.3);
+  box-shadow:0 26px 40px -22px rgba(13,53,39,.9)}
+.fly .tag{font:800 10px/1 "Segoe UI";letter-spacing:.1em;color:var(--navy);
+  background:var(--mint);border-radius:99px;padding:5px 9px;display:inline-block}
+.fly h5{font:800 15px/1.3 "Segoe UI";margin:9px 0 2px}
+.fly span{font:600 12px/1.4 "Segoe UI";color:#A9CCBB}
+.sc.on .fly{animation:fly 2.1s cubic-bezier(.3,.7,.3,1) 2.2s forwards}
+@keyframes fly{
+  0%{opacity:0;transform:translate(0,0) scale(1)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(560px,-18px) scale(.42)}}
+
+/* end card */
+.endc{text-align:center}
+.endmark{width:132px;height:132px;border-radius:30px;margin:0 auto 26px;
+  background:var(--navy);display:grid;place-items:center;
+  box-shadow:0 34px 54px -26px rgba(13,53,39,.8);
+  transform:rotateY(-10deg) rotateX(6deg)}
+.endmark b{font:900 30px/.95 "Segoe UI";letter-spacing:.04em;display:block;text-align:center}
+.endmark b i{font-style:normal;color:#fff;display:block}
+.endmark b u{text-decoration:none;color:var(--mint);display:block}
+.endc h3{font:900 46px/1.1 "Segoe UI";color:var(--ink);letter-spacing:-.03em}
+.endc p{font:600 22px/1.5 "Segoe UI";color:var(--greenl);margin-top:12px}
+.endurl{display:inline-block;margin-top:22px;border-radius:99px;padding:14px 30px;
+  background:linear-gradient(170deg,var(--green),var(--green2));
+  font:800 20px/1 "Segoe UI";color:var(--mint);letter-spacing:.02em;
+  box-shadow:0 18px 30px -16px rgba(13,53,39,.9)}
+
+/* ---------------- captions ---------------- */
+#cap{position:absolute;left:0;right:0;bottom:38px;display:grid;place-items:center;
+  padding:0 70px;z-index:8}
+#cap div{max-width:1000px;text-align:center;
+  font:800 34px/1.35 "Segoe UI";letter-spacing:-.02em;color:var(--ink);
+  background:rgba(247,245,239,.86);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:18px;padding:16px 28px;
+  box-shadow:0 18px 34px -20px rgba(13,53,39,.45);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .4s ease, transform .4s cubic-bezier(.2,.8,.3,1)}
+#cap div.on{opacity:1;transform:none}
+#cap em{font-style:normal;color:var(--greenl)}
+
+/* ---------------- controls ---------------- */
+#ui{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:30;max-width:96vw;
+  display:flex;flex-direction:column;align-items:stretch;gap:10px;
+  background:rgba(10,15,13,.82);border:1px solid rgba(111,227,175,.25);
+  border-radius:18px;padding:14px 18px;backdrop-filter:blur(8px);
+  transition:opacity .35s ease}
+body.playing #ui{opacity:0;pointer-events:none}
+#ui button{appearance:none;border:0;cursor:pointer;border-radius:12px;
+  padding:13px 24px;font:800 16px/1 "Segoe UI";
+  background:var(--mint);color:var(--navy)}
+#ui button.alt{background:transparent;color:#CFE6DA;border:1px solid rgba(207,230,218,.35)}
+#ui button.hot{background:#E8513F;color:#fff;box-shadow:0 0 0 0 rgba(232,81,63,.7);
+  animation:beat 2s ease-out infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(232,81,63,.65)}
+  70%{box-shadow:0 0 0 16px rgba(232,81,63,0)}100%{box-shadow:0 0 0 0 rgba(232,81,63,0)}}
+#ui .uirow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+#ui label{font:600 13px/1.4 "Segoe UI";color:#CFE6DA;display:flex;align-items:center;gap:8px}
+#vstate{font:700 13px/1.4 "Segoe UI";color:var(--mint)}
+
+/* one row per spoken line: record it, hear it, record it again */
+#lines{display:grid;gap:6px;max-height:40vh;overflow:auto;padding:4px 2px}
+.lrow{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(207,230,218,.16);
+  border-radius:12px;padding:8px 10px}
+.lrow.ok{border-color:rgba(111,227,175,.5);background:rgba(111,227,175,.08)}
+.lrow .n{font:800 13px/1 "Segoe UI";color:#8FB3A3;text-align:center}
+.lrow .tx{font:600 13.5px/1.4 "Segoe UI";color:#E6F2EC;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow button{padding:8px 12px;font:800 12.5px/1 "Segoe UI";border-radius:9px}
+.lrow .r{background:#E8513F;color:#fff}
+.lrow.ok .r{background:transparent;color:#CFE6DA;border:1px solid rgba(207,230,218,.4)}
+.lrow .p{background:transparent;color:#CFE6DA;border:1px solid rgba(207,230,218,.3)}
+#ui input[type=file]{font:500 12px/1 "Segoe UI";color:#CFE6DA;max-width:220px}
+/* teleprompter and countdown, both only on screen while recording */
+#prompt{position:absolute;inset:0;z-index:20;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:rgba(247,245,239,.94);padding:0 90px;text-align:center}
+body.recording #prompt{display:flex}
+#prompt .pin{font:800 15px/1 "Segoe UI";letter-spacing:.18em;color:#C2554A}
+#prompt .pnow{font:900 46px/1.28 "Segoe UI";letter-spacing:-.03em;color:var(--ink);
+  max-width:980px;min-height:120px}
+#prompt .pnext{font:600 24px/1.4 "Segoe UI";color:#9AA7A1;max-width:860px}
+#prompt .pbar{width:520px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+#prompt .pbar i{display:block;height:100%;width:0;border-radius:6px;
+  background:linear-gradient(90deg,var(--greenl),var(--mint))}
+#pstop{appearance:none;border:0;cursor:pointer;border-radius:12px;padding:15px 30px;
+  font:800 17px/1 "Segoe UI";background:var(--green);color:#EAF7F0}
+#go{position:fixed;inset:0;z-index:40;border:0;cursor:pointer;width:100%;height:100%;
+  display:grid;place-items:start stretch;align-content:start;
+  background:transparent;font:inherit;color:#fff;transition:opacity .4s ease}
+#go .bar{display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:13px 20px;background:var(--green);
+  box-shadow:0 14px 30px -16px rgba(8,34,24,.6);transition:filter .2s ease}
+#go svg{width:21px;height:21px;flex:none}
+#go b{font-size:16px;font-weight:800;letter-spacing:-.015em}
+#go i{font-style:normal;font-size:15px;font-weight:600;color:#BFE9D6}
+#go:hover .bar{filter:brightness(1.12)}
+#go.off{opacity:0;pointer-events:none}
+#count{position:absolute;inset:0;z-index:25;display:none;place-items:center;
+  background:rgba(247,245,239,.96)}
+body.counting #count{display:grid}
+#count b{font:900 190px/1 "Segoe UI";color:var(--green);letter-spacing:-.05em}
+
+#hint{position:fixed;right:18px;top:16px;z-index:30;
+  font:600 12px/1.5 "Segoe UI";color:rgba(207,230,218,.75);text-align:right}
+body.playing #hint{opacity:0}
+</style>
+</head>
+<body>
+
+<div id="fit">
+<div id="stage">
+
+  <!-- robot -->
+  <div id="bot">
+    <div id="botin">
+      <span class="ant"></span><span class="antring"></span><span class="antball"></span>
+
+      <div class="head">
+        <span class="seam"></span><span class="bolt l"></span><span class="bolt r"></span>
+        <div class="visor"><span class="eye"></span><span class="eye"></span></div>
+      </div>
+      <span class="ear l"></span><span class="ear r"></span>
+
+      <div class="neck"><i></i><i></i></div>
+
+      <div class="torso">
+        <div class="chest"><span></span><span></span><span></span><span></span></div>
+        <span class="vent a"></span><span class="vent b"></span>
+      </div>
+
+      <span class="sh l"></span><span class="sh r"></span>
+      <div class="arm armL"><span class="elbow"></span><span class="fore"><span class="hand"></span></span></div>
+      <div class="arm armR"><span class="elbow"></span><span class="fore"><span class="hand"></span></span></div>
+
+      <div class="pad"></div>
+      <div class="shadow"></div>
+    </div>
+  </div>
+
+  <!-- scenes -->
+  <div id="scenes">
+
+    <!-- 1. the ad on a phone -->
+    <div class="sc" id="sc1">
+      <div class="phone">
+        <span class="notch"></span>
+        <div class="screen">
+          <div class="fbbar">
+            <span class="av"></span>
+            <span><span class="fbname">Limassol Cooling &amp; Air Con</span><br>
+            <span class="fbspon">Sponsored</span></span>
+          </div>
+          <div class="adimg">
+            <div class="ac"><i></i><i></i><i></i><b></b></div>
+            <div class="flow"><span></span><span></span><span></span></div>
+          </div>
+          <div class="adtxt">
+            <h4>Air con installation<br>in Limassol</h4>
+            <p>Same-day technician. Leave your number and we call you.</p>
+          </div>
+          <div class="adbtn">Send message</div>
+        </div>
+        <span class="tap"></span>
+      </div>
+    </div>
+
+    <!-- 2. the form, then the request -->
+    <div class="sc" id="sc2">
+      <div style="position:relative">
+        <div class="card">
+          <h4>I need a technician</h4>
+          <p class="s">Two fields. Nothing else.</p>
+          <div class="fld f1"><span class="typed">Andreas P.</span></div>
+          <div class="fld f2"><span class="typed">99 123456</span></div>
+          <div class="sub">Send</div>
+        </div>
+        <div class="lead" id="lead2">
+          <span class="tag">NEW REQUEST</span>
+          <h5>Andreas P. · 99 123456</h5>
+          <span>Limassol · Air con install</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. it lands at the business -->
+    <div class="sc" id="sc3">
+      <div class="shop">
+        <div class="sign">COOLING &amp; AIR CON</div>
+        <div class="awn"></div>
+        <div class="front">
+          <span class="win"></span><span class="door"></span>
+          <div class="buzz"><div class="bs"><b>NEW<br>REQUEST</b></div></div>
+        </div>
+        <div class="fly">
+          <span class="tag">NEW REQUEST</span>
+          <h5>Andreas P.</h5>
+          <span>99 123456 · Limassol</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. every business wants the same thing -->
+    <div class="sc" id="sc5">
+      <div class="biz">
+        <div class="bcard b1"><span class="bi">&#9986;</span><b>Hair salon</b><i>wants customers</i></div>
+        <div class="bcard b2"><span class="bi">&#128295;</span><b>Garage</b><i>wants customers</i></div>
+        <div class="bcard b3"><span class="bi">&#127947;</span><b>Gym</b><i>wants customers</i></div>
+      </div>
+    </div>
+
+    <!-- 6. one technician in Limassol -->
+    <div class="sc" id="sc6">
+      <div class="shop">
+        <div class="sign">COOLING &amp; AIR CON</div>
+        <div class="awn"></div>
+        <div class="front">
+          <span class="win"></span><span class="door"></span>
+        </div>
+        <div class="loc">Limassol</div>
+      </div>
+    </div>
+
+    <!-- 7. what a business pays -->
+    <div class="sc" id="sc7">
+      <div class="pay">
+        <span class="pk">WHAT YOU EARN</span>
+        <b class="pnum">&euro;400 &ndash; &euro;2.000</b>
+        <i class="psub">a month, from one business</i>
+        <div class="chips">
+          <span class="c1">Client 1</span>
+          <span class="c2">Client 2</span>
+          <span class="c3">Client 3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. seven days -->
+    <div class="sc" id="sc8">
+      <div class="week">
+        <div class="rail">
+          <span class="d"><i></i>1</span>
+          <span class="d on"><i></i>2</span>
+          <span class="d"><i></i>3</span>
+          <span class="d on"><i></i>4</span>
+          <span class="d"><i></i>5</span>
+          <span class="d on"><i></i>6</span>
+          <span class="d on"><i></i>7</span>
+        </div>
+        <ul class="mods">
+          <li>Your first campaign</li>
+          <li>How to find businesses</li>
+          <li>What to say to close them</li>
+          <li>How to charge every month</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 9. one to one -->
+    <div class="sc" id="sc9">
+      <div class="meet">
+        <div class="tiles">
+          <div class="tile"><span class="av av1">YOU</span></div>
+          <div class="tile me"><span class="av av2">M</span><em>Marco</em></div>
+        </div>
+        <div class="meetbar"><span class="dotlive"></span>Live · one to one</div>
+      </div>
+    </div>
+
+    <!-- 4. end card -->
+    <div class="sc" id="sc4">
+      <div class="endc">
+        <div class="endmark"><b><i>EV</i><u>ZO</u></b></div>
+        <h3>This is lead generation.</h3>
+        <p>You learn it in 7 days.</p>
+        <div class="endurl">evzomethod.com</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="cap"><div id="captext"></div></div>
+
+</div>
+</div>
+
+<button id="go" aria-label="Turn the sound on">
+  <span class="bar">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4zM14 2.2v2.1c3.4.9 6 4 6 7.7s-2.6 6.8-6 7.7v2.1c4.6-.9 8-5 8-9.8s-3.4-8.9-8-9.8z"/></svg>
+    <b>The video has started</b>
+    <i>· tap here to turn the sound on</i>
+  </span>
+</button>
+
+<audio id="own" preload="auto" src="/video/en/foni.mp3"></audio>
+
+<script>
+/* ------------------------------------------------------------------
+   EVZO explainer. One file, no network. The timeline is a fixed clock:
+   captions, scenes and speech all hang off it, so a recording always
+   comes out the same length whatever the voice does.
+   ------------------------------------------------------------------ */
+
+/* The times below were measured off foni.mp3 itself: the gaps between
+   sentences in the recording, not guesses, so a caption lands on the
+   sentence it belongs to. */
+var SCRIPT = [
+  { t:  0.00, s: 1, cap: "Most businesses want <em>the same thing</em>." },
+  { t:  1.92, s: 1, cap: "<em>More customers.</em>" },
+  { t:  3.38, s: 1, cap: "At EVZO you learn to bring them in with ads, and <em>to charge for it</em>." },
+  { t:  8.64, s: 1, cap: "Let me show you <em>how it works</em>." },
+  { t: 10.22, s: 2, cap: "A technician in Limassol wants <em>more jobs</em>." },
+  { t: 13.84, s: 3, cap: "You run one ad on <em>Facebook</em> or <em>Instagram</em>." },
+  { t: 16.58, s: 4, cap: "Anyone who wants a quote <em>leaves their number</em>." },
+  { t: 19.10, s: 5, cap: "You send it to the technician. He calls, <em>you charge every month</em>." },
+  { t: 29.18, s: 6, cap: "One business pays <em>€400 to €2,000 a month</em>." },
+  { t: 31.50, s: 6, cap: "And you do not have to have <em>only one</em>." },
+  { t: 35.46, s: 7, cap: "At EVZO you learn it all <em>in seven days</em>." },
+  { t: 39.30, s: 7, cap: "First campaign, finding businesses, and <em>what to say</em>." },
+  { t: 42.18, s: 8, cap: "Live, <em>one to one</em>. Just you and me." },
+  { t: 44.48, s: 9, cap: "Press <em>Hold your seat</em>." }
+];
+var END = 48.7;
+
+var stage = document.getElementById("stage");
+var bot   = document.getElementById("bot");
+var botin = document.getElementById("botin");
+var cap   = document.getElementById("captext");
+var own   = document.getElementById("own");
+/* scene order on screen, not the order the markup happens to sit in */
+var scs   = [null].concat(
+  ["sc5","sc6","sc1","sc2","sc3","sc7","sc8","sc9","sc4"]
+    .map(function(id){ return document.getElementById(id); }));
+
+/* fit the 1280x720 stage to whatever window it is recorded in */
+function fit(){
+  var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  stage.style.transform = "scale(" + k + ")";
+}
+fit(); window.addEventListener("resize", fit);
+
+/* --- Greek speech, if the machine has a Greek voice --- */
+var elVoice = null;
+function pickVoice(){
+  var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  for (var i = 0; i < vs.length; i++) {
+    if ((vs[i].lang || "").toLowerCase().indexOf("el") === 0) { elVoice = vs[i]; return; }
+  }
+}
+if (window.speechSynthesis) {
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function say(text){
+  if (hasOwnAudio || !window.speechSynthesis) return;   /* the recording is the voice */
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "el-GR";
+  if (elVoice) u.voice = elVoice;
+  u.rate = 0.98; u.pitch = 1.0;
+  speechSynthesis.speak(u);
+}
+
+/* --- your own voice, one line at a time -------------------------
+   Recording the whole thing in one take means one fluffed word costs
+   the lot. So each line is its own clip: record it, hear it, record it
+   again until it is right. When every line is in, the timeline is
+   rebuilt from how long YOU actually took, so nothing overlaps and the
+   captions sit exactly on the words. */
+
+var MODE = "file";                /* the recorded Greek voice ships with the page */
+var TIMES = SCRIPT.map(function(l){ return l.t; });
+var hasOwnAudio = true;          /* foni.webm is the soundtrack */
+
+/* --- the clock --- */
+var t0 = 0, raf = 0, idx = 0, running = false;
+
+var LAST = 9;   /* the end card */
+
+function setScene(n){
+  for (var i = 1; i < scs.length; i++) scs[i].classList.toggle("on", i === n);
+  /* the robot turns to whatever it is pointing at, and steps aside at the end */
+  var high = (n === 3 || n === 6 || n === 8);
+  bot.classList.toggle("point",  n !== LAST && !high);
+  bot.classList.toggle("point2", n !== LAST && high);
+  if (n === LAST) bot.classList.remove("point", "point2");
+  botin.style.transform = n === LAST
+    ? "rotateY(0deg) rotateX(2deg) scale(.92)"
+    : "rotateY(" + (high ? 20 : 14) + "deg) rotateX(3deg)";
+  bot.style.transform = n === LAST ? "translateX(-38px) scale(.88)" : "none";
+}
+
+function showCap(html){
+  cap.classList.remove("on");
+  setTimeout(function(){ cap.innerHTML = html; cap.classList.add("on"); }, 180);
+}
+
+function frame(){
+  raf = requestAnimationFrame(frame);
+  var now = (MODE === "file" && !own.paused) ? own.currentTime
+          : (performance.now() - t0) / 1000;
+  while (idx < SCRIPT.length && now >= TIMES[idx]) {
+    var L = SCRIPT[idx];
+    setScene(L.s); showCap(L.cap);
+    idx++;
+  }
+  if (now >= END) stop();
+}
+
+function start(){
+  if (running) return;
+  running = true;
+  idx = 0; cap.classList.remove("on");
+  document.body.classList.add("playing");
+  for (var i = 1; i < scs.length; i++) scs[i].classList.remove("on");
+  if (window.speechSynthesis) speechSynthesis.cancel();
+
+  /* let the first frame be clean paper for a moment */
+  setTimeout(function(){
+    t0 = performance.now();
+    if (MODE === "file") { own.currentTime = 0; own.play(); }
+    raf = requestAnimationFrame(frame);
+  }, 450);
+}
+
+function stop(){
+  running = false;
+  cancelAnimationFrame(raf); raf = 0;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  own.pause();
+  document.body.classList.remove("playing");
+}
+
+/* A video that is already running is far harder to walk away from than one
+   waiting behind a play button, so it starts itself with the sound off and
+   the bar asks for the one click that turns the voice on. */
+var goBtn = document.getElementById("go");
+
+own.muted = true;
+start();
+
+goBtn.addEventListener("click", function(){
+  goBtn.classList.add("off");
+  own.muted = false;
+  stop(); setScene(0); setTimeout(start, 100);
+});
+window.addEventListener("keydown", function(e){
+  if (e.code === "Space") { e.preventDefault(); running ? stop() : start(); }
+  if (e.key === "Escape") stop();
+});
+</script>
+</body>
+</html>

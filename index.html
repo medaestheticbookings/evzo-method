@@ -985,7 +985,7 @@ section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
 .vsl{text-align:center;max-width:980px}
 .vsl .hpill{margin:0 auto 13px}
 .vsl h1{margin:0 0 9px}
-.vsl .herolead{max-width:34ch;margin:0 auto 7px}
+.vsl .herolead{max-width:64ch;margin:0 auto 7px;text-wrap:balance}
 .vsl .herosub{max-width:58ch;margin:0 auto}
 .vsl .heroact{align-items:center;margin-top:22px}
 .vsl .heroact .btn{max-width:420px}
@@ -2116,6 +2116,23 @@ function answer(i){
   say(set[i][0], "me");
   setTimeout(function(){ say(set[i][1], "bot"); }, 240);
 }
+/* The explainer is voiced, so each language has its own frame. Reload it
+   only when the language actually changes, or the video restarts under
+   someone who is already watching. */
+(function(){
+  var fr = D.querySelector(".vframe iframe");
+  if (!fr) return;
+  var SRC = { el: "/video/?v=4", en: "/video/en/?v=1" };
+  var at = null;
+  function put(l){
+    var want = SRC[l] || SRC.el;
+    if (at === want) return;
+    at = want; fr.src = want;
+  }
+  put(lang);
+  setLangHooks.push(put);
+})();
+
 function paintChat(){
   if (!log) return;
   log.innerHTML = ""; chips.innerHTML = "";
