@@ -17,13 +17,13 @@
 html,body{height:100%;background:var(--paper);overflow:hidden;
   font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
 
-#fit{position:fixed;inset:0;display:grid;place-items:center}
+#fit{position:fixed;inset:0;overflow:hidden}
 #stage{width:1280px;height:720px;position:relative;overflow:hidden;
   background:
     radial-gradient(58% 60% at 82% 10%, #E7F2EB 0%, transparent 60%),
     radial-gradient(46% 50% at 6% 94%, #E4EFE7 0%, transparent 58%),
     linear-gradient(168deg,#FBFAF5 0%, var(--paper) 55%, #F1EEE5 100%);
-  transform-origin:center}
+  position:absolute;left:50%;top:50%;translate:-50% -50%;transform-origin:center}
 
 /* paper grain */
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
