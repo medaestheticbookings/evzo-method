@@ -549,6 +549,13 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
     radial-gradient(52% 48% at 92% 100%, #10604A 0%, transparent 60%),
     linear-gradient(168deg, #16573F 0%, #114432 55%, #0D3527 100%)}
 /* a faint rule grid, the way a printed cover is set */
+/* the drifting cards behind the offer, drawn in WebGL */
+#o3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#o3d.on{opacity:1}
+.offer > .wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){#o3d{display:none}}
+
 .offer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   opacity:.5;
   background-image:
@@ -1418,6 +1425,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 
 <!-- 5. OFFER -->
 <section class="offer" id="offer">
+  <canvas id="o3d" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="eyebrow" data-t="e5">Η θέση σου</span>
     <h2 data-t="h2d">Κράτα θέση με €50. Το υπόλοιπο πριν ξεκινήσουμε.</h2>
@@ -2155,6 +2163,120 @@ D.getElementById("chatx").addEventListener("click", function(){
   window.addEventListener("resize", function(){ vh = window.innerHeight; onScroll(); },
     { passive: true });
   frame();
+})();
+</script>
+<script>
+/* A WebGL layer behind the offer panel: lead cards drifting in space.
+   Loaded only when the panel comes into view, only on a pointer device
+   wide enough to be worth it, and never with reduced motion on. Most of
+   the traffic here is a phone coming off an ad, so it must not cost them
+   the page load. */
+(function(){
+  var cv = document.getElementById("o3d");
+  if (!cv) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(min-width: 900px) and (hover: hover)").matches) return;
+
+  var started = false;
+  var io = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting || started) return;
+    started = true; io.disconnect(); load();
+  }, { rootMargin: "300px 0px" });
+  io.observe(cv.parentNode);
+
+  function load(){
+    var s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js";
+    s.async = true;
+    s.onload = scene;
+    document.head.appendChild(s);
+  }
+
+  function scene(){
+    var T = window.THREE; if (!T) return;
+    var host = cv.parentNode;
+    var w = host.clientWidth, h = host.clientHeight;
+
+    var renderer = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(w, h, false);
+
+    var sc = new T.Scene();
+    sc.fog = new T.Fog(0x0D3527, 9, 26);
+
+    var cam = new T.PerspectiveCamera(42, w / h, 0.1, 100);
+    cam.position.set(0, 0, 13);
+
+    sc.add(new T.AmbientLight(0xBFE9D6, 0.55));
+    var key = new T.DirectionalLight(0xffffff, 1.5);
+    key.position.set(5, 7, 6); sc.add(key);
+    var rim = new T.PointLight(0x6FE3AF, 55, 30);
+    rim.position.set(-7, -3, 5); sc.add(rim);
+
+    var card = new T.BoxGeometry(1.7, 1.05, 0.07);
+    var coin = new T.CylinderGeometry(0.52, 0.52, 0.1, 40);
+    var mats = [
+      new T.MeshStandardMaterial({ color: 0x6FE3AF, roughness: 0.34, metalness: 0.22 }),
+      new T.MeshStandardMaterial({ color: 0xF2EFE6, roughness: 0.52, metalness: 0.06 }),
+      new T.MeshStandardMaterial({ color: 0x1B6B4D, roughness: 0.42, metalness: 0.30 })
+    ];
+
+    var bits = [], N = 16;
+    for (var i = 0; i < N; i++) {
+      var useCoin = i % 5 === 0;
+      var mesh = new T.Mesh(useCoin ? coin : card, mats[i % 3]);
+      mesh.position.set(
+        (Math.random() - 0.5) * 17,
+        (Math.random() - 0.5) * 9,
+        -2 - Math.random() * 11
+      );
+      mesh.rotation.set(Math.random() * 6.3, Math.random() * 6.3, Math.random() * 6.3);
+      mesh.scale.setScalar(0.65 + Math.random() * 0.75);
+      sc.add(mesh);
+      bits.push({
+        m: mesh,
+        rx: (Math.random() - 0.5) * 0.0035,
+        ry: (Math.random() - 0.5) * 0.0045,
+        dy: 0.0022 + Math.random() * 0.0035,
+        ph: Math.random() * 6.3
+      });
+    }
+
+    var px = 0, py = 0, tx = 0, ty = 0, vis = true, raf = 0;
+    window.addEventListener("pointermove", function(e){
+      tx = (e.clientX / window.innerWidth - 0.5) * 1.5;
+      ty = (e.clientY / window.innerHeight - 0.5) * 0.9;
+    }, { passive: true });
+
+    var vio = new IntersectionObserver(function(es){ vis = es[0].isIntersecting; });
+    vio.observe(host);
+
+    window.addEventListener("resize", function(){
+      w = host.clientWidth; h = host.clientHeight;
+      cam.aspect = w / h; cam.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }, { passive: true });
+
+    var t = 0;
+    function tick(){
+      raf = requestAnimationFrame(tick);
+      if (!vis) return;
+      t += 0.01;
+      px += (tx - px) * 0.045; py += (ty - py) * 0.045;
+      cam.position.x = px; cam.position.y = -py;
+      cam.lookAt(0, 0, 0);
+      for (var i = 0; i < bits.length; i++) {
+        var b = bits[i];
+        b.m.rotation.x += b.rx; b.m.rotation.y += b.ry;
+        b.m.position.y += b.dy;
+        b.m.position.x += Math.sin(t + b.ph) * 0.0016;
+        if (b.m.position.y > 6) b.m.position.y = -6;
+      }
+      renderer.render(sc, cam);
+    }
+    tick();
+    cv.classList.add("on");
+  }
 })();
 </script>
 </body>
