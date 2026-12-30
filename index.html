@@ -978,6 +978,36 @@ section:not(.hero) > .wrap > .lede + .read{text-align:center}
 section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
 /* a heading with no lede under it sat right on top of the block that follows;
    give those two the same breathing room the lede paragraphs provide */
+
+/* ---------- the video sales letter at the top ---------- */
+.vsl{text-align:center;max-width:980px}
+.vsl .hpill{margin:0 auto 20px}
+.vsl .herolead{max-width:34ch;margin-left:auto;margin-right:auto}
+.vsl .herosub{max-width:58ch;margin:0 auto}
+.vsl .heroact{align-items:center;margin-top:26px}
+.vsl .heroact .btn{max-width:420px}
+.vsl .facts{justify-content:center;margin:20px 0 0}
+.hero .vframe{margin:30px auto 0;max-width:900px}
+@media(max-width:899px){
+  .hero .vframe{margin-top:22px}
+  .vsl .facts{margin-top:16px}
+}
+
+/* the portrait now sits in the support card */
+.sphoto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;
+  object-position:50% 18%;border-radius:12px;border:1px solid var(--line2);
+  margin:0 0 16px}
+
+/* ---------- the explainer ---------- */
+.vid{background:var(--paper);padding:26px 0 0}
+.vcap{margin:16px auto 0;max-width:52ch;text-align:center;font-size:15.5px;
+  line-height:1.6;color:var(--ink2)}
+@media(max-width:899px){.vid{padding-top:16px}.vcap{font-size:14.5px}}
+.vframe{position:relative;margin:34px auto 0;max-width:880px;aspect-ratio:16/9;
+  border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
+  background:var(--paper2);box-shadow:0 34px 60px -40px rgba(12,43,31,.42)}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media(max-width:899px){.vframe{margin-top:24px;border-radius:14px}}
 section:not(.hero) > .wrap > h2 + .sgrid,
 section:not(.hero) > .wrap > h2 + .qs{margin-top:34px}
 @media(max-width:899px){
@@ -1116,31 +1146,30 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 
 <!-- 1. HERO -->
 <section class="hero">
-  <div class="wrap herogrid">
-    <div>
-      <p class="hpill"><i></i><span data-t="hp">Πρόγραμμα 7 ημερών · 100% online · Κύπρος</span></p>
-      <h1 data-t="h1">Βαρέθηκες το <span class="ul">9 με 5;</span></h1>
-      <p class="herolead" data-t="hlead">Κάθε μέρα το ίδιο γραφείο, ο ίδιος μισθός,
-      τα ίδια αφεντικά.</p>
-      <p class="herosub" data-t="hsub">Μάθε να φέρνεις leads σε επιχειρήσεις της Κύπρου.
-      Μια επιχείρηση πληρώνει <strong>€400–2.000+ τον μήνα</strong> για αυτή την υπηρεσία.
-      Σε 7 μέρες στήνεις την πρώτη σου καμπάνια.</p>
-      <ul class="facts">
-        <li data-t="f1">100% online</li>
-        <li data-t="f2">4 ζωντανές κλήσεις σε Google Meet</li>
-        <li data-t="f3">Ένας προς έναν, μόνο εσύ κι εγώ</li>
-      </ul>
-      <div class="heroact">
-        <a class="btn" href="#offer"><span data-t="cta1">Κράτα τη θέση σου με €50</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-        <p class="sweet"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg><span data-t="sweet">Η προκαταβολή επιστρέφεται</span></p>
-        <p class="undercta" data-t="sums">€497 συνολικά. Τα €50 αφαιρούνται από την τιμή.</p>
-      </div>
+  <div class="wrap vsl">
+    <p class="hpill"><i></i><span data-t="hp">Πρόγραμμα 7 ημερών · 100% online · Κύπρος</span></p>
+    <h1 data-t="h1">Βαρέθηκες το <span class="ul">9 με 5;</span></h1>
+    <p class="herolead" data-t="hlead">Κάθε μέρα το ίδιο γραφείο, ο ίδιος μισθός,
+    τα ίδια αφεντικά.</p>
+    <p class="herosub" data-t="hsub">Μάθε να φέρνεις leads σε επιχειρήσεις της Κύπρου.
+    Μια επιχείρηση πληρώνει <strong>€400–2.000+ τον μήνα</strong> για αυτή την υπηρεσία.
+    Σε 7 μέρες στήνεις την πρώτη σου καμπάνια.</p>
+
+    <div class="vframe">
+      <iframe src="/video/?v=4" title="EVZO: πώς δουλεύει"
+              allow="autoplay" referrerpolicy="no-referrer"></iframe>
     </div>
-    <figure class="portrait">
-      <img src="/img/instructor.jpg" width="512" height="512" alt="Μάρκο Χριστοδούλου"
-           fetchpriority="high" decoding="async">
-      <figcaption><b>Μάρκο Χριστοδούλου</b><span data-t="ptitle">Media Buyer · Κύπρος</span></figcaption>
-    </figure>
+
+    <div class="heroact">
+      <a class="btn" href="#offer"><span data-t="cta1">Κράτα τη θέση σου με €50</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="undercta" data-t="sums">€497 συνολικά. Τα €50 αφαιρούνται από την τιμή.</p>
+    </div>
+
+    <ul class="facts">
+      <li data-t="f1">100% online</li>
+      <li data-t="f2">4 ζωντανές κλήσεις σε Google Meet</li>
+      <li data-t="f3">Ένας προς έναν, μόνο εσύ κι εγώ</li>
+    </ul>
   </div>
 </section>
 
@@ -1376,6 +1405,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <h2 data-t="h2c">Δεν σε αφήνω μόνο σου με ένα βίντεο</h2>
     <div class="sgrid">
       <div class="sphoto">
+        <img src="/img/instructor.jpg" width="512" height="512" alt="Μάρκο Χριστοδούλου"
+             fetchpriority="high" decoding="async">
         <b>Μάρκο Χριστοδούλου</b>
         <span class="role" data-t="merole">Media Buyer · Πάφος, Κύπρος</span>
         <p data-t="mecap">Πάνω από 10 χρόνια στο marketing. Τρέχω διαφημίσεις για
@@ -1788,6 +1819,7 @@ d7:"Day 7", d7b:"The charge and the working relationship",
 d7p:"What you charge, who pays the budget, how you deliver the leads each month.",
 aiscope:"<strong>We use AI where it saves time:<\/strong> copy, creatives, messages, reports. It is a tool of the job, not the lesson.",
 
+vp:"One ad, one form, one phone call landing at a business. That is the whole job.",
 e4:"The support",
 h2c:"I do not leave you alone with a video",
 merole:"Media Buyer &middot; Paphos, Cyprus",
