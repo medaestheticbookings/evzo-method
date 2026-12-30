@@ -112,6 +112,16 @@ html,body{height:100%;background:var(--paper);overflow:hidden;
 .sc.on .dotlive{animation:live 1.4s ease-in-out infinite}
 @keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
 
+/* The drawings were built small and left a wide margin of blank paper on
+   every side. Each scene is scaled up to what its own height allows: the
+   phone is the tall one, so it takes the least. */
+#bot{scale:1.16}
+#sc5,#sc7,#sc8,#sc9{scale:1.26}
+#sc2,#sc6{scale:1.22}
+#sc3{scale:1.12}
+#sc4{scale:1.18}
+#sc1{scale:1.04}
+
 /* paper grain */
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
   background-image:
