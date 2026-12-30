@@ -25,6 +25,93 @@ html,body{height:100%;background:var(--paper);overflow:hidden;
     linear-gradient(168deg,#FBFAF5 0%, var(--paper) 55%, #F1EEE5 100%);
   position:absolute;left:50%;top:50%;translate:-50% -50%;transform-origin:center}
 
+/* ---- 5. businesses ---- */
+.biz{display:grid;gap:16px;width:430px}
+.bcard{display:grid;grid-template-columns:54px 1fr;align-items:center;
+  column-gap:16px;row-gap:0;padding:18px 22px;border-radius:18px;
+  background:var(--paper2);border:1px solid var(--line);
+  box-shadow:0 28px 44px -30px rgba(13,53,39,.5);opacity:0}
+.bcard .bi{grid-row:1/3;width:54px;height:54px;border-radius:14px;
+  display:grid;place-items:center;font-size:25px;
+  background:rgba(20,84,61,.08);border:1px solid rgba(20,84,61,.16)}
+.bcard b{font:800 20px/1.2 "Segoe UI";color:var(--ink);letter-spacing:-.015em}
+.bcard i{font:600 14px/1.4 "Segoe UI";font-style:normal;color:var(--green2)}
+.sc.on .b1{animation:pop .7s cubic-bezier(.2,.8,.25,1) .25s forwards}
+.sc.on .b2{animation:pop .7s cubic-bezier(.2,.8,.25,1) .65s forwards}
+.sc.on .b3{animation:pop .7s cubic-bezier(.2,.8,.25,1) 1.05s forwards}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.95)}
+  to{opacity:1;transform:none}}
+
+/* ---- 6. the shop badge ---- */
+.loc{position:absolute;right:-18px;top:74px;z-index:4;
+  font:800 13px/1 "Segoe UI";letter-spacing:.08em;color:var(--navy);
+  background:var(--mint);border-radius:99px;padding:9px 15px;
+  box-shadow:0 16px 26px -16px rgba(13,53,39,.7);opacity:0}
+.sc.on .loc{animation:pop .6s cubic-bezier(.2,.8,.25,1) .7s forwards}
+
+/* ---- 7. the money ---- */
+.pay{width:470px;text-align:center;padding:34px 30px 28px;border-radius:24px;
+  background:linear-gradient(165deg,#15543E,#0D3527);
+  border:1px solid rgba(111,227,175,.28);
+  box-shadow:0 44px 64px -32px rgba(13,53,39,.9), inset 0 1px 0 rgba(255,255,255,.12)}
+.pk{display:block;font:800 12px/1 "Segoe UI";letter-spacing:.2em;color:var(--mint)}
+.pnum{display:block;margin:14px 0 4px;font:800 46px/1 "Segoe UI";
+  letter-spacing:-.035em;color:#fff}
+.psub{display:block;font:600 15px/1.5 "Segoe UI";font-style:normal;color:#A9CCBB}
+.chips{display:flex;justify-content:center;gap:9px;margin-top:22px}
+.chips span{font:700 13px/1 "Segoe UI";color:#0C2B1F;background:var(--mint);
+  border-radius:99px;padding:9px 14px;opacity:0}
+.sc.on .chips .c1{animation:pop .55s cubic-bezier(.2,.8,.25,1) 1.5s forwards}
+.sc.on .chips .c2{animation:pop .55s cubic-bezier(.2,.8,.25,1) 1.85s forwards}
+.sc.on .chips .c3{animation:pop .55s cubic-bezier(.2,.8,.25,1) 2.2s forwards}
+
+/* ---- 8. the week ---- */
+.week{width:490px}
+.rail{display:flex;justify-content:space-between;align-items:flex-end;
+  padding:0 4px 20px;position:relative}
+.rail::before{content:"";position:absolute;left:14px;right:14px;top:11px;height:2px;
+  background:var(--line2)}
+.rail .d{position:relative;display:grid;justify-items:center;gap:9px;
+  font:700 13px/1 "Segoe UI";color:var(--mut)}
+.rail .d i{width:24px;height:24px;border-radius:50%;background:#F7F5EF;
+  border:2px solid var(--line2);position:relative;z-index:2}
+.rail .d.on i{background:var(--green);border-color:var(--green)}
+.rail .d.on{color:var(--green2)}
+.mods{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mods li{padding:14px 18px;border-radius:14px;background:var(--paper2);
+  border:1px solid var(--line);font:700 16px/1.3 "Segoe UI";color:var(--ink);
+  box-shadow:0 20px 34px -28px rgba(13,53,39,.5);opacity:0;
+  position:relative;padding-left:44px}
+.mods li::before{content:"";position:absolute;left:19px;top:19px;width:9px;height:5px;
+  border-left:2.4px solid var(--green);border-bottom:2.4px solid var(--green);
+  transform:rotate(-45deg)}
+.sc.on .mods li:nth-child(1){animation:pop .6s cubic-bezier(.2,.8,.25,1) .4s forwards}
+.sc.on .mods li:nth-child(2){animation:pop .6s cubic-bezier(.2,.8,.25,1) .8s forwards}
+.sc.on .mods li:nth-child(3){animation:pop .6s cubic-bezier(.2,.8,.25,1) 1.2s forwards}
+.sc.on .mods li:nth-child(4){animation:pop .6s cubic-bezier(.2,.8,.25,1) 1.6s forwards}
+
+/* ---- 9. one to one ---- */
+.meet{width:480px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{aspect-ratio:4/3;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(165deg,#20362C,#14241D);
+  border:1px solid rgba(111,227,175,.22);position:relative;
+  box-shadow:0 34px 52px -32px rgba(13,53,39,.8)}
+.tile.me{border-color:var(--mint)}
+.av{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+  font:800 20px/1 "Segoe UI";letter-spacing:.04em}
+.av1{background:#3B5A4B;color:#CFE8DB}
+.av2{background:var(--mint);color:#0C2B1F;font-size:30px}
+.tile em{position:absolute;left:12px;bottom:11px;font-style:normal;
+  font:700 13px/1 "Segoe UI";color:#CFE8DB}
+.meetbar{margin-top:14px;display:flex;align-items:center;justify-content:center;
+  gap:10px;font:700 15px/1 "Segoe UI";color:var(--green2);
+  background:var(--paper2);border:1px solid var(--line);border-radius:99px;
+  padding:13px 20px;box-shadow:0 20px 34px -28px rgba(13,53,39,.5)}
+.dotlive{width:9px;height:9px;border-radius:50%;background:#C2554A}
+.sc.on .dotlive{animation:live 1.4s ease-in-out infinite}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+
 /* paper grain */
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
   background-image:
@@ -519,6 +606,73 @@ body.playing #hint{opacity:0}
       </div>
     </div>
 
+    <!-- 5. every business wants the same thing -->
+    <div class="sc" id="sc5">
+      <div class="biz">
+        <div class="bcard b1"><span class="bi">&#9986;</span><b>Κομμωτήριο</b><i>θέλει πελάτες</i></div>
+        <div class="bcard b2"><span class="bi">&#128295;</span><b>Συνεργείο</b><i>θέλει πελάτες</i></div>
+        <div class="bcard b3"><span class="bi">&#127947;</span><b>Γυμναστήριο</b><i>θέλει πελάτες</i></div>
+      </div>
+    </div>
+
+    <!-- 6. one technician in Limassol -->
+    <div class="sc" id="sc6">
+      <div class="shop">
+        <div class="sign">ΨΥΞΗ &amp; ΚΛΙΜΑΤΙΣΜΟΣ</div>
+        <div class="awn"></div>
+        <div class="front">
+          <span class="win"></span><span class="door"></span>
+        </div>
+        <div class="loc">Λεμεσός</div>
+      </div>
+    </div>
+
+    <!-- 7. what a business pays -->
+    <div class="sc" id="sc7">
+      <div class="pay">
+        <span class="pk">Η ΑΜΟΙΒΗ ΣΟΥ</span>
+        <b class="pnum">&euro;400 &ndash; &euro;2.000</b>
+        <i class="psub">τον μήνα, από μία επιχείρηση</i>
+        <div class="chips">
+          <span class="c1">Πελάτης 1</span>
+          <span class="c2">Πελάτης 2</span>
+          <span class="c3">Πελάτης 3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. seven days -->
+    <div class="sc" id="sc8">
+      <div class="week">
+        <div class="rail">
+          <span class="d"><i></i>1</span>
+          <span class="d on"><i></i>2</span>
+          <span class="d"><i></i>3</span>
+          <span class="d on"><i></i>4</span>
+          <span class="d"><i></i>5</span>
+          <span class="d on"><i></i>6</span>
+          <span class="d on"><i></i>7</span>
+        </div>
+        <ul class="mods">
+          <li>Η πρώτη σου καμπάνια</li>
+          <li>Πώς βρίσκεις επιχειρήσεις</li>
+          <li>Τι τους λες για να κλείσεις</li>
+          <li>Πώς χρεώνεις κάθε μήνα</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 9. one to one -->
+    <div class="sc" id="sc9">
+      <div class="meet">
+        <div class="tiles">
+          <div class="tile"><span class="av av1">ΕΣΥ</span></div>
+          <div class="tile me"><span class="av av2">Μ</span><em>Μάρκο</em></div>
+        </div>
+        <div class="meetbar"><span class="dotlive"></span>Ζωντανά · ένας προς έναν</div>
+      </div>
+    </div>
+
     <!-- 4. end card -->
     <div class="sc" id="sc4">
       <div class="endc">
@@ -544,7 +698,7 @@ body.playing #hint{opacity:0}
   </span>
 </button>
 
-<audio id="own" preload="auto" src="/video/foni.webm"></audio>
+<audio id="own" preload="auto" src="/video/foni.mp3"></audio>
 
 <script>
 /* ------------------------------------------------------------------
@@ -553,30 +707,36 @@ body.playing #hint{opacity:0}
    comes out the same length whatever the voice does.
    ------------------------------------------------------------------ */
 
+/* The times below were measured off foni.mp3 itself: the gaps between
+   sentences in the recording, not guesses, so a caption lands on the
+   sentence it belongs to. */
 var SCRIPT = [
-  { t: 0.0,  s: 1, cap: "Μια επιχείρηση στη Λεμεσό τοποθετεί <em>κλιματιστικά</em>.",
-             say: "Μια επιχείρηση στη Λεμεσό τοποθετεί κλιματιστικά." },
-  { t: 3.4,  s: 1, cap: "Εσύ τρέχεις <em>μία διαφήμιση</em>. Τη βλέπει κάποιος που ψάχνει ακριβώς αυτό.",
-             say: "Εσύ τρέχεις μία διαφήμιση. Τη βλέπει κάποιος που ψάχνει ακριβώς αυτό." },
-  { t: 8.4,  s: 2, cap: "Συμπληρώνει μια φόρμα δύο γραμμών. <em>Όνομα και τηλέφωνο.</em>",
-             say: "Συμπληρώνει μια φόρμα δύο γραμμών. Όνομα και τηλέφωνο." },
-  { t: 13.4, s: 3, cap: "Το αίτημα φτάνει στον τεχνικό. <em>Μέσα σε λεπτά.</em>",
-             say: "Το αίτημα φτάνει στον τεχνικό. Μέσα σε λεπτά." },
-  { t: 17.6, s: 3, cap: "Αυτό πληρώνει μια επιχείρηση. <em>€400 ως €800 τον μήνα.</em>",
-             say: "Αυτό πληρώνει μια επιχείρηση. Τετρακόσια ως οκτακόσια ευρώ τον μήνα." },
-  { t: 21.4, s: 4, cap: "Σε 7 μέρες το μαθαίνεις. <em>evzomethod.com</em>",
-             say: "Σε εφτά μέρες το μαθαίνεις. evzomethod.com" }
+  { t:  0.00, s: 1, cap: "Οι περισσότερες επιχειρήσεις θέλουν <em>το ίδιο πράγμα</em>." },
+  { t:  2.88, s: 1, cap: "<em>Περισσότερους πελάτες.</em>" },
+  { t:  4.90, s: 1, cap: "Στο EVZO μαθαίνεις να τις βοηθάς με διαφημίσεις, και <em>να χρεώνεις</em> για αυτό." },
+  { t: 10.78, s: 1, cap: "Να σου δείξω <em>πώς δουλεύει</em>." },
+  { t: 12.20, s: 2, cap: "Ένας τεχνικός στη Λεμεσό θέλει <em>περισσότερες δουλειές</em>." },
+  { t: 15.98, s: 3, cap: "Εσύ στήνεις μία διαφήμιση στο <em>Facebook</em> ή στο <em>Instagram</em>." },
+  { t: 19.32, s: 4, cap: "Όποιος θέλει προσφορά, <em>αφήνει το τηλέφωνό του</em>." },
+  { t: 21.96, s: 5, cap: "Στέλνεις τα στοιχεία στον τεχνικό. Εκείνος καλεί, <em>εσύ χρεώνεις κάθε μήνα</em>." },
+  { t: 28.88, s: 6, cap: "Μία επιχείρηση πληρώνει <em>€400 ως €2.000 τον μήνα</em>." },
+  { t: 33.88, s: 6, cap: "Και δεν χρειάζεται να έχεις <em>μόνο μία</em>." },
+  { t: 35.82, s: 7, cap: "Στο EVZO τα μαθαίνεις όλα <em>σε 7 μέρες</em>." },
+  { t: 39.70, s: 7, cap: "Πρώτη καμπάνια, πώς βρίσκεις επιχειρήσεις, και <em>τι να τους πεις</em>." },
+  { t: 46.90, s: 8, cap: "Ζωντανά, <em>ένας προς έναν</em>. Μόνο εσύ κι εγώ." },
+  { t: 51.38, s: 9, cap: "Πάτα <em>«Κράτα τη θέση σου»</em>." }
 ];
-var END = 25.4;   /* rebuilt from your own clips once they exist */
+var END = 55.9;
 
 var stage = document.getElementById("stage");
 var bot   = document.getElementById("bot");
 var botin = document.getElementById("botin");
 var cap   = document.getElementById("captext");
 var own   = document.getElementById("own");
-var scs   = [null,
-  document.getElementById("sc1"), document.getElementById("sc2"),
-  document.getElementById("sc3"), document.getElementById("sc4")];
+/* scene order on screen, not the order the markup happens to sit in */
+var scs   = [null].concat(
+  ["sc5","sc6","sc1","sc2","sc3","sc7","sc8","sc9","sc4"]
+    .map(function(id){ return document.getElementById(id); }));
 
 /* fit the 1280x720 stage to whatever window it is recorded in */
 function fit(){
@@ -620,16 +780,19 @@ var hasOwnAudio = true;          /* foni.webm is the soundtrack */
 /* --- the clock --- */
 var t0 = 0, raf = 0, idx = 0, running = false;
 
+var LAST = 9;   /* the end card */
+
 function setScene(n){
   for (var i = 1; i < scs.length; i++) scs[i].classList.toggle("on", i === n);
-  /* the robot turns to whatever it is pointing at */
-  bot.classList.toggle("point", n === 1 || n === 3);
-  bot.classList.toggle("point2", n === 2);
-  if (n === 4) { bot.classList.remove("point", "point2"); }
-  botin.style.transform = n === 4
+  /* the robot turns to whatever it is pointing at, and steps aside at the end */
+  var high = (n === 3 || n === 6 || n === 8);
+  bot.classList.toggle("point",  n !== LAST && !high);
+  bot.classList.toggle("point2", n !== LAST && high);
+  if (n === LAST) bot.classList.remove("point", "point2");
+  botin.style.transform = n === LAST
     ? "rotateY(0deg) rotateX(2deg) scale(.92)"
-    : "rotateY(" + (n === 2 ? 20 : 14) + "deg) rotateX(3deg)";
-  bot.style.transform = n === 4 ? "translateX(-38px) scale(.88)" : "none";
+    : "rotateY(" + (high ? 20 : 14) + "deg) rotateX(3deg)";
+  bot.style.transform = n === LAST ? "translateX(-38px) scale(.88)" : "none";
 }
 
 function showCap(html){
@@ -644,7 +807,6 @@ function frame(){
   while (idx < SCRIPT.length && now >= TIMES[idx]) {
     var L = SCRIPT[idx];
     setScene(L.s); showCap(L.cap);
-    say(L.say);
     idx++;
   }
   if (now >= END) stop();
