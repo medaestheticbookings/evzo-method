@@ -104,6 +104,19 @@ section{padding:clamp(54px,7.5vw,96px) 0;position:relative}
 .lede{font-size:clamp(18px,1.9vw,20.5px);line-height:1.6;color:var(--ink2);font-weight:500}
 h1,h2,h3,.tprice,.bignum b{text-wrap:balance}
 p,li,figcaption,summary,dd,dt{text-wrap:pretty}
+/* a soft green light that follows the pointer. The real cursor stays:
+   replacing it costs more in missed clicks than it buys in polish. */
+#glow{position:fixed;left:0;top:0;width:26px;height:26px;border-radius:50%;
+  z-index:998;pointer-events:none;opacity:0;
+  translate:-50% -50%;
+  background:radial-gradient(circle at 36% 32%,#B9F5DA,var(--mint) 52%,#2FB884);
+  box-shadow:0 0 18px rgba(42,122,91,.55), 0 10px 18px -8px rgba(13,53,39,.65);
+  transition:opacity .3s ease, width .22s ease, height .22s ease}
+#glow.on{opacity:.92}
+#glow.big{width:46px;height:46px;opacity:.6}
+@media(prefers-reduced-motion:reduce){#glow{display:none}}
+@media(max-width:899px),(hover:none){#glow{display:none}}
+
 /* nothing on this page moves under the cursor */
 a:hover,a:focus,button:hover,button:focus,li:hover,img:hover,
 .card:hover,.tier:hover,.pscol:hover,.q:hover,.logos li:hover{transform:none}
@@ -1088,6 +1101,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     </div>
   </div>
 </header>
+
+<div id="glow" aria-hidden="true"></div>
 
 <main id="top">
 
@@ -2283,6 +2298,37 @@ D.getElementById("chatx").addEventListener("click", function(){
     }
     tick();
     cv.classList.add("on");
+  }
+})();
+</script>
+<script>
+/* The pointer light: it lags a little behind the cursor, and swells over
+   anything clickable. Desktop pointers only, and off with reduced motion. */
+(function(){
+  var g = document.getElementById("glow");
+  if (!g) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(min-width: 900px) and (hover: hover)").matches) return;
+
+  var tx = 0, ty = 0, x = 0, y = 0, seen = false, raf = 0;
+
+  window.addEventListener("pointermove", function(e){
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    tx = e.clientX; ty = e.clientY;
+    if (!seen) { seen = true; x = tx; y = ty; g.classList.add("on"); }
+    g.classList.toggle("big", !!e.target.closest(
+      "a,button,summary,input,select,textarea,label,[data-checkout],[data-checkout-full]"));
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+
+  window.addEventListener("pointerleave", function(){ g.classList.remove("on"); });
+  window.addEventListener("blur", function(){ g.classList.remove("on"); });
+
+  function tick(){
+    x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+    g.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+    if (Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4) raf = requestAnimationFrame(tick);
+    else raf = 0;
   }
 })();
 </script>
