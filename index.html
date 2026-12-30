@@ -979,6 +979,25 @@ section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
 /* a heading with no lede under it sat right on top of the block that follows;
    give those two the same breathing room the lede paragraphs provide */
 
+/* ---------- the video sales letter at the top ---------- */
+.vsl{text-align:center;max-width:980px}
+.vsl .hpill{margin:0 auto 20px}
+.vsl .herolead{max-width:34ch;margin-left:auto;margin-right:auto}
+.vsl .herosub{max-width:58ch;margin:0 auto}
+.vsl .heroact{align-items:center;margin-top:26px}
+.vsl .heroact .btn{max-width:420px}
+.vsl .facts{justify-content:center;margin:20px 0 0}
+.hero .vframe{margin:30px auto 0;max-width:900px}
+@media(max-width:899px){
+  .hero .vframe{margin-top:22px}
+  .vsl .facts{margin-top:16px}
+}
+
+/* the portrait now sits in the support card */
+.sphoto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;
+  object-position:50% 18%;border-radius:12px;border:1px solid var(--line2);
+  margin:0 0 16px}
+
 /* ---------- the explainer ---------- */
 .vid{background:var(--paper);padding:26px 0 0}
 .vcap{margin:16px auto 0;max-width:52ch;text-align:center;font-size:15.5px;
@@ -1125,45 +1144,32 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
 
 <main id="top">
 
-<!-- 1d. THE VIDEO -->
-<section class="vid">
-  <div class="wrap">
-    <div class="vframe">
-      <iframe src="/video/" title="EVZO: πώς δουλεύει"
-              allow="autoplay" referrerpolicy="no-referrer"></iframe>
-    </div>
-    <p class="vcap" data-t="vp">Μία διαφήμιση, μία φόρμα, ένα τηλέφωνο που φτάνει
-    σε μια επιχείρηση. Αυτή είναι όλη η δουλειά.</p>
-  </div>
-</section>
-
 <!-- 1. HERO -->
 <section class="hero">
-  <div class="wrap herogrid">
-    <div>
-      <p class="hpill"><i></i><span data-t="hp">Πρόγραμμα 7 ημερών · 100% online · Κύπρος</span></p>
-      <h1 data-t="h1">Βαρέθηκες το <span class="ul">9 με 5;</span></h1>
-      <p class="herolead" data-t="hlead">Κάθε μέρα το ίδιο γραφείο, ο ίδιος μισθός,
-      τα ίδια αφεντικά.</p>
-      <p class="herosub" data-t="hsub">Μάθε να φέρνεις leads σε επιχειρήσεις της Κύπρου.
-      Μια επιχείρηση πληρώνει <strong>€400–2.000+ τον μήνα</strong> για αυτή την υπηρεσία.
-      Σε 7 μέρες στήνεις την πρώτη σου καμπάνια.</p>
-      <ul class="facts">
-        <li data-t="f1">100% online</li>
-        <li data-t="f2">4 ζωντανές κλήσεις σε Google Meet</li>
-        <li data-t="f3">Ένας προς έναν, μόνο εσύ κι εγώ</li>
-      </ul>
-      <div class="heroact">
-        <a class="btn" href="#offer"><span data-t="cta1">Κράτα τη θέση σου με €50</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-        <p class="sweet"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg><span data-t="sweet">Η προκαταβολή επιστρέφεται</span></p>
-        <p class="undercta" data-t="sums">€497 συνολικά. Τα €50 αφαιρούνται από την τιμή.</p>
-      </div>
+  <div class="wrap vsl">
+    <p class="hpill"><i></i><span data-t="hp">Πρόγραμμα 7 ημερών · 100% online · Κύπρος</span></p>
+    <h1 data-t="h1">Βαρέθηκες το <span class="ul">9 με 5;</span></h1>
+    <p class="herolead" data-t="hlead">Κάθε μέρα το ίδιο γραφείο, ο ίδιος μισθός,
+    τα ίδια αφεντικά.</p>
+    <p class="herosub" data-t="hsub">Μάθε να φέρνεις leads σε επιχειρήσεις της Κύπρου.
+    Μια επιχείρηση πληρώνει <strong>€400–2.000+ τον μήνα</strong> για αυτή την υπηρεσία.
+    Σε 7 μέρες στήνεις την πρώτη σου καμπάνια.</p>
+
+    <div class="vframe">
+      <iframe src="/video/?v=2" title="EVZO: πώς δουλεύει"
+              allow="autoplay" referrerpolicy="no-referrer"></iframe>
     </div>
-    <figure class="portrait">
-      <img src="/img/instructor.jpg" width="512" height="512" alt="Μάρκο Χριστοδούλου"
-           fetchpriority="high" decoding="async">
-      <figcaption><b>Μάρκο Χριστοδούλου</b><span data-t="ptitle">Media Buyer · Κύπρος</span></figcaption>
-    </figure>
+
+    <div class="heroact">
+      <a class="btn" href="#offer"><span data-t="cta1">Κράτα τη θέση σου με €50</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="undercta" data-t="sums">€497 συνολικά. Τα €50 αφαιρούνται από την τιμή.</p>
+    </div>
+
+    <ul class="facts">
+      <li data-t="f1">100% online</li>
+      <li data-t="f2">4 ζωντανές κλήσεις σε Google Meet</li>
+      <li data-t="f3">Ένας προς έναν, μόνο εσύ κι εγώ</li>
+    </ul>
   </div>
 </section>
 
@@ -1399,6 +1405,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <h2 data-t="h2c">Δεν σε αφήνω μόνο σου με ένα βίντεο</h2>
     <div class="sgrid">
       <div class="sphoto">
+        <img src="/img/instructor.jpg" width="512" height="512" alt="Μάρκο Χριστοδούλου"
+             fetchpriority="high" decoding="async">
         <b>Μάρκο Χριστοδούλου</b>
         <span class="role" data-t="merole">Media Buyer · Πάφος, Κύπρος</span>
         <p data-t="mecap">Πάνω από 10 χρόνια στο marketing. Τρέχω διαφημίσεις για
