@@ -502,8 +502,22 @@ body.recording #prompt{display:flex}
 #pstop{appearance:none;border:0;cursor:pointer;border-radius:12px;padding:15px 30px;
   font:800 17px/1 "Segoe UI";background:var(--green);color:#EAF7F0}
 #go{position:fixed;inset:0;z-index:40;border:0;cursor:pointer;width:100%;height:100%;
-  display:grid;place-items:start stretch;align-content:start;
-  background:transparent;font:inherit;color:#fff;transition:opacity .4s ease}
+  display:grid;grid-template-rows:auto 1fr;place-items:stretch;
+  background:rgba(7,23,17,.26);font:inherit;color:#fff;transition:opacity .4s ease}
+#go .mid{display:grid;place-items:center;align-content:center;gap:16px}
+#go .ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green);box-shadow:0 22px 48px -18px rgba(8,34,24,.75),
+  0 0 0 10px rgba(255,255,255,.16);transition:transform .22s ease,filter .22s ease}
+#go .ring svg{width:40px;height:40px;margin-left:5px}
+#go .midtext{font-size:17px;font-weight:800;letter-spacing:-.015em;
+  text-shadow:0 2px 14px rgba(5,20,14,.7)}
+#go:hover .ring{transform:scale(1.07);filter:brightness(1.1)}
+#go .ring::after{content:"";position:absolute;width:104px;height:104px;border-radius:50%;
+  border:2px solid rgba(111,227,175,.6);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.75}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#go .ring::after{animation:none;opacity:0}}
+@media(max-width:620px){#go .ring{width:84px;height:84px}#go .ring::after{width:84px;height:84px}
+  #go .ring svg{width:32px;height:32px}#go .midtext{font-size:15px}}
 #go .bar{display:flex;align-items:center;justify-content:center;gap:12px;
   padding:13px 20px;background:var(--green);
   box-shadow:0 14px 30px -16px rgba(8,34,24,.6);transition:filter .2s ease}
@@ -700,11 +714,17 @@ body.playing #hint{opacity:0}
 </div>
 </div>
 
-<button id="go" aria-label="Άνοιξε τον ήχο">
+<button id="go" aria-label="Πάτα για να παίξει με ήχο">
   <span class="bar">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4zM14 2.2v2.1c3.4.9 6 4 6 7.7s-2.6 6.8-6 7.7v2.1c4.6-.9 8-5 8-9.8s-3.4-8.9-8-9.8z"/></svg>
-    <b>Το βίντεο ξεκίνησε</b>
-    <i>· πάτα εδώ για να ανοίξεις τον ήχο</i>
+    <b>Πάτα για να παίξει με ήχο</b>
+    <i>· 55 δευτερόλεπτα</i>
+  </span>
+  <span class="mid">
+    <span class="ring" style="position:relative">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </span>
+    <span class="midtext">Πάτα για να παίξει με ήχο</span>
   </span>
 </button>
 
