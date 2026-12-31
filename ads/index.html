@@ -298,6 +298,13 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .heroact{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .heroact .btn{width:100%;max-width:360px}
 .undercta{font-size:14px;line-height:1.55;color:var(--mut);margin:0;max-width:44ch}
+.softcta{display:inline-flex;align-items:center;gap:8px;margin:2px 0 0;padding:9px 16px;
+  border:1px solid var(--line);border-radius:99px;background:var(--paper2);
+  font-size:14px;font-weight:650;color:var(--ink2);text-decoration:none;
+  transition:border-color .18s ease,color .18s ease,transform .18s ease}
+.softcta svg{flex:none;color:var(--green-l)}
+.softcta:hover{border-color:var(--green-l);color:var(--green2);transform:translateY(-1px)}
+@media(max-width:899px){.softcta{font-size:13.5px;padding:9px 14px}}
 .portrait{position:relative;justify-self:center;width:100%;max-width:400px}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:var(--r);border:1px solid var(--line2);
   box-shadow:0 26px 56px -30px rgba(23,32,28,.5)}
@@ -1168,6 +1175,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     <div class="heroact">
       <a class="btn" href="#offer"><span data-t="cta1">Κράτα τη θέση σου με €50</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="undercta" data-t="sums">€497 συνολικά. Τα €50 αφαιρούνται από την τιμή.</p>
+      <a class="softcta" href="#guide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-t="softcta">Δεν είσαι σίγουρος; Πάρε πρώτα τον δωρεάν οδηγό</span></a>
     </div>
 
     <ul class="facts">
@@ -1667,10 +1675,8 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
   <div class="wrap">
     <div class="guidebox read">
       <span class="eyebrow" data-t="e7">Δωρεάν</span>
-      <h3 style="font-size:23px" data-t="h2f">Δεν είσαι έτοιμος να κρατήσεις θέση;</h3>
-      <p class="sm" data-t="lg1">Πάρε πρώτα τον οδηγό <strong>«Τα 7 λάθη που καίνε το
-      budget»</strong>: τα λάθη που κάνουν οι επιχειρήσεις στις διαφημίσεις τους και πώς τα
-      διορθώνεις. Είναι το πρώτο πράγμα που θα δείξεις σε μια επιχείρηση.</p>
+      <h3 style="font-size:23px" data-t="h2f">Δεν είσαι σίγουρος ακόμα;</h3>
+      <p class="sm" data-t="lg1">Πάρε πρώτα τον δωρεάν οδηγό <strong>«Ποιες επιχειρήσεις στην Κύπρο σε πληρώνουν κάθε μήνα»</strong>: επτά κλάδοι, πόσο πληρώνουν, και τι τους λες για να ανοίξεις κουβέντα. 12 σελίδες, για κάποιον που ξεκινάει από το μηδέν.</p>
       <form class="lf" id="guideform" novalidate>
         <input type="email" id="gmail" name="email" required autocomplete="email"
                placeholder="Το email σου" aria-label="Email">
@@ -1901,8 +1907,9 @@ a5x:"The place is locked in your name and I write to you the same day, at the em
 q6:"Can I get the deposit back?",
 a6x:"Yes. As long as we have not started, the &euro;50 is refunded in full, even if you have already downloaded material.",
 
-e7:"Free", h2f:"Not ready to hold a place?",
-lg1:"Take the guide <strong>'The 7 mistakes that burn the budget'<\/strong> first: the mistakes businesses make in their ads and how you fix them. It is the first thing you will show a business.",
+softcta:"Not sure yet? Take the free guide first",
+e7:"Free", h2f:"Not sure yet?",
+lg1:"Take the free guide <strong>'Which businesses in Cyprus pay you every month'<\/strong> first: seven industries, what they pay, and what to say to open the conversation. 12 pages, for someone starting from zero.",
 lgb:"Send me the guide", lg2:"No spam. Unsubscribe whenever you want.",
 
 h2g:"You do not have to quit your job. You have to stop <span class=\"ul\">needing it.<\/span>",
@@ -2020,7 +2027,7 @@ tick();
 
 /* ---------------- free guide ---------------- */
 var FORM_ENDPOINT = "";
-var GUIDE_PDF = "/odigos/ta-7-lathi.pdf";
+var GUIDE_PDF = "/odigos/poies-epiheiriseis.pdf";
 var gf = D.getElementById("guideform");
 if (gf) {
   var gi = D.getElementById("gmail"), gm = D.getElementById("gmsg");
