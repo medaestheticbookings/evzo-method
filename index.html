@@ -994,6 +994,39 @@ section:not(.hero) > .wrap > h2[data-t="h2ps"]{max-width:41ch}
 
 /* ---------- who your clients are ---------- */
 .who{background:var(--paper2)}
+.free .lede{margin-left:auto;margin-right:auto}
+.fgrid{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:14px;
+  grid-template-columns:1fr}
+@media(min-width:720px){.fgrid{grid-template-columns:1fr 1fr}}
+.fgrid li{display:grid;grid-template-columns:46px 1fr;align-items:center;
+  column-gap:14px;text-align:left;
+  padding:18px 20px;border-radius:14px;background:var(--paper);
+  border:1px solid var(--line);box-shadow:0 18px 30px -28px rgba(13,53,39,.45)}
+.fgrid .fi{grid-row:1/3;width:46px;height:46px;border-radius:12px;font-size:21px;
+  display:grid;place-items:center;background:rgba(20,84,61,.07);
+  border:1px solid rgba(20,84,61,.16)}
+.fgrid b{font-size:15.5px;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.fgrid i{font-style:normal;font-size:13px;color:var(--mut);line-height:1.45;margin-top:3px}
+.scale{margin:40px 0 0;padding:32px 28px 30px;border-radius:var(--r);
+  background:linear-gradient(165deg,var(--green),var(--green2));
+  box-shadow:0 34px 56px -38px rgba(13,53,39,.65), inset 0 1px 0 rgba(255,255,255,.08)}
+.scale .eyebrow{color:var(--mint)}
+.scale h3{margin:6px auto 0;max-width:30ch;font-size:clamp(20px,2.4vw,26px);
+  line-height:1.2;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.steps3{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;
+  grid-template-columns:1fr;counter-reset:sc}
+@media(min-width:760px){.steps3{grid-template-columns:1fr 1fr 1fr}}
+.steps3 li{counter-increment:sc;text-align:left;padding:18px 18px 16px;
+  border-radius:13px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12)}
+.steps3 li::before{content:counter(sc);display:block;font-size:12px;font-weight:800;
+  letter-spacing:.1em;color:var(--mint);margin-bottom:9px}
+.steps3 b{display:block;font-size:15.5px;color:#fff;letter-spacing:-.01em}
+.steps3 i{font-style:normal;display:block;font-size:13px;color:#B9D7C8;
+  line-height:1.45;margin-top:4px}
+.fnote{margin:24px auto 0;max-width:46ch;font-size:14.5px;line-height:1.55;
+  color:#BFE9D6}
+@media(max-width:620px){.scale{padding:26px 20px 24px}}
 .wgrid{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:14px;
   grid-template-columns:1fr}
 @media(min-width:720px){.wgrid{grid-template-columns:1fr 1fr}}
@@ -1203,6 +1236,35 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
       <li class="lt"><img src="/img/clients/aquory.webp" alt="Aquory Lifestyle" loading="lazy" decoding="async" width="180" height="180"></li>
       <li class="lw"><img src="/img/clients/cyprushomegrass.webp" alt="Cyprus Home Grass" loading="lazy" decoding="async" width="557" height="96"></li>
     </ul>
+  </div>
+</section>
+
+<!-- 1b2. FREEDOM AND SCALE -->
+<section class="free rv">
+  <div class="wrap">
+    <span class="eyebrow" data-t="e1f">Γιατί αξίζει</span>
+    <h2 data-t="h2fr">Δεν χτίζεις δουλειά. Χτίζεις δική σου επιχείρηση.</h2>
+    <p class="lede read" data-t="frp">Δεν σε προσλαμβάνει κανείς και δεν απολύεσαι από
+    κανέναν. Έχεις πελάτες, όχι αφεντικό. Και ό,τι στήνεις, το παίρνεις μαζί σου.</p>
+
+    <ul class="fgrid">
+      <li><span class="fi">&#127758;</span><b data-t="fr1">Από όπου θέλεις</b><i data-t="fr1s">Λεμεσός, Αθήνα, Μπαλί. Χρειάζεσαι λάπτοπ και ίντερνετ, τίποτα άλλο.</i></li>
+      <li><span class="fi">&#128336;</span><b data-t="fr2">Όποτε θέλεις</b><i data-t="fr2s">Καμία βάρδια, κανένα ωράριο. Οι καμπάνιες τρέχουν ενώ κοιμάσαι.</i></li>
+      <li><span class="fi">&#128176;</span><b data-t="fr3">Όσο θέλεις</b><i data-t="fr3s">Εσύ βάζεις την τιμή σου. Κανείς δεν σου λέει πόσο αξίζεις.</i></li>
+      <li><span class="fi">&#128100;</span><b data-t="fr4">Με όποιον θέλεις</b><i data-t="fr4s">Διαλέγεις πελάτες. Αν κάποιος δεν σου κάνει, δεν τον παίρνεις.</i></li>
+    </ul>
+
+    <div class="scale">
+      <span class="eyebrow" data-t="e1s">Και μετά</span>
+      <h3 data-t="h3sc">Ο πρώτος πελάτης είναι η απόδειξη. Μετά απλώς επαναλαμβάνεις.</h3>
+      <ol class="steps3">
+        <li><b data-t="sc1">Ένας πελάτης</b><i data-t="sc1s">Αποτέλεσμα που μπορείς να δείξεις.</i></li>
+        <li><b data-t="sc2">Πέντε πελάτες</b><i data-t="sc2s">Ίδια δουλειά, ίδιος χρόνος, πενταπλάσιο εισόδημα.</i></li>
+        <li><b data-t="sc3">Άλλες χώρες</b><i data-t="sc3s">Ελλάδα, Αγγλία, Ντουμπάι. Το ίντερνετ δεν έχει σύνορα.</i></li>
+      </ol>
+      <p class="fnote" data-t="frn">Μία επιχείρηση στην Κύπρο και μία στο Λονδίνο
+      δουλεύονται με τον ίδιο ακριβώς τρόπο, από το ίδιο λάπτοπ.</p>
+    </div>
   </div>
 </section>
 
@@ -1908,6 +1970,19 @@ q6:"Can I get the deposit back?",
 a6x:"Yes. As long as we have not started, the &euro;50 is refunded in full, even if you have already downloaded material.",
 
 softcta:"Not sure yet? Take the free guide first",
+e1f:"Why it is worth it",
+h2fr:"You are not building a job. You are building your own business.",
+frp:"Nobody hires you and nobody can fire you. You have clients, not a boss. And whatever you build, you take with you.",
+fr1:"From anywhere", fr1s:"Limassol, Athens, Bali. You need a laptop and internet, nothing else.",
+fr2:"Whenever you want", fr2s:"No shifts, no office hours. The campaigns run while you sleep.",
+fr3:"For whatever you want", fr3s:"You set your own price. Nobody tells you what you are worth.",
+fr4:"With whoever you want", fr4s:"You pick your clients. If someone is not right for you, you do not take them.",
+e1s:"And then",
+h3sc:"The first client is the proof. After that you simply repeat it.",
+sc1:"One client", sc1s:"A result you can show.",
+sc2:"Five clients", sc2s:"Same work, same hours, five times the income.",
+sc3:"Other countries", sc3s:"Greece, the UK, Dubai. The internet has no borders.",
+frn:"A business in Cyprus and a business in London are run in exactly the same way, from the same laptop.",
 e7:"Free", h2f:"Not sure yet?",
 lg1:"Take the free guide <strong>'Which businesses in Cyprus pay you every month'<\/strong> first: seven industries, what they pay, and what to say to open the conversation. 12 pages, for someone starting from zero.",
 lgb:"Send me the guide", lg2:"No spam. Unsubscribe whenever you want.",
