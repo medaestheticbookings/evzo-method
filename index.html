@@ -96,14 +96,14 @@ h1,h2,h3,.tprice,.bignum b{text-wrap:balance}
 p,li,figcaption,summary,dd,dt{text-wrap:pretty}
 /* a soft green light that follows the pointer. The real cursor stays:
    replacing it costs more in missed clicks than it buys in polish. */
-#glow{position:fixed;left:0;top:0;width:26px;height:26px;border-radius:50%;
+#glow{position:fixed;left:0;top:0;width:13px;height:13px;border-radius:50%;
   z-index:998;pointer-events:none;opacity:0;
   translate:-50% -50%;
   background:radial-gradient(circle at 36% 32%,#B9F5DA,var(--mint) 52%,#2FB884);
-  box-shadow:0 0 18px rgba(42,122,91,.55), 0 10px 18px -8px rgba(13,53,39,.65);
+  box-shadow:0 0 11px rgba(42,122,91,.45), 0 5px 10px -5px rgba(13,53,39,.5);
   transition:opacity .3s ease, width .22s ease, height .22s ease}
-#glow.on{opacity:.92}
-#glow.big{width:46px;height:46px;opacity:.6}
+#glow.on{opacity:.8}
+#glow.big{width:22px;height:22px;opacity:.55}
 @media(prefers-reduced-motion:reduce){#glow{display:none}}
 @media(max-width:899px),(hover:none){#glow{display:none}}
 
@@ -1203,7 +1203,7 @@ src="https://www.facebook.com/tr?id=1201429125797686&ev=PageView&noscript=1" alt
     Σε 7 μέρες στήνεις την πρώτη σου καμπάνια.</p>
 
     <div class="vframe">
-      <iframe src="/video/?v=8" title="EVZO: πώς δουλεύει"
+      <iframe src="/video/?v=9" title="EVZO: πώς δουλεύει"
               allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>
     </div>
 
@@ -2186,7 +2186,7 @@ function answer(i){
 (function(){
   var fr = D.querySelector(".vframe iframe");
   if (!fr) return;
-  var SRC = { el: "/video/?v=8", en: "/video/en/?v=5" };
+  var SRC = { el: "/video/?v=9", en: "/video/en/?v=6" };
   var at = null;
   function put(l){
     var want = SRC[l] || SRC.el;

@@ -455,25 +455,21 @@ html,body{height:100%;background:var(--paper);overflow:hidden;
 #cap em{font-style:normal;color:var(--greenl)}
 
 /* a pause control, so nobody is trapped watching it */
-/* top right: the captions own the bottom of the frame */
-#ctl{position:fixed;right:16px;top:16px;z-index:45;display:none;gap:10px}
+/* two quiet icons, top left, out of the way of everything */
+#ctl{position:fixed;left:14px;top:14px;z-index:45;display:none;gap:7px}
 body.started.playing #ctl,body.started.paused #ctl{display:flex}
-#ctl button{border:1px solid rgba(111,227,175,.4);border-radius:99px;cursor:pointer;
-  display:flex;align-items:center;gap:9px;padding:11px 18px 11px 15px;color:#fff;
-  font:800 15px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;
-  background:rgba(10,15,13,.86);backdrop-filter:blur(8px);
-  box-shadow:0 14px 30px -14px rgba(0,0,0,.65);
-  transition:transform .18s ease,background .18s ease}
-#ctl button:hover{transform:scale(1.05);background:rgba(10,15,13,.97)}
-#ctl svg{width:18px;height:18px;fill:currentColor;pointer-events:none;flex:none}
-#ctl span{pointer-events:none}
-#pp .i2,#pp .w2,#fs .i2,#fs .w2{display:none}
-#pp.is-paused .i1,#pp.is-paused .w1,#fs.is-full .i1,#fs.is-full .w1{display:none}
+#ctl button{width:34px;height:34px;padding:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;color:#fff;border:0;
+  background:rgba(10,15,13,.42);backdrop-filter:blur(6px);
+  opacity:.55;transition:opacity .18s ease,background .18s ease}
+#ctl button:hover{opacity:1;background:rgba(10,15,13,.78)}
+#ctl svg{width:14px;height:14px;fill:currentColor;pointer-events:none}
+#ctl span{display:none}
+#pp .i2,#fs .i2{display:none}
+#pp.is-paused .i1,#fs.is-full .i1{display:none}
 #pp.is-paused .i2,#fs.is-full .i2{display:block}
-#pp.is-paused .w2,#fs.is-full .w2{display:inline}
-@media(max-width:620px){#ctl{right:10px;top:10px;gap:8px}
-  #ctl button{padding:9px 13px 9px 11px;font-size:13px}
-  #ctl svg{width:16px;height:16px}}
+@media(max-width:620px){#ctl{left:9px;top:9px;gap:6px}
+  #ctl button{width:30px;height:30px}#ctl svg{width:12px;height:12px}}
 
 /* ---------------- controls ---------------- */
 #ui{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:30;max-width:96vw;
