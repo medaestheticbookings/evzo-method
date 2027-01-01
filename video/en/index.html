@@ -455,20 +455,23 @@ html,body{height:100%;background:var(--paper);overflow:hidden;
 #cap em{font-style:normal;color:var(--greenl)}
 
 /* a pause control, so nobody is trapped watching it */
-#pp{position:fixed;right:18px;bottom:18px;z-index:45;width:54px;height:54px;
-  border:1px solid rgba(111,227,175,.32);border-radius:50%;cursor:pointer;
-  display:none;place-items:center;color:#fff;
-  background:rgba(10,15,13,.8);backdrop-filter:blur(8px);
-  box-shadow:0 14px 30px -14px rgba(0,0,0,.6);
+#pp{position:fixed;right:18px;bottom:18px;z-index:45;
+  border:1px solid rgba(111,227,175,.4);border-radius:99px;cursor:pointer;
+  display:none;align-items:center;gap:9px;padding:11px 18px 11px 15px;color:#fff;
+  font:800 15px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;
+  background:rgba(10,15,13,.86);backdrop-filter:blur(8px);
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.65);
   transition:transform .18s ease,background .18s ease}
-body.started.playing #pp,body.started.paused #pp{display:grid}
-#pp:hover{transform:scale(1.08);background:rgba(10,15,13,.95)}
-#pp svg{width:22px;height:22px;fill:currentColor;pointer-events:none}
-#pp .i2{display:none}
-#pp.is-paused .i1{display:none}
+body.playing #pp,body.paused #pp{display:flex}
+#pp:hover{transform:scale(1.05);background:rgba(10,15,13,.97)}
+#pp svg{width:18px;height:18px;fill:currentColor;pointer-events:none;flex:none}
+#pp span{pointer-events:none}
+#pp .i2,#pp .w2{display:none}
+#pp.is-paused .i1,#pp.is-paused .w1{display:none}
 #pp.is-paused .i2{display:block}
-@media(max-width:620px){#pp{width:46px;height:46px;right:12px;bottom:12px}
-  #pp svg{width:19px;height:19px}}
+#pp.is-paused .w2{display:inline}
+@media(max-width:620px){#pp{right:10px;bottom:10px;padding:9px 14px 9px 12px;font-size:13.5px}
+  #pp svg{width:16px;height:16px}}
 
 /* ---------------- controls ---------------- */
 #ui{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:30;max-width:96vw;
@@ -748,6 +751,7 @@ body.playing #hint{opacity:0}
 <button id="pp" aria-label="Pause">
   <svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
   <svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  <span class="w1">Pause</span><span class="w2">Play</span>
 </button>
 <audio id="own" preload="auto" src="/video/en/foni.mp3"></audio>
 
@@ -902,7 +906,6 @@ start();
 
 goBtn.addEventListener("click", function(){
   goBtn.classList.add("off");
-  document.body.classList.add("started");
   own.muted = false;
   stop(); setScene(0); setTimeout(start, 100);
 });
