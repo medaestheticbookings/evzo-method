@@ -455,23 +455,24 @@ html,body{height:100%;background:var(--paper);overflow:hidden;
 #cap em{font-style:normal;color:var(--greenl)}
 
 /* a pause control, so nobody is trapped watching it */
-#pp{position:fixed;right:18px;bottom:18px;z-index:45;
-  border:1px solid rgba(111,227,175,.4);border-radius:99px;cursor:pointer;
-  display:none;align-items:center;gap:9px;padding:11px 18px 11px 15px;color:#fff;
+#ctl{position:fixed;right:18px;bottom:18px;z-index:45;display:none;gap:10px}
+body.playing #ctl,body.paused #ctl{display:flex}
+#ctl button{border:1px solid rgba(111,227,175,.4);border-radius:99px;cursor:pointer;
+  display:flex;align-items:center;gap:9px;padding:11px 18px 11px 15px;color:#fff;
   font:800 15px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;
   background:rgba(10,15,13,.86);backdrop-filter:blur(8px);
   box-shadow:0 14px 30px -14px rgba(0,0,0,.65);
   transition:transform .18s ease,background .18s ease}
-body.playing #pp,body.paused #pp{display:flex}
-#pp:hover{transform:scale(1.05);background:rgba(10,15,13,.97)}
-#pp svg{width:18px;height:18px;fill:currentColor;pointer-events:none;flex:none}
-#pp span{pointer-events:none}
-#pp .i2,#pp .w2{display:none}
-#pp.is-paused .i1,#pp.is-paused .w1{display:none}
-#pp.is-paused .i2{display:block}
-#pp.is-paused .w2{display:inline}
-@media(max-width:620px){#pp{right:10px;bottom:10px;padding:9px 14px 9px 12px;font-size:13.5px}
-  #pp svg{width:16px;height:16px}}
+#ctl button:hover{transform:scale(1.05);background:rgba(10,15,13,.97)}
+#ctl svg{width:18px;height:18px;fill:currentColor;pointer-events:none;flex:none}
+#ctl span{pointer-events:none}
+#pp .i2,#pp .w2,#fs .i2,#fs .w2{display:none}
+#pp.is-paused .i1,#pp.is-paused .w1,#fs.is-full .i1,#fs.is-full .w1{display:none}
+#pp.is-paused .i2,#fs.is-full .i2{display:block}
+#pp.is-paused .w2,#fs.is-full .w2{display:inline}
+@media(max-width:620px){#ctl{right:10px;bottom:10px;gap:8px}
+  #ctl button{padding:9px 13px 9px 11px;font-size:13px}
+  #ctl svg{width:16px;height:16px}}
 
 /* ---------------- controls ---------------- */
 #ui{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:30;max-width:96vw;
@@ -748,11 +749,18 @@ body.playing #hint{opacity:0}
   </span>
 </button>
 
+<div id="ctl">
 <button id="pp" aria-label="Pause">
   <svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
   <svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
   <span class="w1">Pause</span><span class="w2">Play</span>
 </button>
+<button id="fs" aria-label="Full screen">
+  <svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z"/></svg>
+  <svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4V7h3V4h2zm6 0h2v3h3v2h-5V4zM4 15h5v5H7v-3H4v-2zm11 0h5v2h-3v3h-2v-5z"/></svg>
+  <span class="w1">Full screen</span><span class="w2">Exit</span>
+</button>
+</div>
 <audio id="own" preload="auto" src="/video/en/foni.mp3"></audio>
 
 <script>
@@ -913,8 +921,36 @@ goBtn.addEventListener("click", function(){
 /* --- pause and resume ------------------------------------------
    The soundtrack is the clock, so pausing it pauses the captions and
    the scenes with it, and resuming picks up on the same word. */
+
+/* --- full screen, because a 16:9 box in a page is a small window ----
+   The stage is scaled to whatever viewport it is given, so going full
+   screen is enough on its own: fit() redraws it at the new size. */
+var fsBtn = document.getElementById("fs");
+var root = document.documentElement;
+
+function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+
+fsBtn.addEventListener("click", function(e){
+  e.stopPropagation();
+  if (isFull()) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  } else {
+    var go = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (go) { var p = go.call(root); if (p && p.catch) p.catch(function(){}); }
+  }
+});
+
+function fsChanged(){
+  fsBtn.classList.toggle("is-full", isFull());
+  fsBtn.setAttribute("aria-label", isFull() ? LBL_EXIT : LBL_FULL);
+  fit();
+}
+document.addEventListener("fullscreenchange", fsChanged);
+document.addEventListener("webkitfullscreenchange", fsChanged);
+
 var pp = document.getElementById("pp");
 var LBL_PAUSE = "Pause", LBL_PLAY = "Play";
+var LBL_FULL = "Full screen", LBL_EXIT = "Exit";
 
 function pauseNow(){
   if (!running) return;
