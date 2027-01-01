@@ -455,8 +455,9 @@ html,body{height:100%;background:var(--paper);overflow:hidden;
 #cap em{font-style:normal;color:var(--greenl)}
 
 /* a pause control, so nobody is trapped watching it */
-#ctl{position:fixed;right:18px;bottom:18px;z-index:45;display:none;gap:10px}
-body.playing #ctl,body.paused #ctl{display:flex}
+/* top right: the captions own the bottom of the frame */
+#ctl{position:fixed;right:16px;top:16px;z-index:45;display:none;gap:10px}
+body.started.playing #ctl,body.started.paused #ctl{display:flex}
 #ctl button{border:1px solid rgba(111,227,175,.4);border-radius:99px;cursor:pointer;
   display:flex;align-items:center;gap:9px;padding:11px 18px 11px 15px;color:#fff;
   font:800 15px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;
@@ -470,7 +471,7 @@ body.playing #ctl,body.paused #ctl{display:flex}
 #pp.is-paused .i1,#pp.is-paused .w1,#fs.is-full .i1,#fs.is-full .w1{display:none}
 #pp.is-paused .i2,#fs.is-full .i2{display:block}
 #pp.is-paused .w2,#fs.is-full .w2{display:inline}
-@media(max-width:620px){#ctl{right:10px;bottom:10px;gap:8px}
+@media(max-width:620px){#ctl{right:10px;top:10px;gap:8px}
   #ctl button{padding:9px 13px 9px 11px;font-size:13px}
   #ctl svg{width:16px;height:16px}}
 
@@ -914,6 +915,7 @@ start();
 
 goBtn.addEventListener("click", function(){
   goBtn.classList.add("off");
+  document.body.classList.add("started");
   own.muted = false;
   stop(); setScene(0); setTimeout(start, 100);
 });
