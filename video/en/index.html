@@ -454,6 +454,22 @@ html,body{height:100%;background:var(--paper);overflow:hidden;
 #cap div.on{opacity:1;transform:none}
 #cap em{font-style:normal;color:var(--greenl)}
 
+/* a pause control, so nobody is trapped watching it */
+#pp{position:fixed;right:18px;bottom:18px;z-index:45;width:54px;height:54px;
+  border:1px solid rgba(111,227,175,.32);border-radius:50%;cursor:pointer;
+  display:none;place-items:center;color:#fff;
+  background:rgba(10,15,13,.8);backdrop-filter:blur(8px);
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.6);
+  transition:transform .18s ease,background .18s ease}
+body.started.playing #pp,body.started.paused #pp{display:grid}
+#pp:hover{transform:scale(1.08);background:rgba(10,15,13,.95)}
+#pp svg{width:22px;height:22px;fill:currentColor;pointer-events:none}
+#pp .i2{display:none}
+#pp.is-paused .i1{display:none}
+#pp.is-paused .i2{display:block}
+@media(max-width:620px){#pp{width:46px;height:46px;right:12px;bottom:12px}
+  #pp svg{width:19px;height:19px}}
+
 /* ---------------- controls ---------------- */
 #ui{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:30;max-width:96vw;
   display:flex;flex-direction:column;align-items:stretch;gap:10px;
@@ -729,6 +745,10 @@ body.playing #hint{opacity:0}
   </span>
 </button>
 
+<button id="pp" aria-label="Pause">
+  <svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+  <svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+</button>
 <audio id="own" preload="auto" src="/video/en/foni.mp3"></audio>
 
 <script>
@@ -840,12 +860,17 @@ function frame(){
     setScene(L.s); showCap(L.cap);
     idx++;
   }
-  if (now >= END) stop();
+  if (now >= END) { stop();
+    document.body.classList.add("paused");
+    pp.classList.add("is-paused");
+    pp.setAttribute("aria-label", LBL_PLAY); }
 }
 
 function start(){
   if (running) return;
   running = true;
+  document.body.classList.remove("paused");
+  if (pp) { pp.classList.remove("is-paused"); pp.setAttribute("aria-label", LBL_PAUSE); }
   idx = 0; cap.classList.remove("on");
   document.body.classList.add("playing");
   for (var i = 1; i < scs.length; i++) scs[i].classList.remove("on");
@@ -877,11 +902,46 @@ start();
 
 goBtn.addEventListener("click", function(){
   goBtn.classList.add("off");
+  document.body.classList.add("started");
   own.muted = false;
   stop(); setScene(0); setTimeout(start, 100);
 });
+
+/* --- pause and resume ------------------------------------------
+   The soundtrack is the clock, so pausing it pauses the captions and
+   the scenes with it, and resuming picks up on the same word. */
+var pp = document.getElementById("pp");
+var LBL_PAUSE = "Pause", LBL_PLAY = "Play";
+
+function pauseNow(){
+  if (!running) return;
+  running = false;
+  cancelAnimationFrame(raf); raf = 0;
+  if (window.speechSynthesis) speechSynthesis.pause();
+  own.pause();
+  document.body.classList.add("paused");
+  pp.classList.add("is-paused");
+  pp.setAttribute("aria-label", LBL_PLAY);
+}
+
+function resumeNow(){
+  if (running) return;
+  document.body.classList.remove("paused");
+  pp.classList.remove("is-paused");
+  pp.setAttribute("aria-label", LBL_PAUSE);
+  if (own.ended || own.currentTime >= END - 0.25) { stop(); setScene(0); start(); return; }
+  running = true;
+  if (window.speechSynthesis) speechSynthesis.resume();
+  own.play();
+  raf = requestAnimationFrame(frame);
+}
+
+pp.addEventListener("click", function(e){
+  e.stopPropagation();
+  running ? pauseNow() : resumeNow();
+});
 window.addEventListener("keydown", function(e){
-  if (e.code === "Space") { e.preventDefault(); running ? stop() : start(); }
+  if (e.code === "Space") { e.preventDefault(); running ? pauseNow() : resumeNow(); }
   if (e.key === "Escape") stop();
 });
 </script>
