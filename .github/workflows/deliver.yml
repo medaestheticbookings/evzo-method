@@ -1,6 +1,6 @@
-# EVZO ebook delivery. Checks Stripe for new sales and emails the PDFs.
-# The script and how it works: delivery/deliver.mjs
-name: Deliver ebooks
+# EVZO guide delivery. Checks Stripe for new sales and emails the four PDFs.
+# The script and how it works: delivery/deliver-course.mjs
+name: Deliver guides
 
 on:
   schedule:
@@ -33,7 +33,7 @@ jobs:
           EVZO_PDF_KEY: ${{ secrets.EVZO_PDF_KEY }}
         run: |
           if [ -z "$STRIPE_SECRET_KEY" ]; then echo "Stripe not connected yet, nothing to do."; exit 0; fi
-          node delivery/deliver.mjs
+          node delivery/deliver-course.mjs
 
       - name: Remember what was sent
         if: always()
@@ -42,6 +42,6 @@ jobs:
           git config user.name "evzo-delivery"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add delivery/delivered.txt
-          git commit -m "Delivered ebook orders [skip ci]"
+          git commit -m "Delivered EVZO orders [skip ci]"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
           exit 1
